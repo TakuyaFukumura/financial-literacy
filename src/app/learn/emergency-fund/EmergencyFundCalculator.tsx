@@ -6,18 +6,21 @@ const MONTH_PRESETS = [3, 6, 12] as const;
 const MAX_MONTHS = 60;
 
 export default function EmergencyFundCalculator() {
-    const [monthlyExpenses, setMonthlyExpenses] = useState('180000');
+    const [monthlyExpenses, setMonthlyExpenses] = useState('18');
     const [months, setMonths] = useState('6');
 
     const monthlyAmount = Number(monthlyExpenses);
+    const monthlyAmountInTenths = Math.round(monthlyAmount * 10);
     const monthCount = Number(months);
-    const targetAmount = monthlyAmount * monthCount;
-    const isValid = Number.isSafeInteger(monthlyAmount)
+    const targetAmountInTenths = monthlyAmountInTenths * monthCount;
+    const isValid = Number.isFinite(monthlyAmount)
+        && Number.isSafeInteger(monthlyAmountInTenths)
+        && monthlyAmountInTenths / 10 === monthlyAmount
         && monthlyAmount > 0
         && Number.isInteger(monthCount)
         && monthCount >= 1
         && monthCount <= MAX_MONTHS
-        && Number.isSafeInteger(targetAmount);
+        && Number.isSafeInteger(targetAmountInTenths);
 
     return (
         <section
@@ -40,13 +43,13 @@ export default function EmergencyFundCalculator() {
                         htmlFor="monthly-expenses"
                         className="block text-sm font-semibold text-gray-900 dark:text-white"
                     >
-                        月々の生活費（円）
+                        月々の生活費（万円）
                     </label>
                     <input
                         id="monthly-expenses"
                         type="number"
-                        min="1"
-                        step="1000"
+                        min="0.1"
+                        step="0.1"
                         inputMode="numeric"
                         value={monthlyExpenses}
                         onChange={(event) => setMonthlyExpenses(event.target.value)}
@@ -93,8 +96,8 @@ export default function EmergencyFundCalculator() {
                 className="mt-5 rounded-lg bg-white p-4 font-semibold text-gray-900 dark:bg-gray-800 dark:text-white"
             >
                 {isValid
-                    ? <>目標額の目安：{new Intl.NumberFormat('ja-JP').format(targetAmount)}円</>
-                    : '生活費は1円以上の整数、月数は1〜60か月の整数で入力してください。'}
+                    ? <>目標額の目安：{new Intl.NumberFormat('ja-JP', {maximumFractionDigits: 1}).format(targetAmountInTenths / 10)}万円</>
+                    : '生活費は0.1万円以上（0.1万円単位）、月数は1〜60か月の整数で入力してください。'}
             </p>
         </section>
     );

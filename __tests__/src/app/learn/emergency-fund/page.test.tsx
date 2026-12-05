@@ -5,12 +5,20 @@ describe('EmergencyFundPage', () => {
     it('生活費と月数から目標額を計算し、月数の候補を選べる', () => {
         render(<EmergencyFundPage/>);
 
-        expect(screen.getByRole('status')).toHaveTextContent('目標額の目安：1,080,000円');
+        expect(screen.getByRole('status')).toHaveTextContent('目標額の目安：108万円');
 
-        fireEvent.change(screen.getByLabelText('月々の生活費（円）'), {target: {value: '250000'}});
+        fireEvent.change(screen.getByLabelText('月々の生活費（万円）'), {target: {value: '25'}});
         fireEvent.click(screen.getByRole('button', {name: '12か月'}));
 
-        expect(screen.getByRole('status')).toHaveTextContent('目標額の目安：3,000,000円');
+        expect(screen.getByRole('status')).toHaveTextContent('目標額の目安：300万円');
+    });
+
+    it('千円単位の生活費を万円で計算する', () => {
+        render(<EmergencyFundPage/>);
+
+        fireEvent.change(screen.getByLabelText('月々の生活費（万円）'), {target: {value: '18.5'}});
+
+        expect(screen.getByRole('status')).toHaveTextContent('目標額の目安：111万円');
     });
 
     it('無効な入力では目標額を計算しない', () => {
@@ -19,7 +27,7 @@ describe('EmergencyFundPage', () => {
         fireEvent.change(screen.getByLabelText('備えたい月数（1〜60か月）'), {target: {value: '61'}});
 
         expect(screen.getByRole('status')).toHaveTextContent(
-            '生活費は1円以上の整数、月数は1〜60か月の整数で入力してください。'
+            '生活費は0.1万円以上（0.1万円単位）、月数は1〜60か月の整数で入力してください。'
         );
     });
 
