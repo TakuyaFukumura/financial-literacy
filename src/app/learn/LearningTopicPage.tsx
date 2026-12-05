@@ -72,7 +72,7 @@ type LearningTopicPageProps = {
 export default function LearningTopicPage({
                                               category,
                                               title,
-                                              backHref = '/',
+                                              backHref = '/learn',
                                               backLabel = 'テーマ一覧へ戻る',
                                               tags,
                                               introduction,

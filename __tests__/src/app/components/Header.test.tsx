@@ -47,19 +47,36 @@ describe('Header', () => {
             expect(screen.getByRole('link', {name: 'お金の学び場'})).toHaveAttribute('href', '/');
         });
 
-        it('一覧へのリンクがトップページを指す', () => {
+        it('ロードマップへのリンクがトップページを指す', () => {
             renderWithProvider();
 
-            expect(screen.getByRole('link', {name: '一覧'})).toHaveAttribute('href', '/');
+            expect(screen.getByRole('link', {name: 'ロードマップ'})).toHaveAttribute('href', '/');
         });
 
-        it('資産形成ロードマップへのリンクが表示される', () => {
+        it('学習テーマ一覧へのリンクが表示される', () => {
             renderWithProvider();
 
-            expect(screen.getByRole('link', {name: 'ロードマップ'})).toHaveAttribute(
-                'href',
-                '/asset-building-roadmap'
-            );
+            expect(screen.getByRole('link', {name: '一覧'})).toHaveAttribute('href', '/learn');
+        });
+
+        it('ロードマップを左側、リスク情報とテーマ切替を右側に配置する', () => {
+            renderWithProvider();
+
+            const navigation = screen.getByRole('navigation', {name: 'メインナビゲーション'});
+            const roadmapLink = within(navigation).getByRole('link', {name: 'ロードマップ'});
+            const topicsLink = within(navigation).getByRole('link', {name: '一覧'});
+            const risksLink = within(navigation).getByRole('link', {name: 'リスクと落とし穴'});
+            const themeButton = within(navigation).getByRole('button');
+
+            const headerRow = navigation.parentElement;
+            expect(headerRow).toHaveClass('justify-between');
+            expect(navigation.firstElementChild).toBe(roadmapLink);
+            expect(roadmapLink.parentElement).toBe(navigation);
+            expect(topicsLink.compareDocumentPosition(risksLink)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+            expect(topicsLink.parentElement).toBe(navigation);
+            expect(risksLink.parentElement).toBe(navigation);
+            expect(themeButton.parentElement).toBe(navigation);
+            expect(navigation).toHaveClass('gap-1');
         });
 
         it('リスクと落とし穴の一覧へのリンクが表示される', () => {

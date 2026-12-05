@@ -212,16 +212,7 @@ export default function AssetBuildingRoadmapPage() {
         <main
             className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-amber-50 to-white px-4 py-12 dark:from-gray-900 dark:to-gray-950 sm:px-6 sm:py-16">
             <div className="mx-auto max-w-5xl">
-                <Link
-                    href="/"
-                    className="text-sm font-semibold text-emerald-700 hover:underline
-                    focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700
-                    dark:text-emerald-400 dark:focus-visible:outline-emerald-400"
-                >
-                    ← テーマ一覧へ戻る
-                </Link>
-
-                <header className="mt-8 max-w-3xl">
+                <header className="max-w-3xl">
                     <p className="text-sm font-semibold tracking-wide text-emerald-700 dark:text-emerald-400">
                         投資を検討している方へ
                     </p>
@@ -358,15 +349,6 @@ export default function AssetBuildingRoadmapPage() {
                     <p className="text-sm leading-6 text-gray-500 dark:text-gray-400">
                         NISA制度や商品の内容は変更されることがあります。最新情報は公的機関や各商品の公式資料で確認してください。
                     </p>
-                    <Link
-                        href="/"
-                        className="mt-5 inline-flex items-center gap-2 font-semibold text-emerald-700
-                        hover:underline focus-visible:outline-2 focus-visible:outline-offset-4
-                        focus-visible:outline-emerald-700 dark:text-emerald-400
-                        dark:focus-visible:outline-emerald-400"
-                    >
-                        ← テーマ一覧へ戻る
-                    </Link>
                 </footer>
             </div>
         </main>

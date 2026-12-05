@@ -41,9 +41,21 @@ export default function Header() {
                         お金の学び場
                     </Link>
 
-                    <nav aria-label="メインナビゲーション" className="flex items-center gap-1 sm:gap-2">
+                    <nav
+                        aria-label="メインナビゲーション"
+                        className="flex items-center gap-1 sm:gap-2"
+                    >
                         <Link
                             href="/"
+                            className="rounded-lg px-2 py-2 text-xs font-medium text-gray-700
+                            hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2
+                            focus-visible:outline-emerald-700 dark:text-gray-300 dark:hover:bg-gray-700
+                            dark:focus-visible:outline-emerald-400 sm:px-3 sm:text-sm"
+                        >
+                            ロードマップ
+                        </Link>
+                        <Link
+                            href="/learn"
                             className="rounded-lg px-2 py-2 text-xs font-medium text-gray-700
                             hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2
                             focus-visible:outline-emerald-700 dark:text-gray-300 dark:hover:bg-gray-700
@@ -61,15 +73,6 @@ export default function Header() {
                         >
                             <span className="sm:hidden">落とし穴</span>
                             <span className="hidden sm:inline">リスクと落とし穴</span>
-                        </Link>
-                        <Link
-                            href="/asset-building-roadmap"
-                            className="rounded-lg px-2 py-2 text-xs font-medium text-emerald-700
-                            hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2
-                            focus-visible:outline-emerald-700 dark:text-emerald-300 dark:hover:bg-gray-700
-                            dark:focus-visible:outline-emerald-400 sm:px-3 sm:text-sm"
-                        >
-                            ロードマップ
                         </Link>
                         <button
                             onClick={handleThemeToggle}
