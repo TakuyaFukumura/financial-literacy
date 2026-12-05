@@ -33,7 +33,7 @@ export default function Header() {
             className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border-b
             border-gray-200 dark:border-gray-700 sticky top-0 z-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center h-16">
+                <div className="flex items-center h-16">
                     <Link
                         href="/"
                         className="text-xl font-semibold text-gray-800 dark:text-gray-200"
@@ -41,7 +41,10 @@ export default function Header() {
                         お金の学び場
                     </Link>
 
-                    <nav aria-label="メインナビゲーション" className="flex items-center gap-1 sm:gap-2">
+                    <nav
+                        aria-label="メインナビゲーション"
+                        className="ml-4 flex flex-1 items-center justify-between sm:ml-8"
+                    >
                         <Link
                             href="/"
                             className="rounded-lg px-2 py-2 text-xs font-medium text-gray-700
@@ -51,26 +54,28 @@ export default function Header() {
                         >
                             ロードマップ
                         </Link>
-                        <Link
-                            href="/risks-and-pitfalls"
-                            aria-label="リスクと落とし穴"
-                            className="rounded-lg px-2 py-2 text-xs font-medium text-gray-700
+                        <div className="flex items-center gap-1 sm:gap-2">
+                            <Link
+                                href="/risks-and-pitfalls"
+                                aria-label="リスクと落とし穴"
+                                className="rounded-lg px-2 py-2 text-xs font-medium text-gray-700
                             hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2
                             focus-visible:outline-emerald-700 dark:text-gray-300 dark:hover:bg-gray-700
                             dark:focus-visible:outline-emerald-400 sm:px-3 sm:text-sm"
-                        >
-                            <span className="sm:hidden">落とし穴</span>
-                            <span className="hidden sm:inline">リスクと落とし穴</span>
-                        </Link>
-                        <button
-                            onClick={handleThemeToggle}
-                            className="flex items-center gap-2 px-3 py-2 text-sm font-medium
+                            >
+                                <span className="sm:hidden">落とし穴</span>
+                                <span className="hidden sm:inline">リスクと落とし穴</span>
+                            </Link>
+                            <button
+                                onClick={handleThemeToggle}
+                                className="flex items-center gap-2 px-3 py-2 text-sm font-medium
                             text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
                             rounded-lg transition-colors duration-200"
-                            title={`現在: ${displayTheme === 'light' ? 'ライトモード' : 'ダークモード'}`}
-                        >
-                            <span className="text-lg">{getThemeIcon()}</span>
-                        </button>
+                                title={`現在: ${displayTheme === 'light' ? 'ライトモード' : 'ダークモード'}`}
+                            >
+                                <span className="text-lg">{getThemeIcon()}</span>
+                            </button>
+                        </div>
                     </nav>
                 </div>
             </div>

@@ -53,6 +53,20 @@ describe('Header', () => {
             expect(screen.getByRole('link', {name: 'ロードマップ'})).toHaveAttribute('href', '/');
         });
 
+        it('ロードマップを左側、リスク情報とテーマ切替を右側に配置する', () => {
+            renderWithProvider();
+
+            const navigation = screen.getByRole('navigation', {name: 'メインナビゲーション'});
+            const roadmapLink = within(navigation).getByRole('link', {name: 'ロードマップ'});
+            const risksLink = within(navigation).getByRole('link', {name: 'リスクと落とし穴'});
+            const themeButton = within(navigation).getByRole('button');
+
+            expect(navigation.firstElementChild).toBe(roadmapLink);
+            expect(roadmapLink.compareDocumentPosition(risksLink)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+            expect(risksLink.parentElement).toBe(themeButton.parentElement);
+            expect(navigation).toHaveClass('justify-between');
+        });
+
         it('リスクと落とし穴の一覧へのリンクが表示される', () => {
             renderWithProvider();
 
