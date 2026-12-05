@@ -11,6 +11,8 @@ describe('PreInvestmentHouseholdPage', () => {
         expect(document.getElementById('expense-tracking-tools')).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '備考：支払い方法で支出の感じ方は変わる', level: 2})).toBeInTheDocument();
         expect(screen.getByText(/残ったお金をすべて投資に回す必要はありません/)).toBeInTheDocument();
+        expect(screen.getByText(/最低3か月分を目安に記録し、月平均を出す/)).toBeInTheDocument();
+        expect(screen.getByText(/3か月分の記録はあくまで目安で、家計を把握するための必須条件ではありません/)).toBeInTheDocument();
         expect(screen.getByText(/家計簿アプリの明細取り込みや自動分類/)).toBeInTheDocument();
         expect(screen.getByText(/デビットカードの利用は必須ではありません/)).toBeInTheDocument();
         expect(screen.getByText(/利用規約、アクセス権限、データの保存・削除方法を確認/)).toBeInTheDocument();
