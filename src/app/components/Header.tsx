@@ -43,6 +43,15 @@ export default function Header() {
 
                     <nav aria-label="メインナビゲーション" className="flex items-center gap-1 sm:gap-2">
                         <Link
+                            href="/"
+                            className="rounded-lg px-2 py-2 text-xs font-medium text-gray-700
+                            hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2
+                            focus-visible:outline-emerald-700 dark:text-gray-300 dark:hover:bg-gray-700
+                            dark:focus-visible:outline-emerald-400 sm:px-3 sm:text-sm"
+                        >
+                            一覧
+                        </Link>
+                        <Link
                             href="/risks-and-pitfalls"
                             aria-label="リスクと落とし穴"
                             className="rounded-lg px-2 py-2 text-xs font-medium text-gray-700
