@@ -14,6 +14,7 @@ describe('EmergencyFundPage', () => {
         expect(firstSection).toContainElement(diagram);
         expect(secondSection).toContainElement(calculator);
         expect(screen.getByRole('heading', {name: '月々の生活費を把握する'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '何か月分を備えるか決める'})).toBeInTheDocument();
         expect(pageText.indexOf('いくら必要かは状況によって変わる')).toBeLessThan(
             pageText.indexOf('生活費から目標額を考える')
         );
