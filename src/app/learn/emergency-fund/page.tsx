@@ -27,7 +27,7 @@ export default function EmergencyFundPage() {
                             items={[
                                 {label: '月々の生活費を把握する', detail: '住居費・食費・光熱費など、毎月必要な支出を書き出す。'},
                                 {label: '何か月分を備えるか決める', detail: '一般的な目安の例は3か月から1年程度。'},
-                                {label: '目標額を計算', detail: '月々の生活費 × 備えたい月数で目安を出す。'},
+                                {label: '目標額を計算する', detail: '月々の生活費 × 備えたい月数で目安を出す。'},
                             ]}
                         />
                     ),
