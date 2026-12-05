@@ -11,6 +11,16 @@ export default function ExchangeRatePage() {
         <LearningTopicPage
             category="経済の基礎"
             title="為替"
+            diagram={{
+                title: '為替レートを円で読む',
+                description: '為替レートは、異なる通貨を交換するときの比率を表します。',
+                layout: 'flow',
+                items: [
+                    {label: '交換比率', detail: '1米ドルを買うのに必要な円の金額を表す。'},
+                    {label: '円安の例', detail: '160円になると、1米ドルを買うためにより多くの円が必要。'},
+                    {label: '暮らしへの影響', detail: '輸入品や海外旅行の費用などに影響することがある。'},
+                ],
+            }}
             tags={['経済', '為替', 'リスク']}
             introduction="為替（ここでは外国為替）とは、異なる国や地域の通貨を交換することです。為替レートは通貨どうしの交換比率を表します。"
             sections={[

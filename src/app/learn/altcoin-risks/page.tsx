@@ -11,6 +11,16 @@ export default function AltcoinRisksPage() {
         <LearningTopicPage
             category="投資トラブル・商品の注意点"
             title="草コインの注意点"
+            diagram={{
+                title: '購入前に見るポイント',
+                description: '価格の上昇だけでなく、売買のしやすさや発行・運営の情報も確認します。',
+                layout: 'steps',
+                items: [
+                    {label: '発行と保有の状況', detail: '追加発行の条件や、大口保有者への集中を確認する。'},
+                    {label: '売買のしやすさ', detail: '取引量や流動性が低いと、希望価格で売れないことがある。'},
+                    {label: '情報の確かさ', detail: 'プロジェクトの公式情報やトークンの正当性を確認する。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['投資商品', 'リスク', '投資トラブル']}

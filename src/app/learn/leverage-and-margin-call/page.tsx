@@ -11,6 +11,16 @@ export default function LeverageAndMarginCallPage() {
         <LearningTopicPage
             category="投資の仕組みとリスク"
             title="レバレッジと追証"
+            diagram={{
+                title: 'レバレッジで損益の振れ幅が大きくなる',
+                description: '取引額が自己資金を上回ると、価格変動が自己資金に対して大きく影響します。',
+                layout: 'flow',
+                items: [
+                    {label: '自己資金を担保にする', detail: '取引に必要な証拠金を預ける。'},
+                    {label: '大きな取引額を持つ', detail: '価格変動の影響を受ける金額が自己資金より大きくなる。'},
+                    {label: '損失と追加負担', detail: '損失が証拠金に対して大きくなり、追証が必要になる場合がある。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['投資商品', '投資手法', 'リスク']}

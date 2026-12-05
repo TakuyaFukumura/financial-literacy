@@ -11,6 +11,15 @@ export default function ExchangeRateRiskPage() {
         <LearningTopicPage
             category="資産形成で知っておきたいリスク"
             title="為替リスク"
+            diagram={{
+                title: '円換算額は資産価格と為替の両方で変わる',
+                description: '外貨建て資産の円換算額は、資産そのものの価格と為替レートの影響を受けます。',
+                layout: 'comparison',
+                items: [
+                    {label: '資産価格の変化', detail: '外貨で見た資産の価格が上がる・下がる。'},
+                    {label: '為替レートの変化', detail: '外貨を円に換算するときの金額が増える・減る。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['為替', '投資商品', 'リスク']}

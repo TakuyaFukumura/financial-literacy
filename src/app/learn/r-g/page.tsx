@@ -11,6 +11,15 @@ export default function RGreaterThanGPage() {
         <LearningTopicPage
             category="経済の基礎"
             title="r＞g"
+            diagram={{
+                title: 'rとgが表す成長率',
+                description: '比較の際は対象期間や税金・費用などの前提をそろえる必要があります。',
+                layout: 'comparison',
+                items: [
+                    {label: 'r：資本収益率', detail: '株式や不動産などの資本から得られる収益率。'},
+                    {label: 'g：経済成長率', detail: '経済や所得の成長率。'},
+                ],
+            }}
             tags={['経済', '資本', '格差']}
             introduction="「r＞g」は、資本収益率（r）が経済成長率（g）を上回る状態を表す式です。経済学者トマ・ピケティが、資本と所得の格差を考えるうえで示した概念として知られています。"
             sections={[

@@ -11,6 +11,16 @@ export default function LongTermInstallmentDiversifiedPage() {
         <LearningTopicPage
             category="資産形成の基本"
             title="長期・積立・分散投資"
+            diagram={{
+                title: '長期・積立・分散はそれぞれ異なる工夫',
+                description: 'リスクを抑える考え方ですが、損失をなくしたり利益を保証したりするものではありません。',
+                layout: 'comparison',
+                items: [
+                    {label: '長期', detail: '時間をかけて運用する。'},
+                    {label: '積立', detail: '定期的に購入し、購入時期を分ける。'},
+                    {label: '分散', detail: '投資先や資産を分ける。'},
+                ],
+            }}
             tags={['初心者', '資産形成', '投資手法', '長期', '積立', '分散', 'リスク']}
             introduction="長期・積立・分散投資は、投資の期間や購入方法、投資先を考えるときの基本的な視点です。組み合わせることで価格変動の影響を抑えやすくなる場合がありますが、損失を防いだり利益を保証したりするものではありません。"
             sections={[

@@ -11,6 +11,16 @@ export default function NewBuildOneRoomPage() {
         <LearningTopicPage
             category="投資トラブル・商品の注意点"
             title="新築ワンルームマンション投資の注意点"
+            diagram={{
+                title: '家賃から費用を差し引いて収支を見る',
+                description: '家賃収入だけでは実際の収支は分かりません。空室や家賃下落も想定して確認します。',
+                layout: 'flow',
+                items: [
+                    {label: '家賃収入', detail: '空室や賃料の見直しで減る可能性がある。'},
+                    {label: 'ローン返済・維持費', detail: '管理費、修繕積立金、税金、保険料なども考慮する。'},
+                    {label: '毎月の現金収支', detail: '支出が収入を上回れば、持ち出しが発生することがある。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['投資商品', '投資トラブル', 'ローン', 'リスク']}

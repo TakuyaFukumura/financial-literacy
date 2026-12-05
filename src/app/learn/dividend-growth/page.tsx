@@ -11,6 +11,15 @@ export default function DividendGrowthPage() {
         <LearningTopicPage
             category="株式投資の基礎"
             title="増配"
+            diagram={{
+                title: '配当額と配当利回りは別の指標',
+                description: '配当額が増えても、株価の変化によって配当利回りは上下します。',
+                layout: 'comparison',
+                items: [
+                    {label: '配当額', detail: '企業が1株あたりに支払う金額。業績や方針によって変わる。'},
+                    {label: '配当利回り', detail: '年間配当金を株価と比べた指標。株価が変わると利回りも変わる。'},
+                ],
+            }}
             tags={['株式', '配当', '企業分析', 'リスク']}
             introduction="増配とは、企業が株主に支払う1株あたりの配当金を増やすことです。過去に増配していても、将来の配当が約束されているわけではありません。"
             sections={[

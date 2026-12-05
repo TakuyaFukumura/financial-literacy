@@ -11,6 +11,16 @@ export default function PrivateFundsPage() {
         <LearningTopicPage
             category="投資トラブル・商品の注意点"
             title="私募ファンドの注意点"
+            diagram={{
+                title: '「私募」だけでは安全性は分からない',
+                description: '募集方法の名称だけで判断せず、運用の実態や資金の流れ、契約条件を個別に確かめます。',
+                layout: 'steps',
+                items: [
+                    {label: '募集方法を理解', detail: '私募は投資家の範囲を限った募集方法を表す。'},
+                    {label: '運用と資金の流れを確認', detail: '投資対象・運用者・分配金の出どころを資料で確かめる。'},
+                    {label: '登録と契約条件を確認', detail: '事業者の登録・届出、手数料、解約条件、損失の可能性を見る。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['投資商品', '投資トラブル', 'リスク']}

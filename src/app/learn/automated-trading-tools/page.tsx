@@ -11,6 +11,16 @@ export default function AutomatedTradingToolsPage() {
         <LearningTopicPage
             category="投資トラブル・商品の注意点"
             title="自動売買ツールの注意点"
+            diagram={{
+                title: 'ツール・取引業者・利用者の役割',
+                description: 'ツールの販売者と、注文を執行したり資金を預かったりする業者は別の場合があります。',
+                layout: 'flow',
+                items: [
+                    {label: 'ツール販売者', detail: '機能・料金・契約や返金の条件を確認する。'},
+                    {label: '実際の取引業者', detail: '正式名称、登録状況、資金管理や出金条件を確認する。'},
+                    {label: '利用者自身', detail: '売買ルールや損失時の対応を理解し、利益保証の説明をうのみにしない。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['投資商品', '投資手法', '投資トラブル', 'リスク']}

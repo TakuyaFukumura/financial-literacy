@@ -11,6 +11,15 @@ export default function LossAversionPage() {
         <LearningTopicPage
             category="投資判断に影響する認知バイアス"
             title="損失回避と投資判断"
+            diagram={{
+                title: '損失を避けたい気持ちと、見直しの基準',
+                description: '含み損を認めたくない気持ちだけで保有を続けず、現在の状況から判断を確かめます。',
+                layout: 'comparison',
+                items: [
+                    {label: '気持ちに引きずられる', detail: '損失を確定したくないため、当初の理由が変わっても保有を続ける。'},
+                    {label: '基準を確認する', detail: '投資理由・資産全体・生活への影響を見て、今後の選択肢を考える。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['資産形成', '投資手法', 'リスク']}
