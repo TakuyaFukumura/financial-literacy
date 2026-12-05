@@ -6,6 +6,8 @@ describe('CapitalGainsPage', () => {
         render(<CapitalGainsPage/>);
 
         expect(screen.getByRole('heading', {name: '値上がり益（キャピタルゲイン）'})).toBeInTheDocument();
+        expect(screen.getByRole('figure', {name: '取得から売却までの値上がり益'})).toBeInTheDocument();
+        expect(screen.getByText('価格が1,300円に上昇')).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '売却して初めて利益が確定する'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '値上がり益の計算例'})).toBeInTheDocument();
         expect(screen.getByText(/1口あたり300円/)).toBeInTheDocument();

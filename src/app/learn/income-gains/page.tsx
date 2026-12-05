@@ -13,6 +13,16 @@ export default function IncomeGainsPage() {
             title="インカムゲイン"
             tags={['投資商品', '株式', '債券', '投資信託', 'リスク']}
             introduction="インカムゲインとは、株式や債券、不動産などの資産を保有することで得られる配当金、利子、賃料などの収益です。"
+            diagram={{
+                title: '資産を保有して収益を受け取る',
+                description: '受け取った収益と資産価格の変化を合わせて投資全体の成果を見ます。',
+                layout: 'flow',
+                items: [
+                    {label: '資産を保有する', detail: '株式、債券、投資信託、不動産など。'},
+                    {label: '収益を受け取る', detail: '配当金、利子、賃料、分配金など。'},
+                    {label: '成果を確認する', detail: '受取収益と資産価格の変化を合わせ、費用や税金も確認します。'},
+                ],
+            }}
             sections={[
                 {
                     heading: '保有中に受け取る収益',
