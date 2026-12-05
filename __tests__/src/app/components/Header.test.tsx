@@ -3,6 +3,7 @@ import {hydrateRoot, type Root} from 'react-dom/client';
 import {renderToString} from 'react-dom/server';
 import {DarkModeProvider} from '@/app/components/DarkModeProvider';
 import Header from '../../../../src/app/components/Header';
+import '@testing-library/jest-dom';
 
 describe('Header', () => {
     let getItemSpy: jest.SpyInstance;
