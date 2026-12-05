@@ -56,6 +56,12 @@ const topics = [
         description: '株主の権利や株価の変動、投資リスクを学びます。',
     },
     {
+        href: '/learn/capital-gains',
+        category: '投資商品の基礎',
+        title: '値上がり益（キャピタルゲイン）',
+        description: '値上がり益の計算や、含み益・税金との違いを学びます。',
+    },
+    {
         href: '/learn/nisa',
         category: '制度を知る',
         title: 'NISA',
