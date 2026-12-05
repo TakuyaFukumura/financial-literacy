@@ -56,6 +56,10 @@ export default function IdecoPage() {
                     href: 'https://www.nta.go.jp/publication/pamph/koho/kurashi/html/03_1.htm',
                 },
                 {
+                    label: '厚生労働省「令和6年度 厚生年金保険・国民年金事業の概況」',
+                    href: 'https://www.mhlw.go.jp/content/001617995.pdf',
+                },
+                {
                     label: 'iDeCo公式サイト「2026年12月の制度改正」',
                     href: 'https://www.ideco-koushiki.jp/library/pdf/notice202612-01.pdf',
                 },

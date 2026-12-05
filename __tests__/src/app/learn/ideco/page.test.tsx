@@ -23,9 +23,15 @@ describe('IdecoPage', () => {
         expect(screen.getByText('800万円 + 70万円 × 10年')).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '年金形式で受け取る場合'})).toBeInTheDocument();
         expect(screen.getByRole('figure', {name: '年金形式では公的年金とiDeCo年金を合算'})).toBeInTheDocument();
+        expect(screen.getByText('年180万円')).toBeInTheDocument();
         expect(screen.getByText('公的年金等の収入')).toBeInTheDocument();
-        expect(screen.getByText('300万円 − 110万円')).toBeInTheDocument();
-        expect(screen.getByText('190万円')).toBeInTheDocument();
+        expect(screen.getByText('合計240万円')).toBeInTheDocument();
+        expect(screen.getByText('240万円 − 110万円')).toBeInTheDocument();
+        expect(screen.getByText('130万円')).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: '厚生労働省「令和6年度 厚生年金保険・国民年金事業の概況」'})).toHaveAttribute(
+            'href',
+            'https://www.mhlw.go.jp/content/001617995.pdf'
+        );
         const articleOrder = [
             screen.getByRole('heading', {name: '税制上の優遇がある'}),
             screen.getByRole('figure', {name: 'iDeCoの所得控除で税負担はどう変わる？'}),

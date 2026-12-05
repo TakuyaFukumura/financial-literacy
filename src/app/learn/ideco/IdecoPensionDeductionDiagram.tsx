@@ -14,7 +14,7 @@ export default function IdecoPensionDeductionDiagram() {
             <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
                 <div className="rounded-xl bg-sky-50 p-4 text-center dark:bg-sky-950/40">
                     <p className="font-bold text-sky-900 dark:text-sky-200">公的年金</p>
-                    <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">年240万円</p>
+                    <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">年180万円</p>
                 </div>
                 <p aria-hidden="true" className="text-center text-xl font-bold text-emerald-700 dark:text-emerald-300">
                     ＋
@@ -28,7 +28,7 @@ export default function IdecoPensionDeductionDiagram() {
                 </p>
                 <div className="rounded-xl bg-gray-50 p-4 text-center dark:bg-gray-700/50">
                     <p className="font-bold text-gray-900 dark:text-white">公的年金等の収入</p>
-                    <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">合計300万円</p>
+                    <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">合計240万円</p>
                 </div>
             </div>
 
@@ -43,14 +43,15 @@ export default function IdecoPensionDeductionDiagram() {
                 </p>
                 <div className="rounded-xl bg-gray-50 p-4 text-center dark:bg-gray-700/50">
                     <p className="font-bold text-gray-900 dark:text-white">公的年金等に係る雑所得</p>
-                    <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">190万円</p>
-                    <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">300万円 − 110万円</p>
+                    <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">130万円</p>
+                    <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">240万円 − 110万円</p>
                 </div>
             </div>
 
             <figcaption className="mt-4 text-sm leading-6 text-gray-600 dark:text-gray-300">
                 iDeCoを年金形式で受け取ると公的年金等に含まれ、公的年金と合算して控除を一度適用します。
-                190万円は公的年金等に係る雑所得で、基礎控除などを差し引く前の金額です。
+                公的年金は、中央値そのものは公表されていないため、受給権者の階級別データを参考にした目安です。
+                130万円は公的年金等に係る雑所得で、基礎控除などを差し引く前の金額です。
                 年金額は説明用の仮定であり、実際の控除額や税額は年齢、他の所得、受取額などで異なります。
             </figcaption>
         </figure>
