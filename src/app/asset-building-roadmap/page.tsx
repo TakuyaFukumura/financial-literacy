@@ -26,8 +26,10 @@ const roadmapStops: readonly RoadmapStop[] = [
         area: '目的と目標を整理する',
         startsArea: true,
         title: '投資目的を確認する',
-        description: 'なぜ資産形成や投資を考えるのか、実現したいことを整理します。',
+        description: '投資するかどうかを決める前に、目的と投資以外の方法も考えます。',
         side: 'left',
+        href: '/learn/investment-purpose',
+        linkLabel: '投資目的の考え方を読む',
         checklist: [
             '投資を考えるきっかけや目的を整理した',
             '投資以外の方法も含めて考えている',
@@ -40,6 +42,8 @@ const roadmapStops: readonly RoadmapStop[] = [
         title: '投資目標を設定する',
         description: '目標額や使う時期を考えます。目標は仮置きでき、将来見直せます。',
         side: 'right',
+        href: '/learn/investment-goal',
+        linkLabel: '投資目標の考え方を読む',
         checklist: [
             '目標額や、いつ使うお金かを考えた',
             '状況に応じて目標を見直せる',
@@ -144,9 +148,15 @@ function RoadmapStopCard({stop}: { readonly stop: RoadmapStop }) {
                 <ul aria-label="確認項目" className="mt-4 space-y-3">
                     {stop.checklist.map((item) => (
                         <li key={item} className="flex gap-3 text-sm leading-6 text-gray-700 dark:text-gray-300">
-                            <span aria-hidden="true"
-                                  className="font-bold text-emerald-700 dark:text-emerald-400">□</span>
-                            <span>{item}</span>
+                            <label className="flex cursor-pointer items-start gap-3">
+                                <input
+                                    type="checkbox"
+                                    className="mt-1 h-4 w-4 shrink-0 accent-emerald-700 focus-visible:outline-2
+                                    focus-visible:outline-offset-2 focus-visible:outline-emerald-700
+                                    dark:accent-emerald-400 dark:focus-visible:outline-emerald-400"
+                                />
+                                <span>{item}</span>
+                            </label>
                         </li>
                     ))}
                 </ul>

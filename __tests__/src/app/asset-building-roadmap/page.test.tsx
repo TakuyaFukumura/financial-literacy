@@ -1,4 +1,4 @@
-import {render, screen, within} from '@testing-library/react';
+import {fireEvent, render, screen, within} from '@testing-library/react';
 import AssetBuildingRoadmapPage from '../../../../src/app/asset-building-roadmap/page';
 
 describe('AssetBuildingRoadmapPage', () => {
@@ -23,6 +23,15 @@ describe('AssetBuildingRoadmapPage', () => {
         for (const title of stopTitles) {
             expect(within(roadmap).getByRole('heading', {name: title, level: 4})).toBeInTheDocument();
         }
+
+        expect(within(roadmap).getByRole('link', {name: '投資目的の考え方を読む'})).toHaveAttribute(
+            'href',
+            '/learn/investment-purpose'
+        );
+        expect(within(roadmap).getByRole('link', {name: '投資目標の考え方を読む'})).toHaveAttribute(
+            'href',
+            '/learn/investment-goal'
+        );
 
         const areaTitles = [
             '目的と目標を整理する',
@@ -67,7 +76,19 @@ describe('AssetBuildingRoadmapPage', () => {
             'href',
             '/learn/dollar-cost-averaging'
         );
-        expect(within(roadmap).queryByRole('checkbox')).not.toBeInTheDocument();
+        const purposeCheckbox = within(roadmap).getByRole('checkbox', {
+            name: '投資を考えるきっかけや目的を整理した',
+        });
+        const goalCheckbox = within(roadmap).getByRole('checkbox', {
+            name: '目標額や、いつ使うお金かを考えた',
+        });
+        expect(within(roadmap).getAllByRole('checkbox')).toHaveLength(5);
+        expect(purposeCheckbox).not.toBeChecked();
+        fireEvent.click(purposeCheckbox);
+        expect(purposeCheckbox).toBeChecked();
+        expect(goalCheckbox).not.toBeChecked();
+        fireEvent.click(purposeCheckbox);
+        expect(purposeCheckbox).not.toBeChecked();
         expect(within(roadmap).getAllByRole('listitem')).toHaveLength(13);
 
         expect(screen.getByRole('heading', {name: '主ルートの後：証券口座の開設を検討する'})).toBeInTheDocument();
