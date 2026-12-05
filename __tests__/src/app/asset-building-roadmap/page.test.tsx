@@ -20,18 +20,8 @@ describe('AssetBuildingRoadmapPage', () => {
             'NISAの仕組みを知る',
         ];
 
-        for (const title of stopTitles) {
-            expect(within(roadmap).getByRole('heading', {name: title, level: 4})).toBeInTheDocument();
-        }
-
-        expect(within(roadmap).getByRole('link', {name: '投資目的の考え方を読む'})).toHaveAttribute(
-            'href',
-            '/learn/investment-purpose'
-        );
-        expect(within(roadmap).getByRole('link', {name: '投資目標の考え方を読む'})).toHaveAttribute(
-            'href',
-            '/learn/investment-goal'
-        );
+        expect(within(roadmap).getAllByRole('heading', {level: 4}).map((heading) => heading.textContent?.trim()))
+            .toEqual(stopTitles);
 
         const areaTitles = [
             '目的と目標を整理する',
@@ -39,43 +29,25 @@ describe('AssetBuildingRoadmapPage', () => {
             '投資の基礎を知る',
             '制度を知る',
         ];
-        expect(within(roadmap).getAllByRole('heading', {level: 3})).toHaveLength(4);
-        for (const title of areaTitles) {
-            expect(within(roadmap).getByRole('heading', {name: title, level: 3})).toBeInTheDocument();
+        expect(within(roadmap).getAllByRole('heading', {level: 3}).map((heading) => heading.textContent?.trim()))
+            .toEqual(areaTitles);
+
+        const links = [
+            ['投資目的の考え方を読む', '/learn/investment-purpose'],
+            ['投資目標の考え方を読む', '/learn/investment-goal'],
+            ['現状把握の方法を読む', '/learn/pre-investment-household'],
+            ['収支改善の方法を読む', '/learn/household-improvement'],
+            ['負債と相談先を確認する', '/learn/high-interest-debt'],
+            ['生活防衛資金について学ぶ', '/learn/emergency-fund'],
+            ['先に読む：長期・積立・分散', '/learn/long-term-installment-diversified'],
+            ['続けて読む：インデックス投資', '/learn/index-investing'],
+            ['NISAの基本を読む', '/learn/nisa'],
+            ['任意の補足：ドル・コスト平均法', '/learn/dollar-cost-averaging'],
+        ] as const;
+        for (const [name, href] of links) {
+            expect(within(roadmap).getByRole('link', {name})).toHaveAttribute('href', href);
         }
 
-        expect(within(roadmap).getByRole('link', {name: '現状把握の方法を読む'})).toHaveAttribute(
-            'href',
-            '/learn/pre-investment-household'
-        );
-        expect(within(roadmap).getByRole('link', {name: '収支改善の方法を読む'})).toHaveAttribute(
-            'href',
-            '/learn/household-improvement'
-        );
-        expect(within(roadmap).getByRole('link', {name: '負債と相談先を確認する'})).toHaveAttribute(
-            'href',
-            '/learn/high-interest-debt'
-        );
-        expect(within(roadmap).getByRole('link', {name: '生活防衛資金について学ぶ'})).toHaveAttribute(
-            'href',
-            '/learn/emergency-fund'
-        );
-        expect(within(roadmap).getByRole('link', {name: '先に読む：長期・積立・分散'})).toHaveAttribute(
-            'href',
-            '/learn/long-term-installment-diversified'
-        );
-        expect(within(roadmap).getByRole('link', {name: '続けて読む：インデックス投資'})).toHaveAttribute(
-            'href',
-            '/learn/index-investing'
-        );
-        expect(within(roadmap).getByRole('link', {name: 'NISAの基本を読む'})).toHaveAttribute(
-            'href',
-            '/learn/nisa'
-        );
-        expect(within(roadmap).getByRole('link', {name: '任意の補足：ドル・コスト平均法'})).toHaveAttribute(
-            'href',
-            '/learn/dollar-cost-averaging'
-        );
         const purposeCheckbox = within(roadmap).getByRole('checkbox', {
             name: '投資を考えるきっかけや目的を整理した',
         });
