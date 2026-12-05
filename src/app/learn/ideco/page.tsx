@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import LearningTopicPage from '../LearningTopicPage';
 import IdecoIncomeDeductionDiagram from './IdecoIncomeDeductionDiagram';
+import IdecoPensionDeductionDiagram from './IdecoPensionDeductionDiagram';
 import IdecoRetirementDeductionDiagram from './IdecoRetirementDeductionDiagram';
 
 export const metadata: Metadata = {
@@ -30,9 +31,14 @@ export default function IdecoPage() {
                     body: 'iDeCoの資産は老後のためのもので、原則として60歳になるまで引き出せません。受取開始できる年齢は加入期間などによって変わる場合があります。近いうちに使う予定のあるお金とは分けて考えましょう。',
                 },
                 {
-                    heading: '受取方法に応じた控除がある',
-                    body: '一時金で受け取る場合は退職所得控除、年金形式では公的年金等控除の対象です。一時金の退職所得控除額は掛金を拠出した期間をもとに計算し、会社の退職金などとの期間の重なりや受取時期によって調整されることがあります。',
+                    heading: '一時金で受け取る場合',
+                    body: '一時金は退職所得控除の対象です。控除額は掛金を拠出した期間をもとに計算し、会社の退職金などとの期間の重なりや受取時期によって調整されることがあります。',
                     afterBody: <IdecoRetirementDeductionDiagram/>,
+                },
+                {
+                    heading: '年金形式で受け取る場合',
+                    body: '年金形式で受け取るiDeCo給付は公的年金等に含まれます。国民年金や厚生年金などと合算して公的年金等控除を適用するため、iDeCo年金だけの控除枠があるわけではありません。',
+                    afterBody: <IdecoPensionDeductionDiagram/>,
                 },
                 {
                     heading: '加入条件や手数料を確認する',
@@ -44,6 +50,10 @@ export default function IdecoPage() {
                 {
                     label: 'iDeCo公式サイト「よくあるご質問」',
                     href: 'https://www.ideco-koushiki.jp/faq/',
+                },
+                {
+                    label: '国税庁「高齢者と税（年金と税）」',
+                    href: 'https://www.nta.go.jp/publication/pamph/koho/kurashi/html/03_1.htm',
                 },
                 {
                     label: 'iDeCo公式サイト「2026年12月の制度改正」',

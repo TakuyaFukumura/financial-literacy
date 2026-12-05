@@ -21,12 +21,19 @@ describe('IdecoPage', () => {
         expect(screen.getByRole('figure', {name: 'iDeCoの積立期間と退職所得控除'})).toBeInTheDocument();
         expect(screen.getByText('40万円 × 10年')).toBeInTheDocument();
         expect(screen.getByText('800万円 + 70万円 × 10年')).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '年金形式で受け取る場合'})).toBeInTheDocument();
+        expect(screen.getByRole('figure', {name: '年金形式では公的年金とiDeCo年金を合算'})).toBeInTheDocument();
+        expect(screen.getByText('公的年金等の収入')).toBeInTheDocument();
+        expect(screen.getByText('300万円 − 110万円')).toBeInTheDocument();
+        expect(screen.getByText('190万円')).toBeInTheDocument();
         const articleOrder = [
             screen.getByRole('heading', {name: '税制上の優遇がある'}),
             screen.getByRole('figure', {name: 'iDeCoの所得控除で税負担はどう変わる？'}),
             screen.getByRole('heading', {name: '原則として途中で引き出せない'}),
-            screen.getByRole('heading', {name: '受取方法に応じた控除がある'}),
+            screen.getByRole('heading', {name: '一時金で受け取る場合'}),
             screen.getByRole('figure', {name: 'iDeCoの積立期間と退職所得控除'}),
+            screen.getByRole('heading', {name: '年金形式で受け取る場合'}),
+            screen.getByRole('figure', {name: '年金形式では公的年金とiDeCo年金を合算'}),
         ];
         articleOrder.slice(0, -1).forEach((element, index) => {
             expect(element.compareDocumentPosition(articleOrder[index + 1]) & Node.DOCUMENT_POSITION_FOLLOWING)
