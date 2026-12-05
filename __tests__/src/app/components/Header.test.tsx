@@ -47,6 +47,12 @@ describe('Header', () => {
             expect(screen.getByRole('link', {name: 'お金の学び場'})).toHaveAttribute('href', '/');
         });
 
+        it('一覧へのリンクがトップページを指す', () => {
+            renderWithProvider();
+
+            expect(screen.getByRole('link', {name: '一覧'})).toHaveAttribute('href', '/');
+        });
+
         it('資産形成ロードマップへのリンクが表示される', () => {
             renderWithProvider();
 
