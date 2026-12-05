@@ -37,6 +37,15 @@ export default function PreInvestmentHouseholdPage() {
                         '対応する家計簿アプリや銀行明細では、デビットカードの利用分を自動で集計できる場合があります。ただし、すべての支出が連携・分類されるとは限りません。デビットカードへの切り替えは必須ではなく、手元の明細を使って手入力で整理する方法もあります。',
                     ],
                 },
+                {
+                    id: 'payment-methods',
+                    heading: '支払い方法で支出の感じ方は変わる',
+                    body: [
+                        '行動経済学や消費者行動の研究では、現金は支払い時に金額を意識しやすく、カード決済では支払いの心理的負担（「支払いの痛み」）が弱まりやすいとする報告があります。クレジットカードを使う条件で現金より高い支払意思額が示された実験や、食品購入でカード払いと現金払いを比較した研究もあります。',
+                        'ただし、これらの研究の多くは現金とカードの比較です。デビットカードがクレジットカードより常に消費を抑えると示されたわけではなく、支払いへの感じ方には個人差もあります。',
+                        '筆者の意見としては、支出を把握しやすくする方法として、クレジットカードよりデビットカードをおすすめします。利用時に口座から引き落とされ、対応する家計簿アプリで自動集計できれば、何にいくら使い、残高がどう変わったかを比較的早く確認しやすいためです。ただし、明細の反映や自動分類のタイミングは金融機関・加盟店・アプリによって異なり、すべての支出がリアルタイムで表示されるとは限りません。支払い方法は無理に変更せず、自分に合う方法を選びましょう。',
+                    ],
+                },
             ]}
             relatedTopic={{href: '/asset-building-roadmap#step-4', title: '家計の収支を改善する'}}
             roadmapHref="/asset-building-roadmap"
@@ -51,8 +60,20 @@ export default function PreInvestmentHouseholdPage() {
                     label: 'J-FLEC「お金のキホン（家計管理編など）」',
                     href: 'https://www.j-flec.go.jp/materials/series-okane-kihon-active/',
                 },
+                {
+                    label: 'Prelec & Simester (2001), “Always Leave Home without It”',
+                    href: 'https://link.springer.com/article/10.1023/A:1008196717017',
+                },
+                {
+                    label: 'Thomas et al. (2011), “How Credit Card Payments Increase Unhealthy Food Purchases”',
+                    href: 'https://econpapers.repec.org/RePEc:oup:jconrs:doi:10.1086/657331',
+                },
+                {
+                    label: 'Soman (2001), “Effects of Payment Mechanism on Spending Behavior”',
+                    href: 'https://doi.org/10.1086/319621',
+                },
             ]}
-            contentReviewedOn="2026年11月28日"
+            contentReviewedOn="2026年12月6日"
         />
     );
 }

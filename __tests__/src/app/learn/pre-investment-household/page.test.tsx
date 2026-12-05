@@ -9,10 +9,17 @@ describe('PreInvestmentHouseholdPage', () => {
         expect(document.getElementById('household-status')).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '家計簿アプリで記録を効率化する', level: 2})).toBeInTheDocument();
         expect(document.getElementById('expense-tracking-tools')).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '支払い方法で支出の感じ方は変わる', level: 2})).toBeInTheDocument();
         expect(screen.getByText(/残ったお金をすべて投資に回す必要はありません/)).toBeInTheDocument();
         expect(screen.getByText(/家計簿アプリの明細取り込みや自動分類/)).toBeInTheDocument();
         expect(screen.getByText(/デビットカードへの切り替えは必須ではなく/)).toBeInTheDocument();
         expect(screen.getByText(/利用規約、アクセス権限、データの保存・削除方法を確認/)).toBeInTheDocument();
+        expect(screen.getByText(/現金とカードの比較です/)).toBeInTheDocument();
+        expect(screen.getByText(/クレジットカードよりデビットカードをおすすめします/)).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: /Prelec & Simester/})).toHaveAttribute(
+            'href',
+            'https://link.springer.com/article/10.1023/A:1008196717017'
+        );
         expect(screen.queryByText(/投資を始める前にすべての負債を完済すべきとは限りません/)).not.toBeInTheDocument();
         expect(screen.getByText('資産形成ロードマップ 3 / 8')).toBeInTheDocument();
         expect(screen.getByRole('link', {name: /次の地点：家計の収支を改善する/})).toHaveAttribute(
