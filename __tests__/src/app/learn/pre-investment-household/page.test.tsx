@@ -14,8 +14,8 @@ describe('PreInvestmentHouseholdPage', () => {
         expect(screen.getByText(/家計簿アプリの明細取り込みや自動分類/)).toBeInTheDocument();
         expect(screen.getByText(/デビットカードへの切り替えは必須ではなく/)).toBeInTheDocument();
         expect(screen.getByText(/利用規約、アクセス権限、データの保存・削除方法を確認/)).toBeInTheDocument();
-        expect(screen.getByText(/現金とカードの比較です/)).toBeInTheDocument();
-        expect(screen.getByText(/クレジットカードよりデビットカードをおすすめします/)).toBeInTheDocument();
+        expect(screen.getByText(/現金より高い支払意思額/)).toBeInTheDocument();
+        expect(screen.getByText(/デビットカードをおすすめします/)).toBeInTheDocument();
         expect(screen.getByRole('link', {name: /Prelec & Simester/})).toHaveAttribute(
             'href',
             'https://link.springer.com/article/10.1023/A:1008196717017'
