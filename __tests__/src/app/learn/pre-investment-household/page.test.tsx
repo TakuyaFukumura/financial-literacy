@@ -15,9 +15,9 @@ describe('PreInvestmentHouseholdPage', () => {
         expect(screen.getByText(/デビットカードの利用は必須ではありません/)).toBeInTheDocument();
         expect(screen.getByText(/利用規約、アクセス権限、データの保存・削除方法を確認/)).toBeInTheDocument();
         expect(screen.getByText(/現金より高い支払意思額/)).toBeInTheDocument();
-        expect(screen.getByText(/デビットカードをおすすめします/)).toBeInTheDocument();
-        expect(screen.getByText(/支出額と残高の減少をリアルタイムで確認できます/)).toBeInTheDocument();
-        expect(screen.getByText(/いくら使ったかを意識しやすい/)).toBeInTheDocument();
+        expect(screen.getByText(/デビットカードをオススメします/)).toBeInTheDocument();
+        expect(screen.getByText(/家計簿アプリで残高の減少をすぐ確認できます/)).toBeInTheDocument();
+        expect(screen.getByText(/支払いの痛みを認識しやすい/)).toBeInTheDocument();
         expect(screen.getByRole('link', {name: /Prelec & Simester/})).toHaveAttribute(
             'href',
             'https://link.springer.com/article/10.1023/A:1008196717017'
