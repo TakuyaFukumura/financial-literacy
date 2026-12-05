@@ -14,12 +14,6 @@ const topics = [
         description: '目標額や使う時期を考え、状況に応じて見直す方法を学びます。',
     },
     {
-        href: '/learn/pre-investment-household',
-        category: '資産形成の基本',
-        title: '投資を考える前の家計整理',
-        description: '家計の現状、固定費、高金利負債を確認するポイントを学びます。',
-    },
-    {
         href: '/learn/emergency-fund',
         category: '資産形成の基本',
         title: '生活防衛資金',

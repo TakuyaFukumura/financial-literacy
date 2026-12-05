@@ -20,10 +20,11 @@ describe('LearningTopicsPage', () => {
             'href',
             '/learn/compound-interest'
         );
+        expect(within(topics).queryByRole('link', {name: /投資を考える前の家計整理/})).not.toBeInTheDocument();
         expect(within(topics).getByRole('link', {name: /NISA/})).toHaveAttribute(
             'href',
             '/learn/nisa'
         );
-        expect(within(topics).getAllByRole('link')).toHaveLength(20);
+        expect(within(topics).getAllByRole('link')).toHaveLength(19);
     });
 });
