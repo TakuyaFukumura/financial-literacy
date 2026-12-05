@@ -45,7 +45,7 @@ type LearningTopicPageProps = {
     readonly sections: {
         id?: string;
         heading: string;
-        body: string;
+        body: string | readonly string[];
         afterBody?: ReactNode;
     }[];
     readonly diagram?: LearningConceptDiagramProps;
@@ -138,9 +138,12 @@ export default function LearningTopicPage({
                             <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
                                 {section.heading}
                             </h2>
-                            <p className="mt-4 leading-8 text-gray-700 dark:text-gray-300">
-                                {section.body}
-                            </p>
+                            <div className="mt-4 space-y-4 leading-8 text-gray-700 dark:text-gray-300">
+                                {(typeof section.body === 'string' ? [section.body] : section.body)
+                                    .map((paragraph, index) => (
+                                        <p key={`${index}-${paragraph}`}>{paragraph}</p>
+                                    ))}
+                            </div>
                             {section.afterBody}
                         </section>
                     ))}
