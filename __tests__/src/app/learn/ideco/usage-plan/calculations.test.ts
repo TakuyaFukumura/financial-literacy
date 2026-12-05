@@ -30,11 +30,14 @@ describe('iDeCo活用モデルの計算', () => {
         expect(calculateIdecoUsagePlan(0.03).balanceAtEnd).toBe(21_524_268);
     });
 
-    it('年率4%の見込資産額を各拠出期間で計算する', () => {
+    it('年率4%の見込資産額を5年ごとの拠出期間で計算する', () => {
         expect([
+            calculateIdecoUsagePlan(0.04, 60).balanceAtEnd,
             calculateIdecoUsagePlan(0.04, 120).balanceAtEnd,
+            calculateIdecoUsagePlan(0.04, 180).balanceAtEnd,
             calculateIdecoUsagePlan(0.04, 240).balanceAtEnd,
+            calculateIdecoUsagePlan(0.04, 300).balanceAtEnd,
             calculateIdecoUsagePlan(0.04, 360).balanceAtEnd,
-        ]).toEqual([733_480, 10_180_876, 24_165_331]);
+        ]).toEqual([330_895, 733_480, 4_995_490, 10_180_876, 16_489_692, 24_165_331]);
     });
 });
