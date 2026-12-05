@@ -21,6 +21,10 @@ describe('IdecoPage', () => {
         expect(screen.getByRole('figure', {name: 'iDeCoの積立期間と退職所得控除'})).toBeInTheDocument();
         expect(screen.getByText('40万円 × 10年')).toBeInTheDocument();
         expect(screen.getByText('800万円 + 70万円 × 10年')).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: '30歳から積み立てるiDeCo活用モデルを見る'})).toHaveAttribute(
+            'href',
+            '/learn/ideco/usage-plan'
+        );
         expect(screen.getByRole('heading', {name: '年金形式で受け取る場合'})).toBeInTheDocument();
         expect(screen.getByRole('figure', {name: '年金形式では公的年金とiDeCo年金を合算'})).toBeInTheDocument();
         expect(screen.getByText('年180万円')).toBeInTheDocument();

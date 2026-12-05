@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import Link from 'next/link';
 import LearningTopicPage from '../LearningTopicPage';
 import IdecoIncomeDeductionDiagram from './IdecoIncomeDeductionDiagram';
 import IdecoPensionDeductionDiagram from './IdecoPensionDeductionDiagram';
@@ -33,7 +34,22 @@ export default function IdecoPage() {
                 {
                     heading: '一時金で受け取る場合',
                     body: '一時金は退職所得控除の対象です。控除額は掛金を拠出した期間をもとに計算し、会社の退職金などとの期間の重なりや受取時期によって調整されることがあります。',
-                    afterBody: <IdecoRetirementDeductionDiagram/>,
+                    afterBody: (
+                        <>
+                            <IdecoRetirementDeductionDiagram/>
+                            <Link
+                                href="/learn/ideco/usage-plan"
+                                className="mt-4 flex items-center justify-between rounded-xl border border-emerald-200
+                                bg-emerald-50 p-5 font-semibold text-gray-900 transition hover:border-emerald-400
+                                focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700
+                                dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-white
+                                dark:hover:border-emerald-600 dark:focus-visible:outline-emerald-400"
+                            >
+                                <span>30歳から積み立てるiDeCo活用モデルを見る</span>
+                                <span aria-hidden="true" className="text-emerald-700 dark:text-emerald-400">→</span>
+                            </Link>
+                        </>
+                    ),
                 },
                 {
                     heading: '年金形式で受け取る場合',
