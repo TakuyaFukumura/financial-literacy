@@ -2,24 +2,6 @@ import Link from 'next/link';
 
 const topics = [
     {
-        href: '/learn/investment-purpose',
-        category: '資産形成の基本',
-        title: '投資目的を考える',
-        description: '投資する目的や、投資以外の方法も含めて考えるポイントを学びます。',
-    },
-    {
-        href: '/learn/investment-goal',
-        category: '資産形成の基本',
-        title: '投資目標を設定する',
-        description: '目標額や使う時期を考え、状況に応じて見直す方法を学びます。',
-    },
-    {
-        href: '/learn/emergency-fund',
-        category: '資産形成の基本',
-        title: '生活防衛資金',
-        description: '病気や失業などの急な出費に備える資金の考え方を学びます。',
-    },
-    {
         href: '/learn/simple-interest',
         category: '資産形成の基本',
         title: '単利',
@@ -30,18 +12,6 @@ const topics = [
         category: '資産形成の基本',
         title: '複利',
         description: '利息が利息を生む仕組みを、基礎から学びます。',
-    },
-    {
-        href: '/learn/long-term-installment-diversified',
-        category: '資産形成の基本',
-        title: '長期・積立・分散投資',
-        description: '投資期間や購入方法、投資先を考える基本を学びます。',
-    },
-    {
-        href: '/learn/dollar-cost-averaging',
-        category: '資産形成の基本',
-        title: 'ドル・コスト平均法',
-        description: '定期的に一定額を投資する方法と注意点を学びます。',
     },
     {
         href: '/learn/r-g',
@@ -92,18 +62,6 @@ const topics = [
         description: '配当金や利子など、資産を保有して得る収益とリスクを学びます。',
     },
     {
-        href: '/learn/nisa',
-        category: '制度を知る',
-        title: 'NISA',
-        description: '投資の利益が非課税になる制度の基本を学びます。',
-    },
-    {
-        href: '/learn/index-investing',
-        category: '投資信託の基礎',
-        title: 'インデックス投資',
-        description: '指数に連動する投資の仕組みやリスクを学びます。',
-    },
-    {
         href: '/learn/ideco',
         category: '老後資金を準備する',
         title: 'iDeCo',
@@ -127,7 +85,7 @@ export default function LearningTopicsPage() {
                         LEARN
                     </p>
                     <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white sm:text-5xl">
-                        学習テーマ一覧
+                        その他一覧
                     </h1>
                     <p className="mt-5 text-lg leading-8 text-gray-600 dark:text-gray-300">
                         気になるテーマを選んで、お金の知識をひとつずつ学べます。

@@ -53,10 +53,10 @@ describe('Header', () => {
             expect(screen.getByRole('link', {name: 'ロードマップ'})).toHaveAttribute('href', '/');
         });
 
-        it('学習テーマ一覧へのリンクが表示される', () => {
+        it('その他一覧へのリンクが表示される', () => {
             renderWithProvider();
 
-            expect(screen.getByRole('link', {name: '一覧'})).toHaveAttribute('href', '/learn');
+            expect(screen.getByRole('link', {name: 'その他一覧'})).toHaveAttribute('href', '/learn');
         });
 
         it('ロードマップを左側、リスク情報とテーマ切替を右側に配置する', () => {
@@ -64,7 +64,7 @@ describe('Header', () => {
 
             const navigation = screen.getByRole('navigation', {name: 'メインナビゲーション'});
             const roadmapLink = within(navigation).getByRole('link', {name: 'ロードマップ'});
-            const topicsLink = within(navigation).getByRole('link', {name: '一覧'});
+            const topicsLink = within(navigation).getByRole('link', {name: 'その他一覧'});
             const risksLink = within(navigation).getByRole('link', {name: 'リスクと落とし穴'});
             const themeButton = within(navigation).getByRole('button');
 

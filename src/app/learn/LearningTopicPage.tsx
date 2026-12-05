@@ -73,7 +73,7 @@ export default function LearningTopicPage({
                                               category,
                                               title,
                                               backHref = '/learn',
-                                              backLabel = 'テーマ一覧へ戻る',
+                                              backLabel = 'その他一覧へ戻る',
                                               tags,
                                               introduction,
                                               sections,

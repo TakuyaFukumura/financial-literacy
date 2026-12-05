@@ -2,27 +2,27 @@ import type {Metadata} from 'next';
 import LearningTopicPage from '../LearningTopicPage';
 
 export const metadata: Metadata = {
-    title: '投資を考える前の家計整理 | お金の学び場',
-    description: '家計の収支、固定費、高金利負債を確認し、投資を考える前に家計を整理する方法を学びます。',
+    title: '家計の現状を把握する方法 | お金の学び場',
+    description: '手取り収入と毎月の支出を書き出し、現在の家計の収支を把握する方法を学びます。',
 };
 
 export default function PreInvestmentHouseholdPage() {
     return (
         <LearningTopicPage
             category="資産形成の基本"
-            title="投資を考える前の家計整理"
+            title="家計の現状を把握する方法"
             diagram={{
-                title: '投資の前に家計の土台を確認する',
-                description: '収支・負債・手元資金を把握し、無理のない範囲で投資を考えます。',
+                title: '手取り収入と毎月の支出を整理する',
+                description: '収入と支出を書き出し、現在の収支を確認します。',
                 layout: 'steps',
                 items: [
-                    {label: '収支を見える化', detail: '手取り収入と毎月の支出を書き出す。'},
-                    {label: '契約と負債を確認', detail: '固定費や高金利負債の残高・金利・返済条件を見直す。'},
-                    {label: '手元資金を確保', detail: '生活に必要な資金を確保したうえで、投資額を考える。'},
+                    {label: '収入を確認', detail: '給与明細などで手取り収入を確認する。'},
+                    {label: '支出を書き出す', detail: '毎月の支出と年払い・不定期な出費を整理する。'},
+                    {label: '収支を比べる', detail: '収入と支出を比べて家計の現状を把握する。'},
                 ],
             }}
-            tags={['初心者', '資産形成', '家計管理', 'ローン']}
-            introduction="投資を考える前に、まず家計の現状を把握し、収支や負債を確認してみましょう。ここで紹介するのは確認の観点で、特定の節約額・返済方法・投資額を指示するものではありません。家計の情報を入力・保存する必要もありません。"
+            tags={['初心者', '資産形成', '家計管理']}
+            introduction="家計を見直す最初の一歩として、手取り収入と毎月の支出を書き出し、現在の収支を把握しましょう。ここで紹介するのは確認の方法で、特定の節約額や投資額を指示するものではありません。"
             sections={[
                 {
                     id: 'household-status',
@@ -30,23 +30,29 @@ export default function PreInvestmentHouseholdPage() {
                     body: '給与明細などで手取り収入を確認し、銀行口座やカードの明細などを使って、住居費、光熱費、通信費、食費、保険料、返済額など毎月の支出を整理します。年払いの費用や不定期な出費も別に書き出しておくと、毎月の収支だけでは見えにくい支出を把握できます。収入と支出を比べることは、家計を理解するための一歩です。残ったお金をすべて投資に回す必要はありません。',
                 },
                 {
-                    id: 'fixed-costs',
-                    heading: '固定費などの契約と利用状況を見直す',
-                    body: '住居費、通信費、保険料、サブスクリプションなど、定期的に支払っている費用について、実際の利用状況や契約内容を確認します。見直す場合は、必要な保障やサービスが失われないか、契約期間や解約料などの条件も確認しましょう。すべての費用を減らすことが目的ではありません。無理のない範囲で、現在の暮らしに合っているかを考えます。',
+                    id: 'expense-tracking-tools',
+                    heading: '家計簿アプリで記録を効率化する',
+                    body: [
+                        '記録の手間を減らしたい場合は、家計簿アプリの明細取り込みや自動分類を利用する方法もあります。銀行口座やカードを連携する前に、連携先やアプリの運営者、利用規約、アクセス権限、データの保存・削除方法を確認しましょう。自動分類に誤りがないか、現金払い・年払いなどの支出が漏れていないかも定期的に確認してください。',
+                        '対応する家計簿アプリや銀行明細では、デビットカードの利用分を自動で集計できる場合があります。ただし、すべての支出が連携・分類されるとは限りません。デビットカードの利用は必須ではありません。',
+                    ],
                 },
                 {
-                    id: 'debts',
-                    heading: '高金利負債の残高・金利・返済条件を確認する',
-                    body: 'カードローンやリボ払いなどの借入れがある場合は、残高、金利、毎月の返済額、手数料、返済日などを契約書や利用明細で確認します。返済額と残高の変化を把握し、返済が難しい、または条件がよく分からない場合は、借入先や公的な相談窓口に早めに相談してください。投資を始める前にすべての負債を完済すべきとは限りません。個別の返済方法を一律に決めつけず、必要に応じて専門の相談先を利用しましょう。',
+                    id: 'payment-methods',
+                    heading: '備考：支払い方法で支出の感じ方は変わる',
+                    body: [
+                        '行動経済学や消費者行動の研究では、現金は支払い時に金額を意識しやすく、カード決済では支払いの心理的負担（「支払いの痛み」）が弱まりやすいとする報告があります。クレジットカードを使う条件で現金より高い支払意思額が示された実験や、食品購入でカード払いと現金払いを比較した研究もあります。',
+                        '筆者としてはデビットカードをオススメします。クレジットカードと異なって利用時に即引き落とされますし、家計簿アプリで残高の減少をすぐ確認できます。金額の変化が見えることで、支払いの痛みを認識しやすいと思っています。',
+                    ],
                 },
             ]}
-            relatedTopic={{href: '/learn/emergency-fund', title: '生活防衛資金'}}
+            relatedTopic={{href: '/asset-building-roadmap#step-4', title: '家計の収支を改善する'}}
             roadmapHref="/asset-building-roadmap"
             roadmapProgress={{
-                step: 5,
+                step: 3,
                 totalSteps: 8,
-                nextHref: '/asset-building-roadmap#step-6',
-                nextTitle: '生活防衛資金の考え方を知る',
+                nextHref: '/asset-building-roadmap#step-4',
+                nextTitle: '家計の収支を改善する',
             }}
             references={[
                 {
@@ -54,15 +60,19 @@ export default function PreInvestmentHouseholdPage() {
                     href: 'https://www.j-flec.go.jp/materials/series-okane-kihon-active/',
                 },
                 {
-                    label: '金融庁「多重債務者対策・貸金業法等について」',
-                    href: 'https://www.fsa.go.jp/policy/kashikin/index.html',
+                    label: 'Prelec & Simester (2001), “Always Leave Home without It”',
+                    href: 'https://link.springer.com/article/10.1023/A:1008196717017',
                 },
                 {
-                    label: '消費者庁「消費者ホットライン」',
-                    href: 'https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/hotline/',
+                    label: 'Thomas et al. (2011), “How Credit Card Payments Increase Unhealthy Food Purchases”',
+                    href: 'https://econpapers.repec.org/RePEc:oup:jconrs:doi:10.1086/657331',
+                },
+                {
+                    label: 'Soman (2001), “Effects of Payment Mechanism on Spending Behavior”',
+                    href: 'https://doi.org/10.1086/319621',
                 },
             ]}
-            contentReviewedOn="2026年11月28日"
+            contentReviewedOn="2026年12月6日"
         />
     );
 }

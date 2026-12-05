@@ -44,17 +44,17 @@ describe('AssetBuildingRoadmapPage', () => {
             expect(within(roadmap).getByRole('heading', {name: title, level: 3})).toBeInTheDocument();
         }
 
-        expect(within(roadmap).getByRole('link', {name: '家計の現状を把握する'})).toHaveAttribute(
+        expect(within(roadmap).getByRole('link', {name: '現状把握の方法を読む'})).toHaveAttribute(
             'href',
-            '/learn/pre-investment-household#household-status'
+            '/learn/pre-investment-household'
         );
-        expect(within(roadmap).getByRole('link', {name: '固定費などを見直す'})).toHaveAttribute(
+        expect(within(roadmap).getByRole('link', {name: '収支改善の方法を読む'})).toHaveAttribute(
             'href',
-            '/learn/pre-investment-household#fixed-costs'
+            '/learn/household-improvement'
         );
         expect(within(roadmap).getByRole('link', {name: '負債と相談先を確認する'})).toHaveAttribute(
             'href',
-            '/learn/pre-investment-household#debts'
+            '/learn/high-interest-debt'
         );
         expect(within(roadmap).getByRole('link', {name: '生活防衛資金について学ぶ'})).toHaveAttribute(
             'href',
