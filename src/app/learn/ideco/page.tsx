@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import LearningTopicPage from '../LearningTopicPage';
+import IdecoIncomeDeductionDiagram from './IdecoIncomeDeductionDiagram';
 import IdecoRetirementDeductionDiagram from './IdecoRetirementDeductionDiagram';
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default function IdecoPage() {
                 },
                 {
                     heading: '税制上の優遇がある',
-                    body: '掛金は原則として所得控除の対象となり、運用中の利益は非課税です。一時金で受け取る場合は退職所得控除の対象となり、控除額の計算に使う期間が長いほど控除額も大きくなります。会社の退職金などがある場合は、期間の重なりや受取時期によって控除額が調整されることがあります。',
+                    body: '掛金は原則として所得控除の対象となり、運用中の利益は非課税です。所得控除は税額計算の対象となる所得を減らす仕組みで、掛金と同じ額だけ税金が減るわけではありません。一時金で受け取る場合は退職所得控除の対象となり、控除額の計算に使う期間が長いほど控除額も大きくなります。会社の退職金などがある場合は、期間の重なりや受取時期によって控除額が調整されることがあります。',
                 },
                 {
                     heading: '原則として途中で引き出せない',
@@ -42,9 +43,26 @@ export default function IdecoPage() {
                     label: '国税庁「退職金を受け取ったとき（退職所得）」',
                     href: 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm',
                 },
+                {
+                    label: '国税庁「令和7年分 民間給与実態統計調査」',
+                    href: 'https://www.nta.go.jp/publication/statistics/kokuzeicho/minkan/gaiyou/2025.htm',
+                },
+                {
+                    label: '国税庁「給与所得控除」',
+                    href: 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm',
+                },
+                {
+                    label: '国税庁「基礎控除」',
+                    href: 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm',
+                },
+                {
+                    label: '国税庁「所得税の税率」',
+                    href: 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm',
+                },
             ]}
             contentReviewedOn="2026年12月5日"
         >
+            <IdecoIncomeDeductionDiagram/>
             <IdecoRetirementDeductionDiagram/>
         </LearningTopicPage>
     );
