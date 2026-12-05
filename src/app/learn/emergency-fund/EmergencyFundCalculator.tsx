@@ -6,8 +6,8 @@ const MONTH_PRESETS = [3, 6, 12] as const;
 const MAX_MONTHS = 60;
 
 export default function EmergencyFundCalculator() {
-    const [monthlyExpenses, setMonthlyExpenses] = useState('18');
-    const [months, setMonths] = useState('6');
+    const [monthlyExpenses, setMonthlyExpenses] = useState('20');
+    const [months, setMonths] = useState('3');
 
     const monthlyAmount = Number(monthlyExpenses);
     const monthlyAmountInTenths = Math.round(monthlyAmount * 10);
