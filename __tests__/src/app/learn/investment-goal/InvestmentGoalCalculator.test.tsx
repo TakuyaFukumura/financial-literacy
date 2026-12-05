@@ -15,6 +15,33 @@ describe('RetirementGoalAmountCalculator', () => {
 });
 
 describe('MonthlyInvestmentCalculator', () => {
+    it.each([
+        {
+            scenario: '準備資金の運用益で目標に届く場合',
+            inputs: [['目標額（円）', '2000000']],
+            zeroRateAmount: '3,334円',
+        },
+        {
+            scenario: '準備済みの額が必要額を上回る場合',
+            inputs: [['すでに準備できている金額（円）', '20000000']],
+        },
+        {
+            scenario: '既存資金と積立額で目標を超える場合',
+            inputs: [['目標額（円）', '1000000']],
+        },
+    ])('$scenarioは追加投資額を0円にする', ({inputs, zeroRateAmount}) => {
+        render(<MonthlyInvestmentCalculator/>);
+
+        for (const [label, value] of inputs) {
+            fireEvent.change(screen.getByLabelText(label), {target: {value}});
+        }
+
+        if (zeroRateAmount) {
+            expect(screen.getByRole('row', {name: /0%/})).toHaveTextContent(zeroRateAmount);
+        }
+        expect(screen.getByRole('row', {name: /4%/})).toHaveTextContent('0円');
+    });
+
     it('準備済み資金を利回りシナリオに応じて運用した場合の月額を比較する', () => {
         render(<MonthlyInvestmentCalculator/>);
 
@@ -32,22 +59,6 @@ describe('MonthlyInvestmentCalculator', () => {
         expect(screen.getByRole('row', {name: /0%/})).toHaveTextContent('70,000円');
     });
 
-    it('準備済みの資金も各シナリオの年率で増える前提で計算する', () => {
-        render(<MonthlyInvestmentCalculator/>);
-
-        fireEvent.change(screen.getByLabelText('目標額（円）'), {target: {value: '2000000'}});
-        expect(screen.getByRole('row', {name: /0%/})).toHaveTextContent('3,334円');
-        expect(screen.getByRole('row', {name: /4%/})).toHaveTextContent('0円');
-    });
-
-    it('準備済みの額が必要額を上回る場合、追加の投資額を0円にする', () => {
-        render(<MonthlyInvestmentCalculator/>);
-
-        fireEvent.change(screen.getByLabelText('すでに準備できている金額（円）'), {target: {value: '20000000'}});
-
-        expect(screen.getByRole('row', {name: /4%/})).toHaveTextContent('0円');
-    });
-
     it('無効な期間では計算結果を表示しない', () => {
         render(<MonthlyInvestmentCalculator/>);
 
@@ -57,11 +68,4 @@ describe('MonthlyInvestmentCalculator', () => {
         expect(screen.queryByRole('status')).not.toBeInTheDocument();
     });
 
-    it('既存資金と積立額がシナリオ利回りで目標を超えると追加投資額を0円にする', () => {
-        render(<MonthlyInvestmentCalculator/>);
-
-        fireEvent.change(screen.getByLabelText('目標額（円）'), {target: {value: '1000000'}});
-
-        expect(screen.getByRole('row', {name: /4%/})).toHaveTextContent('0円');
-    });
 });
