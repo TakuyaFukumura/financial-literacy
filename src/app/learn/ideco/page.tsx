@@ -40,6 +40,10 @@ export default function IdecoPage() {
                     href: 'https://www.ideco-koushiki.jp/faq/',
                 },
                 {
+                    label: 'iDeCo公式サイト「2026年12月の制度改正」',
+                    href: 'https://www.ideco-koushiki.jp/library/pdf/notice202612-01.pdf',
+                },
+                {
                     label: '国税庁「退職金を受け取ったとき（退職所得）」',
                     href: 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm',
                 },
