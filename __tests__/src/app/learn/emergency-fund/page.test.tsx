@@ -1,7 +1,28 @@
-import {render, screen} from '@testing-library/react';
+import {fireEvent, render, screen} from '@testing-library/react';
 import EmergencyFundPage from '../../../../../src/app/learn/emergency-fund/page';
 
 describe('EmergencyFundPage', () => {
+    it('生活費と月数から目標額を計算し、月数の候補を選べる', () => {
+        render(<EmergencyFundPage/>);
+
+        expect(screen.getByRole('status')).toHaveTextContent('目標額の目安：1,080,000円');
+
+        fireEvent.change(screen.getByLabelText('月々の生活費（円）'), {target: {value: '250000'}});
+        fireEvent.click(screen.getByRole('button', {name: '12か月'}));
+
+        expect(screen.getByRole('status')).toHaveTextContent('目標額の目安：3,000,000円');
+    });
+
+    it('無効な入力では目標額を計算しない', () => {
+        render(<EmergencyFundPage/>);
+
+        fireEvent.change(screen.getByLabelText('備えたい月数（1〜60か月）'), {target: {value: '61'}});
+
+        expect(screen.getByRole('status')).toHaveTextContent(
+            '生活費は1円以上の整数、月数は1〜60か月の整数で入力してください。'
+        );
+    });
+
     it('生活防衛資金の役割、目安額、管理方法を説明する', () => {
         render(<EmergencyFundPage/>);
 

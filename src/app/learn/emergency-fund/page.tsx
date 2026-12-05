@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import EmergencyFundCalculator from './EmergencyFundCalculator';
 import LearningTopicPage from '../LearningTopicPage';
 
 export const metadata: Metadata = {
@@ -55,6 +56,8 @@ export default function EmergencyFundPage() {
                 nextHref: '/learn/long-term-installment-diversified',
                 nextTitle: '投資の基礎：長期・積立・分散',
             }}
-        />
+        >
+            <EmergencyFundCalculator/>
+        </LearningTopicPage>
     );
 }
