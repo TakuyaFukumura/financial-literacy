@@ -1,9 +1,10 @@
 import type {Metadata} from 'next';
 import LearningTopicPage from '../LearningTopicPage';
+import IdecoRetirementDeductionDiagram from './IdecoRetirementDeductionDiagram';
 
 export const metadata: Metadata = {
     title: 'iDeCoの基本 | お金の学び場',
-    description: 'iDeCoの仕組みや税制上の特徴、引き出し制限と運用リスクを学びます。',
+    description: 'iDeCoの仕組みや税制上の特徴、積立期間と退職所得控除の関係を学びます。',
 };
 
 export default function IdecoPage() {
@@ -20,7 +21,7 @@ export default function IdecoPage() {
                 },
                 {
                     heading: '税制上の優遇がある',
-                    body: '掛金は原則として所得控除の対象となり、運用中の利益は非課税です。受け取るときにも税制上の控除がありますが、適用条件や税額は受取方法や他の退職金などによって異なります。',
+                    body: '掛金は原則として所得控除の対象となり、運用中の利益は非課税です。一時金で受け取る場合は退職所得控除の対象となり、控除額の計算に使う期間が長いほど控除額も大きくなります。会社の退職金などがある場合は、期間の重なりや受取時期によって控除額が調整されることがあります。',
                 },
                 {
                     heading: '原則として途中で引き出せない',
@@ -32,6 +33,19 @@ export default function IdecoPage() {
                 },
             ]}
             relatedTopic={{href: '/learn/nisa', title: 'NISA'}}
-        />
+            references={[
+                {
+                    label: 'iDeCo公式サイト「よくあるご質問」',
+                    href: 'https://www.ideco-koushiki.jp/faq/',
+                },
+                {
+                    label: '国税庁「退職金を受け取ったとき（退職所得）」',
+                    href: 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm',
+                },
+            ]}
+            contentReviewedOn="2026年12月5日"
+        >
+            <IdecoRetirementDeductionDiagram/>
+        </LearningTopicPage>
     );
 }
