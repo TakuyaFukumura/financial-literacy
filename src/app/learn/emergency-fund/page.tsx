@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import EmergencyFundCalculator from './EmergencyFundCalculator';
+import LearningConceptDiagram from '../LearningConceptDiagram';
 import LearningTopicPage from '../LearningTopicPage';
 
 export const metadata: Metadata = {
@@ -12,26 +13,29 @@ export default function EmergencyFundPage() {
         <LearningTopicPage
             category="資産形成の基本"
             title="生活防衛資金"
-            diagram={{
-                title: '生活費から目標額を考える',
-                description: '備えたい月数は一律ではありません。収入の安定性や家族構成などに応じて決めます。',
-                layout: 'steps',
-                items: [
-                    {label: '必要な月々の支出', detail: '住居費・食費・光熱費など、収入が減っても必要な額を見積もる。'},
-                    {label: '備えたい月数を決める', detail: '一般的な目安の例は3か月から1年程度。'},
-                    {label: '目標額を計算', detail: '必要な月々の支出 × 備えたい月数で目安を出す。'},
-                ],
-            }}
             tags={['資産形成', '預金', '初心者']}
             introduction="生活防衛資金は、失業や病気、災害などで収入が減ったり、急な支出が生じたりしたときに、生活を支えるためのお金です。投資に回す資金や、旅行・住宅購入など予定している支出とは分けて考えます。"
             sections={[
                 {
                     heading: 'いくら必要かは状況によって変わる',
                     body: '日本FP協会は、緊急資金の目安として生活費の3か月分から1年分を示しています。たとえば1か月の生活費が20万円なら、60万〜240万円が計算上の目安です。ただし、必要な期間や金額は一律ではありません。収入の安定性、家族構成、再就職までにかかる時間、利用できる公的給付や保険などを踏まえて考えましょう。',
+                    afterBody: (
+                        <LearningConceptDiagram
+                            title="生活費から目標額を考える"
+                            description="備えたい月数は一律ではありません。収入の安定性や家族構成などに応じて決めます。"
+                            layout="steps"
+                            items={[
+                                {label: '必要な月々の支出', detail: '住居費・食費・光熱費など、収入が減っても必要な額を見積もる。'},
+                                {label: '備えたい月数を決める', detail: '一般的な目安の例は3か月から1年程度。'},
+                                {label: '目標額を計算', detail: '必要な月々の支出 × 備えたい月数で目安を出す。'},
+                            ]}
+                        />
+                    ),
                 },
                 {
                     heading: '自分の目標額を計算する',
                     body: 'まず、住居費、食費、光熱費、通信費など、収入が減ったときにも必要になる月々の支出を見積もります。その金額に、備えたい月数を掛けると目標額の目安が出ます。例として、最低限の生活費が月18万円で6か月分を備えるなら、18万円×6か月＝108万円です。家計や働き方が変わったときは、目標額も見直しましょう。',
+                    afterBody: <EmergencyFundCalculator/>,
                 },
                 {
                     heading: 'すぐ使える形で、投資資金と分けておく',
@@ -56,8 +60,6 @@ export default function EmergencyFundPage() {
                 nextHref: '/learn/long-term-installment-diversified',
                 nextTitle: '投資の基礎：長期・積立・分散',
             }}
-        >
-            <EmergencyFundCalculator/>
-        </LearningTopicPage>
+        />
     );
 }

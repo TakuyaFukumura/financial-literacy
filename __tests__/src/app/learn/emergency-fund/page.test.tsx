@@ -2,6 +2,25 @@ import {fireEvent, render, screen} from '@testing-library/react';
 import EmergencyFundPage from '../../../../../src/app/learn/emergency-fund/page';
 
 describe('EmergencyFundPage', () => {
+    it('目安を読んだあとに図解、計算方法、計算ツールの順で表示する', () => {
+        const {container} = render(<EmergencyFundPage/>);
+
+        const firstSection = screen.getByRole('heading', {name: 'いくら必要かは状況によって変わる'}).closest('section');
+        const secondSection = screen.getByRole('heading', {name: '自分の目標額を計算する'}).closest('section');
+        const diagram = screen.getByRole('figure', {name: '生活費から目標額を考える'});
+        const calculator = screen.getByRole('heading', {name: '生活防衛資金を計算してみる'});
+        const pageText = container.textContent ?? '';
+
+        expect(firstSection).toContainElement(diagram);
+        expect(secondSection).toContainElement(calculator);
+        expect(pageText.indexOf('いくら必要かは状況によって変わる')).toBeLessThan(
+            pageText.indexOf('生活費から目標額を考える')
+        );
+        expect(pageText.indexOf('自分の目標額を計算する')).toBeLessThan(
+            pageText.indexOf('生活防衛資金を計算してみる')
+        );
+    });
+
     it('生活費と月数から目標額を計算し、月数の候補を選べる', () => {
         render(<EmergencyFundPage/>);
 
