@@ -25,6 +25,6 @@ describe('InvestmentPurposePage', () => {
             'href',
             'https://www.j-flec.go.jp/public/learn/columns/%e8%b3%87%e7%94%a3%e3%82%92%e3%81%b5%e3%82%84%e3%81%99%e3%81%9f%e3%82%81%e3%81%ab%e7%9f%a5%e3%81%a3%e3%81%a6%e3%81%8a%e3%81%8d%e3%81%9f%e3%81%84%e3%83%aa%e3%82%b9%e3%82%af%e3%81%a8%e6%8a%95%e8%b3%87/'
         );
-        expect(screen.queryByRole('link', {name: 'テーマ一覧へ戻る'})).not.toBeInTheDocument();
+        expect(screen.queryByRole('link', {name: 'その他一覧へ戻る'})).not.toBeInTheDocument();
     });
 });

@@ -47,6 +47,6 @@ describe('InvestmentGoalPage', () => {
             'href',
             'https://www.stat.go.jp/data/kakei/2025np/index.htm'
         );
-        expect(screen.queryByRole('link', {name: 'テーマ一覧へ戻る'})).not.toBeInTheDocument();
+        expect(screen.queryByRole('link', {name: 'その他一覧へ戻る'})).not.toBeInTheDocument();
     });
 });

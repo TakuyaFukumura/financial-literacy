@@ -61,7 +61,7 @@ export default function Header() {
                             focus-visible:outline-emerald-700 dark:text-gray-300 dark:hover:bg-gray-700
                             dark:focus-visible:outline-emerald-400 sm:px-3 sm:text-sm"
                         >
-                            一覧
+                            その他一覧
                         </Link>
                         <Link
                             href="/risks-and-pitfalls"
