@@ -38,6 +38,11 @@ export default function PreInvestmentHouseholdPage() {
                     ],
                 },
                 {
+                    id: 'monthly-average',
+                    heading: '毎月の平均支出を把握する',
+                    body: '月ごとの支出には変動があるため、家計簿などに最低3か月分を目安に記録し、月平均を把握すると家計の傾向をつかみやすくなります。年払いの費用や不定期な出費も記録しておくと、毎月の支出だけでは見えにくい負担も確認できます。3か月分の記録はあくまで目安で、家計を把握するための必須条件ではありません。',
+                },
+                {
                     id: 'payment-methods',
                     heading: '備考：支払い方法で支出の感じ方は変わる',
                     body: [

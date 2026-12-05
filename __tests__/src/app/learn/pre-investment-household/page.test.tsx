@@ -9,8 +9,16 @@ describe('PreInvestmentHouseholdPage', () => {
         expect(document.getElementById('household-status')).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '家計簿アプリで記録を効率化する', level: 2})).toBeInTheDocument();
         expect(document.getElementById('expense-tracking-tools')).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '毎月の平均支出を把握する', level: 2})).toBeInTheDocument();
+        expect(document.getElementById('monthly-average')).toBeInTheDocument();
+        const sectionHeadings = screen.getAllByRole('heading', {level: 2}).map((heading) => heading.textContent);
+        expect(sectionHeadings.indexOf('毎月の平均支出を把握する')).toBeLessThan(
+            sectionHeadings.indexOf('備考：支払い方法で支出の感じ方は変わる')
+        );
         expect(screen.getByRole('heading', {name: '備考：支払い方法で支出の感じ方は変わる', level: 2})).toBeInTheDocument();
         expect(screen.getByText(/残ったお金をすべて投資に回す必要はありません/)).toBeInTheDocument();
+        expect(screen.getByText(/最低3か月分を目安に記録し、月平均を把握/)).toBeInTheDocument();
+        expect(screen.getByText(/3か月分の記録はあくまで目安で、家計を把握するための必須条件ではありません/)).toBeInTheDocument();
         expect(screen.getByText(/家計簿アプリの明細取り込みや自動分類/)).toBeInTheDocument();
         expect(screen.getByText(/デビットカードの利用は必須ではありません/)).toBeInTheDocument();
         expect(screen.getByText(/利用規約、アクセス権限、データの保存・削除方法を確認/)).toBeInTheDocument();
