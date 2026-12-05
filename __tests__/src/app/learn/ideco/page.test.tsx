@@ -21,6 +21,17 @@ describe('IdecoPage', () => {
         expect(screen.getByRole('figure', {name: 'iDeCoの積立期間と退職所得控除'})).toBeInTheDocument();
         expect(screen.getByText('40万円 × 10年')).toBeInTheDocument();
         expect(screen.getByText('800万円 + 70万円 × 10年')).toBeInTheDocument();
+        const articleOrder = [
+            screen.getByRole('heading', {name: '税制上の優遇がある'}),
+            screen.getByRole('figure', {name: 'iDeCoの所得控除で税負担はどう変わる？'}),
+            screen.getByRole('heading', {name: '原則として途中で引き出せない'}),
+            screen.getByRole('heading', {name: '受取方法に応じた控除がある'}),
+            screen.getByRole('figure', {name: 'iDeCoの積立期間と退職所得控除'}),
+        ];
+        articleOrder.slice(0, -1).forEach((element, index) => {
+            expect(element.compareDocumentPosition(articleOrder[index + 1]) & Node.DOCUMENT_POSITION_FOLLOWING)
+                .toBeTruthy();
+        });
         expect(screen.getByRole('link', {name: 'iDeCo公式サイト「よくあるご質問」'})).toHaveAttribute(
             'href',
             'https://www.ideco-koushiki.jp/faq/'

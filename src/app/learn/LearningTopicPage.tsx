@@ -41,7 +41,12 @@ type LearningTopicPageProps = {
     readonly backLabel?: string;
     readonly tags: readonly LearningTag[];
     readonly introduction: string;
-    readonly sections: { id?: string; heading: string; body: string }[];
+    readonly sections: {
+        id?: string;
+        heading: string;
+        body: string;
+        afterBody?: ReactNode;
+    }[];
     readonly relatedTopic: { href: string; title: string };
     readonly relatedTopicLabel?: string;
     readonly references?: readonly { label: string; href: string }[];
@@ -131,6 +136,7 @@ export default function LearningTopicPage({
                             <p className="mt-4 leading-8 text-gray-700 dark:text-gray-300">
                                 {section.body}
                             </p>
+                            {section.afterBody}
                         </section>
                     ))}
                 </div>

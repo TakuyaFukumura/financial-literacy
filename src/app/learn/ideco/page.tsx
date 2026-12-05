@@ -22,11 +22,17 @@ export default function IdecoPage() {
                 },
                 {
                     heading: '税制上の優遇がある',
-                    body: '掛金は原則として所得控除の対象となり、運用中の利益は非課税です。所得控除は税額計算の対象となる所得を減らす仕組みで、掛金と同じ額だけ税金が減るわけではありません。一時金で受け取る場合は退職所得控除の対象となり、控除額の計算に使う期間が長いほど控除額も大きくなります。会社の退職金などがある場合は、期間の重なりや受取時期によって控除額が調整されることがあります。',
+                    body: '掛金は原則として所得控除の対象となり、運用中の利益は非課税です。所得控除は税額計算の対象となる所得を減らす仕組みで、掛金と同じ額だけ税金が減るわけではありません。',
+                    afterBody: <IdecoIncomeDeductionDiagram/>,
                 },
                 {
                     heading: '原則として途中で引き出せない',
                     body: 'iDeCoの資産は老後のためのもので、原則として60歳になるまで引き出せません。受取開始できる年齢は加入期間などによって変わる場合があります。近いうちに使う予定のあるお金とは分けて考えましょう。',
+                },
+                {
+                    heading: '受取方法に応じた控除がある',
+                    body: '一時金で受け取る場合は退職所得控除、年金形式では公的年金等控除の対象です。一時金の退職所得控除額は掛金を拠出した期間をもとに計算し、会社の退職金などとの期間の重なりや受取時期によって調整されることがあります。',
+                    afterBody: <IdecoRetirementDeductionDiagram/>,
                 },
                 {
                     heading: '加入条件や手数料を確認する',
@@ -65,9 +71,6 @@ export default function IdecoPage() {
                 },
             ]}
             contentReviewedOn="2026年12月5日"
-        >
-            <IdecoIncomeDeductionDiagram/>
-            <IdecoRetirementDeductionDiagram/>
-        </LearningTopicPage>
+        />
     );
 }
