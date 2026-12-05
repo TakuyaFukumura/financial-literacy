@@ -1,6 +1,7 @@
 import {
     calculateIdecoUsagePlan,
     calculateRetirementIncomeDeduction,
+    IDECO_USAGE_PENSION_PLAN,
 } from './idecoUsagePlanCalculations';
 
 const plot = {left: 88, right: 680, top: 50, bottom: 305};
@@ -11,14 +12,18 @@ const periods = [5, 10, 15, 20, 25, 30].map((years) => {
         years,
         age: years + 30,
         deduction: calculateRetirementIncomeDeduction(contributionMonths),
-        projectedAssets: calculateIdecoUsagePlan(0.04, contributionMonths).balanceAtEnd,
+        projectedAssets: calculateIdecoUsagePlan(
+            IDECO_USAGE_PENSION_PLAN.annualReturn,
+            contributionMonths
+        ).balanceAtEnd,
     };
 });
 const ticks = [0, 5_000_000, 10_000_000, 15_000_000, 20_000_000, 25_000_000];
 const maxAmount = ticks[ticks.length - 1];
-const barWidth = 32;
+const barWidth = 40;
 const barGap = 6;
 const yenInManYenFormatter = new Intl.NumberFormat('ja-JP', {maximumFractionDigits: 1});
+const integerYenInManYenFormatter = new Intl.NumberFormat('ja-JP', {maximumFractionDigits: 0});
 
 function yForAmount(amount: number) {
     return plot.bottom - (amount / maxAmount) * (plot.bottom - plot.top);
@@ -26,6 +31,10 @@ function yForAmount(amount: number) {
 
 function formatManYen(amount: number) {
     return `${yenInManYenFormatter.format(amount / 10_000)}万円`;
+}
+
+function formatTruncatedManYen(amount: number) {
+    return `${integerYenInManYenFormatter.format(Math.floor(amount / 10_000))}万円`;
 }
 
 export default function IdecoRetirementDeductionChart() {
@@ -91,8 +100,16 @@ export default function IdecoRetirementDeductionChart() {
                     const groupWidth = (plot.right - plot.left) / periods.length;
                     const barGroupCenter = plot.left + groupWidth * (index + 0.5);
                     const bars = [
-                        {value: period.deduction, color: 'blue'},
-                        {value: period.projectedAssets, color: 'orange'},
+                        {
+                            value: period.deduction,
+                            color: 'blue',
+                            label: '退職所得控除額',
+                        },
+                        {
+                            value: period.projectedAssets,
+                            color: 'orange',
+                            label: '見込資産額（年率4%）',
+                        },
                     ];
 
                     return (
@@ -100,9 +117,21 @@ export default function IdecoRetirementDeductionChart() {
                             {bars.map((bar, barIndex) => {
                                 const center = barGroupCenter + (barIndex === 0 ? -xOffset : xOffset);
                                 const y = yForAmount(bar.value);
+                                const tooltipText = integerYenInManYenFormatter.format(
+                                    Math.floor(bar.value / 10_000)
+                                );
+                                const accessibleLabel = `${period.years}年: ${bar.label} ${formatManYen(bar.value)}`;
+                                const tooltipWidth = 80;
+                                const tooltipX = Math.max(4, Math.min(636, center - tooltipWidth / 2));
+                                const tooltipY = 8;
 
                                 return (
-                                    <g key={bar.color}>
+                                    <g
+                                        key={bar.color}
+                                        className="group"
+                                        tabIndex={0}
+                                        aria-label={accessibleLabel}
+                                    >
                                         <rect
                                             x={center - barWidth / 2}
                                             y={y}
@@ -113,6 +142,24 @@ export default function IdecoRetirementDeductionChart() {
                                                 ? 'fill-blue-600 dark:fill-blue-400'
                                                 : 'fill-orange-500 dark:fill-orange-400'}
                                         />
+                                        <g className="pointer-events-none opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100">
+                                            <rect
+                                                x={tooltipX}
+                                                y={tooltipY}
+                                                width={tooltipWidth}
+                                                height="28"
+                                                rx="4"
+                                                className="fill-gray-900 dark:fill-gray-100"
+                                            />
+                                            <text
+                                                x={tooltipX + tooltipWidth / 2}
+                                                y={tooltipY + 18}
+                                                textAnchor="middle"
+                                                className="fill-white text-[10px] dark:fill-gray-900"
+                                            >
+                                                {tooltipText}
+                                            </text>
+                                        </g>
                                     </g>
                                 );
                             })}
@@ -169,10 +216,10 @@ export default function IdecoRetirementDeductionChart() {
                                     {period.age}歳（{period.years}年）
                                 </th>
                                 <td className="px-3 py-2 text-gray-700 dark:text-gray-300">
-                                    {formatManYen(period.deduction)}
+                                    {formatTruncatedManYen(period.deduction)}
                                 </td>
                                 <td className="px-3 py-2 text-gray-700 dark:text-gray-300">
-                                    {formatManYen(period.projectedAssets)}
+                                    {formatTruncatedManYen(period.projectedAssets)}
                                 </td>
                             </tr>
                         ))}

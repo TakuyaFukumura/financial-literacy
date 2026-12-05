@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import LearningTopicPage from '../../LearningTopicPage';
 import IdecoUsagePlanSimulation from './IdecoUsagePlanSimulation';
+import IdecoPensionDrawdownChart from './IdecoPensionDrawdownChart';
 
 export const metadata: Metadata = {
     title: 'iDeCoの活用モデル | お金の学び場',
@@ -29,6 +30,11 @@ export default function IdecoUsagePlanPage() {
                 {
                     heading: '退職所得控除額と受取時の注意',
                     body: '30年間、掛金を拠出した場合の退職所得控除額は1,500万円です。iDeCo以外の退職金がある場合は、受取時期や勤続期間との重複によって控除額が調整されることがあります。この試算では会社の退職金や他の一時金を含めず、退職所得控除後の課税退職所得の目安までを示しています。実際の税額は他の所得や控除などでも変わるため、受取時は最新の制度で確認してください。',
+                },
+                {
+                    heading: '一時金と年金を組み合わせた場合のモデル',
+                    body: '年率4%で運用した60歳時点の見込資産額から、退職所得控除額相当を一時金で受け取り、残りを20年間の年金として受け取りながら運用する場合の試算です。実際の税額や金融機関ごとの受取条件を示すものではありません。',
+                    afterBody: <IdecoPensionDrawdownChart/>,
                 },
             ]}
             relatedTopic={{href: '/learn/ideco', title: 'iDeCoの基本'}}

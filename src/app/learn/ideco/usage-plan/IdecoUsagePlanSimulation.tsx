@@ -16,6 +16,10 @@ function formatManYen(amount: number) {
     return `${manYenFormatter.format(amount / 10_000)}万円`;
 }
 
+function formatTruncatedManYen(amount: number) {
+    return `${yenFormatter.format(Math.floor(amount / 10_000))}万円`;
+}
+
 export default function IdecoUsagePlanSimulation() {
     const results = IDECO_USAGE_RETURN_RATES.map((rate) => calculateIdecoUsagePlan(rate));
     const totalContributions = results[0].totalContributions;
@@ -61,8 +65,6 @@ export default function IdecoUsagePlanSimulation() {
                 合計拠出額：{formatManYen(totalContributions)} ／ 退職所得控除額：{formatManYen(retirementIncomeDeduction)}
             </p>
 
-            <IdecoRetirementDeductionChart/>
-
             <div className="mt-5 overflow-x-auto">
                 <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
                     <caption className="mb-2 text-left font-semibold text-gray-900 dark:text-white">
@@ -86,16 +88,18 @@ export default function IdecoUsagePlanSimulation() {
                                     {result.annualReturn.toLocaleString('ja-JP', {style: 'percent', maximumFractionDigits: 0})}
                                 </th>
                                 <td className="px-3 py-3 text-gray-700 dark:text-gray-300">
-                                    {formatManYen(result.balanceAtEnd)}
+                                    {formatTruncatedManYen(result.balanceAtEnd)}
                                 </td>
                                 <td className="px-3 py-3 text-gray-700 dark:text-gray-300">
-                                    {formatManYen(result.taxableRetirementIncome)}
+                                    {formatTruncatedManYen(result.taxableRetirementIncome)}
                                 </td>
                             </tr>
                         ))}
                     </tbody>
                 </table>
             </div>
+
+            <IdecoRetirementDeductionChart/>
 
             <figcaption className="mt-4 space-y-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
                 <p>
