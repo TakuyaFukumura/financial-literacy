@@ -57,8 +57,8 @@ const roadmapStops: readonly RoadmapStop[] = [
         title: '家計の現状を把握する',
         description: '手取り収入と毎月の支出を書き出し、現在の収支を確認します。',
         side: 'left',
-        href: '/learn/pre-investment-household#household-status',
-        linkLabel: '家計の現状を把握する',
+        href: '/learn/pre-investment-household',
+        linkLabel: '現状把握の方法を読む',
     },
     {
         step: 4,
@@ -67,8 +67,8 @@ const roadmapStops: readonly RoadmapStop[] = [
         title: '家計の収支を改善する',
         description: '固定費などの契約や利用状況を確認し、見直せる点を考えます。',
         side: 'right',
-        href: '/learn/pre-investment-household#fixed-costs',
-        linkLabel: '固定費などを見直す',
+        href: '/learn/household-improvement',
+        linkLabel: '収支改善の方法を読む',
     },
     {
         step: 5,
@@ -77,7 +77,7 @@ const roadmapStops: readonly RoadmapStop[] = [
         title: '高金利負債への対応を考える',
         description: '残高・金利・返済条件を確認し、必要に応じた相談先を知ります。',
         side: 'left',
-        href: '/learn/pre-investment-household#debts',
+        href: '/learn/high-interest-debt',
         linkLabel: '負債と相談先を確認する',
     },
     {

@@ -12,9 +12,10 @@ describe('LearningTopicsPage', () => {
             'href',
             '/learn/compound-interest'
         );
-        expect(within(topics).queryByRole('link', {name: /投資を考える前の家計整理/})).not.toBeInTheDocument();
-
         const topicHrefs = within(topics).getAllByRole('link').map((link) => link.getAttribute('href'));
+        expect(topicHrefs).not.toContain('/learn/pre-investment-household');
+        expect(topicHrefs).not.toContain('/learn/household-improvement');
+        expect(topicHrefs).not.toContain('/learn/high-interest-debt');
         expect(topicHrefs).not.toContain('/learn/investment-purpose');
         expect(topicHrefs).not.toContain('/learn/investment-goal');
         expect(topicHrefs).not.toContain('/learn/emergency-fund');
