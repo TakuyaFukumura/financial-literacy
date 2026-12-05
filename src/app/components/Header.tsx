@@ -49,7 +49,7 @@ export default function Header() {
                             focus-visible:outline-emerald-700 dark:text-gray-300 dark:hover:bg-gray-700
                             dark:focus-visible:outline-emerald-400 sm:px-3 sm:text-sm"
                         >
-                            一覧
+                            ロードマップ
                         </Link>
                         <Link
                             href="/risks-and-pitfalls"
@@ -61,15 +61,6 @@ export default function Header() {
                         >
                             <span className="sm:hidden">落とし穴</span>
                             <span className="hidden sm:inline">リスクと落とし穴</span>
-                        </Link>
-                        <Link
-                            href="/asset-building-roadmap"
-                            className="rounded-lg px-2 py-2 text-xs font-medium text-emerald-700
-                            hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2
-                            focus-visible:outline-emerald-700 dark:text-emerald-300 dark:hover:bg-gray-700
-                            dark:focus-visible:outline-emerald-400 sm:px-3 sm:text-sm"
-                        >
-                            ロードマップ
                         </Link>
                         <button
                             onClick={handleThemeToggle}

@@ -47,19 +47,10 @@ describe('Header', () => {
             expect(screen.getByRole('link', {name: 'お金の学び場'})).toHaveAttribute('href', '/');
         });
 
-        it('一覧へのリンクがトップページを指す', () => {
+        it('ロードマップへのリンクがトップページを指す', () => {
             renderWithProvider();
 
-            expect(screen.getByRole('link', {name: '一覧'})).toHaveAttribute('href', '/');
-        });
-
-        it('資産形成ロードマップへのリンクが表示される', () => {
-            renderWithProvider();
-
-            expect(screen.getByRole('link', {name: 'ロードマップ'})).toHaveAttribute(
-                'href',
-                '/asset-building-roadmap'
-            );
+            expect(screen.getByRole('link', {name: 'ロードマップ'})).toHaveAttribute('href', '/');
         });
 
         it('リスクと落とし穴の一覧へのリンクが表示される', () => {
