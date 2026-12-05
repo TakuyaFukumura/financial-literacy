@@ -60,7 +60,7 @@ export default function Header() {
                             focus-visible:outline-emerald-700 dark:text-emerald-300 dark:hover:bg-gray-700
                             dark:focus-visible:outline-emerald-400 sm:px-3 sm:text-sm"
                         >
-                            ロードマップを見る
+                            ロードマップ
                         </Link>
                         <button
                             onClick={handleThemeToggle}

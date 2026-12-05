@@ -50,7 +50,7 @@ describe('Header', () => {
         it('資産形成ロードマップへのリンクが表示される', () => {
             renderWithProvider();
 
-            expect(screen.getByRole('link', {name: 'ロードマップを見る'})).toHaveAttribute(
+            expect(screen.getByRole('link', {name: 'ロードマップ'})).toHaveAttribute(
                 'href',
                 '/asset-building-roadmap'
             );
