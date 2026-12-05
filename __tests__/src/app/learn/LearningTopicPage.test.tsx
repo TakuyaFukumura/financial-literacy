@@ -14,7 +14,7 @@ describe('LearningTopicPage', () => {
             />
         );
 
-        expect(screen.getByRole('link', {name: '← テーマ一覧へ戻る'})).toHaveAttribute('href', '/');
+        expect(screen.getByRole('link', {name: '← テーマ一覧へ戻る'})).toHaveAttribute('href', '/learn');
         const tags = screen.getByRole('list', {name: 'タグ'});
         expect(within(tags).getByText('資産形成')).toBeInTheDocument();
         expect(within(tags).getByText('リスク')).toBeInTheDocument();

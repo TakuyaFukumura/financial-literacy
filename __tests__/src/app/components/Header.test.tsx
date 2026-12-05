@@ -53,18 +53,30 @@ describe('Header', () => {
             expect(screen.getByRole('link', {name: 'ロードマップ'})).toHaveAttribute('href', '/');
         });
 
+        it('学習テーマ一覧へのリンクが表示される', () => {
+            renderWithProvider();
+
+            expect(screen.getByRole('link', {name: '一覧'})).toHaveAttribute('href', '/learn');
+        });
+
         it('ロードマップを左側、リスク情報とテーマ切替を右側に配置する', () => {
             renderWithProvider();
 
             const navigation = screen.getByRole('navigation', {name: 'メインナビゲーション'});
             const roadmapLink = within(navigation).getByRole('link', {name: 'ロードマップ'});
+            const topicsLink = within(navigation).getByRole('link', {name: '一覧'});
             const risksLink = within(navigation).getByRole('link', {name: 'リスクと落とし穴'});
             const themeButton = within(navigation).getByRole('button');
 
+            const headerRow = navigation.parentElement;
+            expect(headerRow).toHaveClass('justify-between');
             expect(navigation.firstElementChild).toBe(roadmapLink);
-            expect(roadmapLink.compareDocumentPosition(risksLink)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-            expect(risksLink.parentElement).toBe(themeButton.parentElement);
-            expect(navigation).toHaveClass('justify-between');
+            expect(roadmapLink.parentElement).toBe(navigation);
+            expect(topicsLink.compareDocumentPosition(risksLink)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+            expect(topicsLink.parentElement).toBe(navigation);
+            expect(risksLink.parentElement).toBe(navigation);
+            expect(themeButton.parentElement).toBe(navigation);
+            expect(navigation).toHaveClass('gap-1');
         });
 
         it('リスクと落とし穴の一覧へのリンクが表示される', () => {
