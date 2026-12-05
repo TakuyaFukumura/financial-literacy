@@ -3,6 +3,7 @@ import {
     IDECO_USAGE_PLAN,
     IDECO_USAGE_RETURN_RATES,
 } from './idecoUsagePlanCalculations';
+import IdecoRetirementDeductionChart from './IdecoRetirementDeductionChart';
 
 const yenFormatter = new Intl.NumberFormat('ja-JP', {maximumFractionDigits: 0});
 const manYenFormatter = new Intl.NumberFormat('ja-JP', {maximumFractionDigits: 1});
@@ -59,6 +60,8 @@ export default function IdecoUsagePlanSimulation() {
             <p className="mt-4 rounded-lg bg-gray-50 p-4 text-sm font-semibold text-gray-900 dark:bg-gray-700/50 dark:text-white">
                 合計拠出額：{formatManYen(totalContributions)} ／ 退職所得控除額：{formatManYen(retirementIncomeDeduction)}
             </p>
+
+            <IdecoRetirementDeductionChart/>
 
             <div className="mt-5 overflow-x-auto">
                 <table className="w-full min-w-[36rem] border-collapse text-left text-sm">

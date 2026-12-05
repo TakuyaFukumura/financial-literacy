@@ -10,6 +10,14 @@ describe('IdecoUsagePlanPage', () => {
         expect(screen.getByText('月5,000円')).toBeInTheDocument();
         expect(screen.getByText('月62,000円')).toBeInTheDocument();
         expect(screen.getByText('合計拠出額：1,548万円 ／ 退職所得控除額：1,500万円')).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '積立期間と退職所得控除額の変化'})).toBeInTheDocument();
+        const deductionChart = screen.getByRole('img', {
+            name: '掛金拠出期間10年で400万円、20年で800万円、30年で1,500万円',
+        });
+        expect(deductionChart).toBeInTheDocument();
+        const bars = deductionChart.querySelectorAll('rect');
+        expect(bars).toHaveLength(3);
+        expect([...bars].every((bar) => bar.classList.contains('fill-blue-600'))).toBe(true);
         expect(screen.getByRole('row', {name: '0% 1,548万円 24万円'})).toBeInTheDocument();
         expect(screen.getByRole('row', {name: '3% 2,152.4万円 326.2万円'})).toBeInTheDocument();
         expect(screen.getByRole('row', {name: '5% 2,720.8万円 610.4万円'})).toBeInTheDocument();
