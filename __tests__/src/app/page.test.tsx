@@ -47,6 +47,10 @@ describe('Home', () => {
             'href',
             '/learn/capital-gains'
         );
+        expect(within(topics).getByRole('link', {name: /インカムゲイン/})).toHaveAttribute(
+            'href',
+            '/learn/income-gains'
+        );
         expect(within(topics).getByRole('link', {name: /NISA/})).toHaveAttribute(
             'href',
             '/learn/nisa'
