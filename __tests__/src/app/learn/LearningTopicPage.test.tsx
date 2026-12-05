@@ -66,6 +66,7 @@ describe('LearningTopicPage', () => {
             'href',
             '/asset-building-roadmap'
         );
+        expect(screen.queryByRole('link', {name: '← その他一覧へ戻る'})).not.toBeInTheDocument();
         expect(screen.getByText('資産形成ロードマップ 3 / 8')).toBeInTheDocument();
         expect(screen.getByRole('link', {name: /次の地点：家計の収支を改善する/})).toHaveAttribute(
             'href',

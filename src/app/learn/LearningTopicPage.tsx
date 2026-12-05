@@ -91,12 +91,14 @@ export default function LearningTopicPage({
             className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-amber-50 to-white px-4 py-12 dark:from-gray-900 dark:to-gray-950 sm:px-6 sm:py-20">
             <article className="mx-auto max-w-3xl">
                 <nav aria-label="ページナビゲーション" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-                    <Link
-                        href={backHref}
-                        className="text-emerald-700 hover:underline dark:text-emerald-400"
-                    >
-                        ← {backLabel}
-                    </Link>
+                    {!roadmapHref && (
+                        <Link
+                            href={backHref}
+                            className="text-emerald-700 hover:underline dark:text-emerald-400"
+                        >
+                            ← {backLabel}
+                        </Link>
+                    )}
                     {roadmapHref && (
                         <Link
                             href={roadmapHref}
