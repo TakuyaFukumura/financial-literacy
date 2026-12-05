@@ -11,6 +11,16 @@ export default function AssetPriceBubblePage() {
         <LearningTopicPage
             category="資産形成で知っておきたいリスク"
             title="バブルと資産価格の急落"
+            diagram={{
+                title: '期待と価格が影響し合う例',
+                description: '一つの原因だけで説明できるわけではありませんが、期待や資金の流れが価格変動を強めることがあります。',
+                layout: 'flow',
+                items: [
+                    {label: '上昇への期待', detail: '値上がりが続くと考える人が増える。'},
+                    {label: '買いと資金流入', detail: '購入や借入が増え、価格を押し上げることがある。'},
+                    {label: '期待の変化', detail: '見通しや資金調達環境が変わると、売りが増えて価格が下がることがある。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['投資商品', 'リスク', '経済']}

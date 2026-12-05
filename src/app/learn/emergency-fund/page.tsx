@@ -11,6 +11,16 @@ export default function EmergencyFundPage() {
         <LearningTopicPage
             category="資産形成の基本"
             title="生活防衛資金"
+            diagram={{
+                title: '生活費から目標額を考える',
+                description: '備えたい月数は一律ではありません。収入の安定性や家族構成などに応じて決めます。',
+                layout: 'steps',
+                items: [
+                    {label: '必要な月々の支出', detail: '住居費・食費・光熱費など、収入が減っても必要な額を見積もる。'},
+                    {label: '備えたい月数を決める', detail: '一般的な目安の例は3か月から1年程度。'},
+                    {label: '目標額を計算', detail: '必要な月々の支出 × 備えたい月数で目安を出す。'},
+                ],
+            }}
             tags={['資産形成', '預金', '初心者']}
             introduction="生活防衛資金は、失業や病気、災害などで収入が減ったり、急な支出が生じたりしたときに、生活を支えるためのお金です。投資に回す資金や、旅行・住宅購入など予定している支出とは分けて考えます。"
             sections={[

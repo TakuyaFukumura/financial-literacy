@@ -11,6 +11,15 @@ export default function BinaryOptionsPage() {
         <LearningTopicPage
             category="投資トラブル・商品の注意点"
             title="バイナリーオプション"
+            diagram={{
+                title: '予測結果によって損益が変わる',
+                description: '実際の損益は取引条件によって異なり、予測が当たっても利益が保証されるわけではありません。',
+                layout: 'comparison',
+                items: [
+                    {label: '予測が当たった場合', detail: '受取額は購入額や業者が定める取引条件によって変わる。'},
+                    {label: '予測が外れた場合', detail: '購入額を失う可能性があり、取引を繰り返すと損失が重なることもある。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['投資商品', '投資手法', 'リスク']}

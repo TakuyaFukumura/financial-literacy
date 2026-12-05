@@ -11,6 +11,16 @@ export default function DollarCostAveragingPage() {
         <LearningTopicPage
             category="資産形成の基本"
             title="ドル・コスト平均法"
+            diagram={{
+                title: '毎回1万円を投資したときの購入量',
+                description: '価格が変わっても投資額が一定なら、購入できる口数は価格に応じて変わります。',
+                layout: 'comparison',
+                items: [
+                    {label: '価格 1,000円', detail: '1万円 ÷ 1,000円 = 10口'},
+                    {label: '価格 500円', detail: '1万円 ÷ 500円 = 20口'},
+                    {label: '価格 2,000円', detail: '1万円 ÷ 2,000円 = 5口'},
+                ],
+            }}
             tags={['初心者', '投資手法', '積立', '資産形成', 'リスク']}
             introduction="ドル・コスト平均法は、価格が変動する金融商品を、定期的に一定の金額ずつ購入していく方法です。"
             sections={[

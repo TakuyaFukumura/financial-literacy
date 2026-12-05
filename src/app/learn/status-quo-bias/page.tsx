@@ -11,6 +11,16 @@ export default function StatusQuoBiasPage() {
         <LearningTopicPage
             category="投資判断に影響する認知バイアス"
             title="現状維持バイアスと投資判断"
+            diagram={{
+                title: '今の選択と変更する選択を比べる',
+                description: '変更しないことも選択の一つです。定期的な見直しの機会を決めておく方法があります。',
+                layout: 'steps',
+                items: [
+                    {label: '現状を確認', detail: '今の投資内容や契約を続ける理由を言葉にする。'},
+                    {label: '他の選択肢も比較', detail: '費用・リスク・目的との一致を同じ基準で見比べる。'},
+                    {label: '見直す時期を決める', detail: '定期的に確認し、変更する・しないを改めて判断する。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['資産形成', '投資手法', 'リスク']}

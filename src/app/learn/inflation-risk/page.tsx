@@ -11,6 +11,15 @@ export default function InflationRiskPage() {
         <LearningTopicPage
             category="資産形成で知っておきたいリスク"
             title="インフレリスク"
+            diagram={{
+                title: '預金残高と、買える量は別のもの',
+                description: '物価が上がると、残高が変わらなくても同じ金額で買える量が減ることがあります。',
+                layout: 'comparison',
+                items: [
+                    {label: '額面の金額', detail: '預金通帳に記録された金額。物価が上がっても数字は同じ。'},
+                    {label: '実質的な購買力', detail: 'その金額で買える商品やサービスの量。物価の変化で変わる。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['インフレ', '物価', 'リスク']}

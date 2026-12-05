@@ -11,6 +11,16 @@ export default function PriceVolatilityRiskPage() {
         <LearningTopicPage
             category="資産形成で知っておきたいリスク"
             title="価格変動リスク"
+            diagram={{
+                title: '約61%下落した場合の単純な例',
+                description: '100万円が約39万円になる計算例です。実際の商品では手数料や分配金などで結果が異なり、将来の値動きを示すものではありません。',
+                layout: 'flow',
+                items: [
+                    {label: '投資額 100万円', detail: '日経平均と同じ割合で値動きするものに投資したと仮定。'},
+                    {label: '約61%下落', detail: '2007年の高値から2009年の安値までの下落率を当てはめる。'},
+                    {label: '評価額 約39万円', detail: '単純計算上の評価損は約61万円。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['投資商品', 'リスク']}

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type {ReactNode} from 'react';
+import LearningConceptDiagram, {type LearningConceptDiagramProps} from './LearningConceptDiagram';
 
 export type LearningTag =
     | '資産形成'
@@ -47,6 +48,7 @@ type LearningTopicPageProps = {
         body: string;
         afterBody?: ReactNode;
     }[];
+    readonly diagram?: LearningConceptDiagramProps;
     readonly relatedTopic: { href: string; title: string };
     readonly relatedTopicLabel?: string;
     readonly references?: readonly { label: string; href: string }[];
@@ -75,6 +77,7 @@ export default function LearningTopicPage({
                                               tags,
                                               introduction,
                                               sections,
+                                              diagram,
                                               relatedTopic,
                                               relatedTopicLabel = '次に読む',
                                               references = [],
@@ -126,6 +129,8 @@ export default function LearningTopicPage({
                 </header>
 
                 {children}
+
+                {diagram && <LearningConceptDiagram {...diagram}/>}
 
                 <div className="divide-y divide-gray-200 dark:divide-gray-700">
                     {sections.map((section) => (

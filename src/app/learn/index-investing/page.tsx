@@ -11,6 +11,16 @@ export default function IndexInvestingPage() {
         <LearningTopicPage
             category="投資信託の基礎"
             title="インデックス投資"
+            diagram={{
+                title: '指数に連動することを目指す仕組み',
+                description: '指数に含まれる資産へ分散できる場合がありますが、市場全体の値下がりは避けられません。',
+                layout: 'flow',
+                items: [
+                    {label: '指数', detail: '市場や資産の値動きを表す基準。'},
+                    {label: '投資信託', detail: '指数に連動する運用成果を目指す商品を選ぶ。'},
+                    {label: '確認すること', detail: '投資対象・連動の方法・手数料・値下がりリスクを確認する。'},
+                ],
+            }}
             tags={['初心者', '投資信託', '投資手法', '分散', 'リスク']}
             introduction="インデックス投資とは、日経平均株価など特定の指数に連動する運用成果を目指す投資方法です。投資信託やETFを通じて、指数を構成する複数の資産に投資する方法があります。"
             sections={[

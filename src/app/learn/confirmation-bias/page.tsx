@@ -11,6 +11,16 @@ export default function ConfirmationBiasPage() {
         <LearningTopicPage
             category="投資判断に影響する認知バイアス"
             title="確証バイアスと投資判断"
+            diagram={{
+                title: '最初の見通しを検証する流れ',
+                description: '反対の根拠や見直し条件も記録しておくと、情報の選り好みに気づきやすくなります。',
+                layout: 'steps',
+                items: [
+                    {label: '判断の根拠を書く', detail: 'なぜ投資するのか、不確実な点は何かを記録する。'},
+                    {label: '反対の情報も探す', detail: '異なる立場の情報や、見通しに合わない事実を確かめる。'},
+                    {label: '見直す条件を確認', detail: 'どんな変化があれば判断を再検討するかを振り返る。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['資産形成', '投資手法', 'リスク']}

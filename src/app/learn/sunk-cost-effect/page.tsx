@@ -11,6 +11,15 @@ export default function SunkCostEffectPage() {
         <LearningTopicPage
             category="投資判断に影響する認知バイアス"
             title="サンクコスト効果と投資判断"
+            diagram={{
+                title: '過去に使ったお金と、これからの判断を分ける',
+                description: 'すでに支払った費用は戻らないため、今後の選択はこれからの見通しや条件から考えます。',
+                layout: 'comparison',
+                items: [
+                    {label: '過去の費用', detail: '購入額やこれまでに使った時間。今後の価値を直接示すものではない。'},
+                    {label: 'これからの選択', detail: '保有・追加投資・売却それぞれの将来の見込みやリスクを比べる。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['資産形成', '投資手法', 'リスク']}

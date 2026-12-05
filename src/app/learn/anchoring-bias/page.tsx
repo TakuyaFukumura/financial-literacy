@@ -11,6 +11,15 @@ export default function AnchoringBiasPage() {
         <LearningTopicPage
             category="投資判断に影響する認知バイアス"
             title="アンカリングと投資判断"
+            diagram={{
+                title: '過去の価格と、現在の判断を分ける',
+                description: '買値や過去の高値は、現在の価値や将来価格を保証しません。',
+                layout: 'comparison',
+                items: [
+                    {label: '引きずられやすい数字', detail: '買値・過去の高値・広告の目標価格を判断の基準にしてしまう。'},
+                    {label: '確認したい現在の情報', detail: '投資目的・保有期間・業績・市場環境を複数の観点から見直す。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['資産形成', '投資手法', 'リスク']}

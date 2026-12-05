@@ -11,6 +11,16 @@ export default function DividendCutRiskPage() {
         <LearningTopicPage
             category="資産形成で知っておきたいリスク"
             title="減配リスク"
+            diagram={{
+                title: '配当は企業の状況によって変わる',
+                description: '利益だけでなく、配当を支える現金や今後の投資計画も確認しましょう。',
+                layout: 'flow',
+                items: [
+                    {label: '利益・資金繰り', detail: '業績やキャッシュフロー、借入などを確認する。'},
+                    {label: '配当方針', detail: '企業の方針や配当性向、事業への投資計画を確認する。'},
+                    {label: '配当額の変化', detail: '状況によって減配や無配となり、受取額が変わることがある。'},
+                ],
+            }}
             backHref="/risks-and-pitfalls"
             backLabel="リスクと落とし穴へ戻る"
             tags={['株式', '配当', 'リスク']}

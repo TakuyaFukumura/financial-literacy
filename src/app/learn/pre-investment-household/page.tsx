@@ -11,6 +11,16 @@ export default function PreInvestmentHouseholdPage() {
         <LearningTopicPage
             category="資産形成の基本"
             title="投資を考える前の家計整理"
+            diagram={{
+                title: '投資の前に家計の土台を確認する',
+                description: '収支・負債・手元資金を把握し、無理のない範囲で投資を考えます。',
+                layout: 'steps',
+                items: [
+                    {label: '収支を見える化', detail: '手取り収入と毎月の支出を書き出す。'},
+                    {label: '契約と負債を確認', detail: '固定費や高金利負債の残高・金利・返済条件を見直す。'},
+                    {label: '手元資金を確保', detail: '生活に必要な資金を確保したうえで、投資額を考える。'},
+                ],
+            }}
             tags={['初心者', '資産形成', '家計管理', 'ローン']}
             introduction="投資を考える前に、まず家計の現状を把握し、収支や負債を確認してみましょう。ここで紹介するのは確認の観点で、特定の節約額・返済方法・投資額を指示するものではありません。家計の情報を入力・保存する必要もありません。"
             sections={[
