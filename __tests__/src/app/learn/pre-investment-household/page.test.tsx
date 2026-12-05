@@ -7,6 +7,8 @@ describe('PreInvestmentHouseholdPage', () => {
 
         expect(screen.getByRole('heading', {name: '家計の現状を把握する方法'})).toBeInTheDocument();
         expect(document.getElementById('household-status')).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '家計簿アプリで記録を効率化する', level: 2})).toBeInTheDocument();
+        expect(document.getElementById('expense-tracking-tools')).toBeInTheDocument();
         expect(screen.getByText(/残ったお金をすべて投資に回す必要はありません/)).toBeInTheDocument();
         expect(screen.getByText(/家計簿アプリの明細取り込みや自動分類/)).toBeInTheDocument();
         expect(screen.getByText(/デビットカードへの切り替えは必須ではなく/)).toBeInTheDocument();
