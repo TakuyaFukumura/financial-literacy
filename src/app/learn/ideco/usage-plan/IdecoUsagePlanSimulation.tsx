@@ -17,7 +17,7 @@ function formatManYen(amount: number) {
 }
 
 export default function IdecoUsagePlanSimulation() {
-    const results = IDECO_USAGE_RETURN_RATES.map(calculateIdecoUsagePlan);
+    const results = IDECO_USAGE_RETURN_RATES.map((rate) => calculateIdecoUsagePlan(rate));
     const totalContributions = results[0].totalContributions;
     const retirementIncomeDeduction = results[0].retirementIncomeDeduction;
 
@@ -86,7 +86,7 @@ export default function IdecoUsagePlanSimulation() {
                                     {result.annualReturn.toLocaleString('ja-JP', {style: 'percent', maximumFractionDigits: 0})}
                                 </th>
                                 <td className="px-3 py-3 text-gray-700 dark:text-gray-300">
-                                    {formatManYen(result.balanceAtSixty)}
+                                    {formatManYen(result.balanceAtEnd)}
                                 </td>
                                 <td className="px-3 py-3 text-gray-700 dark:text-gray-300">
                                     {formatManYen(result.taxableRetirementIncome)}

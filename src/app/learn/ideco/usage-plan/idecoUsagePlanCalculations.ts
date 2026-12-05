@@ -28,15 +28,30 @@ export function calculateRetirementIncomeDeduction(contributionMonths: number) {
     return 8_000_000 + (contributionYears - 20) * 700_000;
 }
 
-export function calculateIdecoUsagePlan(annualReturn: IdecoUsageReturnRate) {
+export function calculateIdecoUsagePlan(
+    annualReturn: number,
+    contributionMonths = IDECO_USAGE_PLAN.totalContributionMonths
+) {
+    if (!Number.isFinite(annualReturn) || annualReturn <= -1) {
+        throw new RangeError('年間運用利回りは-100%より大きい有限値で指定してください。');
+    }
+
+    if (
+        !Number.isInteger(contributionMonths) ||
+        contributionMonths < 0 ||
+        contributionMonths > IDECO_USAGE_PLAN.totalContributionMonths
+    ) {
+        throw new RangeError('掛金拠出月数は0から360までの整数で指定してください。');
+    }
+
     const monthlyReturn = (1 + annualReturn) ** (1 / 12) - 1;
     const retirementIncomeDeduction = calculateRetirementIncomeDeduction(
-        IDECO_USAGE_PLAN.totalContributionMonths
+        contributionMonths
     );
     let balance = 0;
     let totalContributions = 0;
 
-    for (let month = 0; month < IDECO_USAGE_PLAN.totalContributionMonths; month += 1) {
+    for (let month = 0; month < contributionMonths; month += 1) {
         const monthlyContribution = month < IDECO_USAGE_PLAN.minimumContributionMonths
             ? IDECO_USAGE_PLAN.minimumMonthlyContribution
             : IDECO_USAGE_PLAN.maximumMonthlyContribution;
@@ -45,14 +60,14 @@ export function calculateIdecoUsagePlan(annualReturn: IdecoUsageReturnRate) {
         totalContributions += monthlyContribution;
     }
 
-    const balanceAtSixty = Math.round(balance);
+    const balanceAtEnd = Math.round(balance);
     const taxableRetirementIncome = Math.floor(
-        Math.max(0, balanceAtSixty - retirementIncomeDeduction) / 2
+        Math.max(0, balanceAtEnd - retirementIncomeDeduction) / 2
     );
 
     return {
         annualReturn,
-        balanceAtSixty,
+        balanceAtEnd,
         totalContributions,
         retirementIncomeDeduction,
         taxableRetirementIncome,
