@@ -12,5 +12,8 @@ describe('CompoundInterestPage', () => {
         expect(screen.getByRole('img', {name: '単利と複利の残高推移'})).toBeInTheDocument();
         expect(screen.getByText('複利（利息を再投資）')).toBeInTheDocument();
         expect(screen.getByText('40')).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '0歳で100万円を投資したら？'})).toBeInTheDocument();
+        expect(screen.getByText(/年率5%なら、70歳時点の残高は約3,043万円です/)).toBeInTheDocument();
+        expect(screen.getByText(/物価上昇も反映していない試算です/)).toBeInTheDocument();
     });
 });
