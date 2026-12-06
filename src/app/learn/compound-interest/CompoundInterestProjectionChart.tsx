@@ -34,13 +34,15 @@ function formatYen(balance: number) {
 }
 
 export default function CompoundInterestProjectionChart() {
-    const [principalInput, setPrincipalInput] = useState('1000000');
+    const [principalInput, setPrincipalInput] = useState('100');
     const [annualRateInput, setAnnualRateInput] = useState('5');
-    const principal = Number(principalInput);
+    const principalInManYen = Number(principalInput);
+    const principal = principalInManYen * 10_000;
     const annualRatePercent = Number(annualRateInput);
     const hasValidInputs = principalInput.trim() !== ''
-        && Number.isSafeInteger(principal)
+        && Number.isSafeInteger(principalInManYen)
         && principal > 0
+        && Number.isSafeInteger(principal)
         && annualRateInput.trim() !== ''
         && Number.isFinite(annualRatePercent)
         && annualRatePercent >= -100;
@@ -71,7 +73,7 @@ export default function CompoundInterestProjectionChart() {
                         htmlFor="compound-interest-principal"
                         className="block text-sm font-semibold text-gray-900 dark:text-white"
                     >
-                        投資元本（円）
+                        投資元本（万円）
                     </label>
                     <input
                         id="compound-interest-principal"
@@ -228,7 +230,7 @@ export default function CompoundInterestProjectionChart() {
                     aria-live="polite"
                     className="mt-4 rounded-lg bg-white p-4 text-gray-700 dark:bg-gray-800 dark:text-gray-300"
                 >
-                    元本は1円以上の整数、利回りは年率-100%以上の計算可能な値で入力してください。
+                    元本は1万円以上の整数、利回りは年率-100%以上の計算可能な値で入力してください。
                 </p>
             )}
         </div>

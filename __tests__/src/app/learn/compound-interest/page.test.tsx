@@ -37,8 +37,10 @@ describe('CompoundInterestPage', () => {
     it('投資元本と利回りの変更に合わせて試算額を更新する', () => {
         render(<CompoundInterestPage/>);
 
-        fireEvent.change(screen.getByRole('spinbutton', {name: '投資元本（円）'}), {
-            target: {value: '2000000'},
+        const principalInput = screen.getByRole('spinbutton', {name: '投資元本（万円）'});
+        expect(principalInput).toHaveValue(100);
+        fireEvent.change(principalInput, {
+            target: {value: '200'},
         });
         expect(screen.getByRole('status')).toHaveTextContent('70歳時点の残高（試算）：約6,085万円');
 
