@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import LearningTopicPage from '../LearningTopicPage';
 import InterestGrowthChart from '../InterestGrowthChart';
+import CompoundInterestCatchUpChart from './CompoundInterestCatchUpChart';
 import CompoundInterestProjectionChart from './CompoundInterestProjectionChart';
 
 export const metadata: Metadata = {
@@ -29,6 +30,14 @@ export default function CompoundInterestPage() {
                     heading: '0歳で100万円を投資したら？',
                     body: '生まれたときに100万円を一括投資し、その後追加投資せず、毎年同じ割合で70年間複利運用できたと仮定します。年率5%なら、70歳時点の残高は約3,043万円です。同じ条件で年率3%なら約792万円、年率7%なら約1億1,399万円になります。いずれも税金・手数料を考慮せず、物価上昇も反映していない試算です。実際の運用では収益率は変動し、この金額になることを約束するものではありません。',
                     afterBody: <CompoundInterestProjectionChart/>,
+                },
+                {
+                    heading: 'あとから積立だけで追いつくには？',
+                    body: [
+                        '65歳で2,000万円を目指す例で比べてみましょう。30歳で約363万円を一括投資し、年率5%で35年間運用できたと仮定すると、65歳で約2,000万円になります。',
+                        '一方、運用をせずに40歳から積立を始める場合、25年間で同じ目標額を貯めるには毎月約6万6,700円が必要です。複利で運用する場合は値動きや元本割れの可能性があり、積立額も実際の結果もこの試算とは異なります。',
+                    ],
+                    afterBody: <CompoundInterestCatchUpChart/>,
                 },
                 {
                     heading: '利益が保証されるわけではない',

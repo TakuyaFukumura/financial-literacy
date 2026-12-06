@@ -1,4 +1,4 @@
-import {fireEvent, render, screen} from '@testing-library/react';
+import {fireEvent, render, screen, within} from '@testing-library/react';
 import CompoundInterestPage from '../../../../../src/app/learn/compound-interest/page';
 
 describe('CompoundInterestPage', () => {
@@ -13,7 +13,7 @@ describe('CompoundInterestPage', () => {
         const comparisonChart = screen.getByRole('img', {name: '単利と複利の残高推移'});
         expect(comparisonText.compareDocumentPosition(comparisonChart) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(screen.getByText('複利（利息を再投資）')).toBeInTheDocument();
-        expect(screen.getAllByText('40')).toHaveLength(2);
+        expect(within(comparisonChart).getByText('40')).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '0歳で100万円を投資したら？'})).toBeInTheDocument();
         expect(screen.getByText(/年率5%なら、70歳時点の残高は約3,043万円です/)).toBeInTheDocument();
         expect(screen.getByText(/物価上昇も反映していない試算です/)).toBeInTheDocument();
@@ -21,6 +21,12 @@ describe('CompoundInterestPage', () => {
             name: '元本100万円、年率5%で70年間運用した場合の残高推移',
         })).toBeInTheDocument();
         expect(screen.getByText('約3,043万円')).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: 'あとから積立だけで追いつくには？'})).toBeInTheDocument();
+        expect(screen.getByText(/65歳で約2,000万円になります/)).toBeInTheDocument();
+        expect(screen.getByRole('img', {
+            name: '30歳で一括投資して年率5%で運用する場合と、40歳から運用せず積み立てる場合の残高推移',
+        })).toBeInTheDocument();
+        expect(screen.getByText('40歳から毎月約6万6,700円を運用せず積立')).toBeInTheDocument();
     });
 
     it('投資元本と利回りの変更に合わせて試算額を更新する', () => {
