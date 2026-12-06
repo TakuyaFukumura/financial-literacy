@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import LearningTopicPage from '../LearningTopicPage';
 import InterestGrowthChart from '../InterestGrowthChart';
+import CompoundInterestProjectionChart from './CompoundInterestProjectionChart';
 
 export const metadata: Metadata = {
     title: '複利の基本 | お金の学び場',
@@ -18,6 +19,7 @@ export default function CompoundInterestPage() {
                 {
                     heading: '単利との違い',
                     body: '単利は元本だけをもとに利息を計算しますが、複利では得た利息を元本に加えて次の利息を計算します。元本100万円、年利5%で40年間運用する例では、税金や手数料を考慮しない場合、単利の残高は300万円、複利では約704万円になります。',
+                    afterBody: <InterestGrowthChart compareWithCompound principal={1_000_000}/>,
                 },
                 {
                     heading: '時間を味方につける仕組み',
@@ -26,6 +28,7 @@ export default function CompoundInterestPage() {
                 {
                     heading: '0歳で100万円を投資したら？',
                     body: '生まれたときに100万円を一括投資し、その後追加投資せず、毎年同じ割合で70年間複利運用できたと仮定します。年率5%なら、70歳時点の残高は約3,043万円です。同じ条件で年率3%なら約792万円、年率7%なら約1億1,399万円になります。いずれも税金・手数料を考慮せず、物価上昇も反映していない試算です。実際の運用では収益率は変動し、この金額になることを約束するものではありません。',
+                    afterBody: <CompoundInterestProjectionChart/>,
                 },
                 {
                     heading: '利益が保証されるわけではない',
@@ -33,8 +36,6 @@ export default function CompoundInterestPage() {
                 },
             ]}
             relatedTopic={{href: '/learn/nisa', title: 'NISA'}}
-        >
-            <InterestGrowthChart compareWithCompound principal={1_000_000}/>
-        </LearningTopicPage>
+        />
     );
 }
