@@ -17,9 +17,14 @@ describe('CompoundInterestPage', () => {
         expect(screen.getByRole('heading', {name: '0歳で100万円を投資したら？'})).toBeInTheDocument();
         expect(screen.getByText(/年率5%なら、70歳時点の残高は約3,043万円です/)).toBeInTheDocument();
         expect(screen.getByText(/物価上昇も反映していない試算です/)).toBeInTheDocument();
-        expect(screen.getByRole('img', {
+        const projectionChart = screen.getByRole('img', {
             name: '元本100万円、年率5%で70年間運用した場合の残高推移',
-        })).toBeInTheDocument();
+        });
+        const projectionPoints = projectionChart.querySelector('polyline')?.getAttribute('points') ?? '';
+        const pointsHaveStablePrecision = projectionPoints.split(' ').every((point) =>
+            point.split(',').every((coordinate) => /^\d+(\.\d{1,2})?$/.test(coordinate))
+        );
+        expect(pointsHaveStablePrecision).toBe(true);
         expect(screen.getByText('約3,043万円')).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: 'あとから積立だけで追いつくには？'})).toBeInTheDocument();
         expect(screen.getByText(/65歳で約2,000万円になります/)).toBeInTheDocument();

@@ -13,6 +13,10 @@ function yForBalance(balance: number, maxBalance: number) {
     return plot.bottom - (balance / maxBalance) * (plot.bottom - plot.top);
 }
 
+function svgCoordinate(value: number) {
+    return Number(value.toFixed(2));
+}
+
 function formatYen(balance: number) {
     if (balance === 0) {
         return '0円';
@@ -53,7 +57,7 @@ export default function CompoundInterestProjectionChart() {
     const points = isValid
         ? Array.from({length: durationYears + 1}, (_, year) => {
             const balance = principal * (1 + annualRate) ** year;
-            return `${xForYear(year)},${yForBalance(balance, maxBalance)}`;
+            return `${svgCoordinate(xForYear(year))},${svgCoordinate(yForBalance(balance, maxBalance))}`;
         }).join(' ')
         : '';
     const yTicks = Array.from({length: 5}, (_, tick) => (maxBalance * tick) / 4);
@@ -128,7 +132,7 @@ export default function CompoundInterestProjectionChart() {
                                 残高（円）
                             </text>
                             {yTicks.map((tick) => {
-                                const y = yForBalance(tick, maxBalance);
+                                const y = svgCoordinate(yForBalance(tick, maxBalance));
                                 return (
                                     <g key={tick}>
                                         <line
@@ -151,7 +155,7 @@ export default function CompoundInterestProjectionChart() {
                                 );
                             })}
                             {xTicks.map((tick) => {
-                                const x = xForYear(tick);
+                                const x = svgCoordinate(xForYear(tick));
                                 return (
                                     <g key={tick}>
                                         <line
@@ -189,17 +193,17 @@ export default function CompoundInterestProjectionChart() {
                                 className="stroke-blue-600 dark:stroke-blue-400"
                             />
                             <circle
-                                cx={xForYear(durationYears)}
-                                cy={yForBalance(balanceAtRetirement, maxBalance)}
+                                cx={svgCoordinate(xForYear(durationYears))}
+                                cy={svgCoordinate(yForBalance(balanceAtRetirement, maxBalance))}
                                 r="5"
                                 className="fill-blue-600 dark:fill-blue-400"
                             />
                             <text
                                 x={plot.right - 8}
-                                y={Math.max(
+                                y={svgCoordinate(Math.max(
                                     plot.top + 16,
                                     Math.min(plot.bottom - 8, yForBalance(balanceAtRetirement, maxBalance) - 12)
-                                )}
+                                ))}
                                 textAnchor="end"
                                 className="fill-blue-700 text-sm font-semibold dark:fill-blue-300"
                             >
@@ -207,7 +211,7 @@ export default function CompoundInterestProjectionChart() {
                             </text>
                             <text
                                 x={plot.left + 8}
-                                y={yForBalance(principal, maxBalance) - 10}
+                                y={svgCoordinate(yForBalance(principal, maxBalance) - 10)}
                                 className="fill-blue-700 text-sm font-semibold dark:fill-blue-300"
                             >
                                 {formatYen(principal)}
