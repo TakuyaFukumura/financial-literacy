@@ -5,7 +5,11 @@
 フォーマットは [Keep a Changelog](https://keepachangelog.com/ja/1.0.0/) に基づいており、
 このプロジェクトは [Semantic Versioning](https://semver.org/lang/ja/) に従っています。
 
-## [Unreleased]
+## [0.19.0] - 2026-12-07
+
+### Added
+
+- 複利の記事に、投資元本と利回りを変更できる試算図と、早期の一括投資と後年からの積立を比べる図解を追加しました。
 
 ## [0.18.0] - 2026-12-06
 
