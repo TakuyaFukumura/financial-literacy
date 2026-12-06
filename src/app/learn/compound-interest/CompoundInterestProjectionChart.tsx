@@ -35,7 +35,7 @@ function formatYen(balance: number) {
 
 export default function CompoundInterestProjectionChart() {
     const [principalInput, setPrincipalInput] = useState('100');
-    const [annualRateInput, setAnnualRateInput] = useState('5');
+    const [annualRateInput, setAnnualRateInput] = useState('4');
     const principalInManYen = Number(principalInput);
     const principal = principalInManYen * 10_000;
     const annualRatePercent = Number(annualRateInput);
