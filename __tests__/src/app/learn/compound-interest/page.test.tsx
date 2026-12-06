@@ -18,14 +18,14 @@ describe('CompoundInterestPage', () => {
         expect(screen.getByText(/年率5%なら、70歳時点の残高は約3,043万円です/)).toBeInTheDocument();
         expect(screen.getByText(/物価上昇も反映していない試算です/)).toBeInTheDocument();
         const projectionChart = screen.getByRole('img', {
-            name: '元本100万円、年率4%で70年間運用した場合の残高推移',
+            name: '元本100万円、年率5%で70年間運用した場合の残高推移',
         });
         const projectionPoints = projectionChart.querySelector('polyline')?.getAttribute('points') ?? '';
         const pointsHaveStablePrecision = projectionPoints.split(' ').every((point) =>
             point.split(',').every((coordinate) => /^\d+(\.\d{1,2})?$/.test(coordinate))
         );
         expect(pointsHaveStablePrecision).toBe(true);
-        expect(screen.getByText('約1,557万円')).toBeInTheDocument();
+        expect(screen.getByText('約3,043万円')).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: 'あとから積立だけで追いつくには？'})).toBeInTheDocument();
         expect(screen.getByText(/65歳で約2,000万円になります/)).toBeInTheDocument();
         expect(screen.getByRole('img', {
@@ -42,8 +42,8 @@ describe('CompoundInterestPage', () => {
         fireEvent.change(principalInput, {
             target: {value: '200'},
         });
-        expect(screen.getByRole('spinbutton', {name: '利回り（年率、%）'})).toHaveValue(4);
-        expect(screen.getByRole('status')).toHaveTextContent('70歳時点の残高（試算）：約3,114万円');
+        expect(screen.getByRole('spinbutton', {name: '利回り（年率、%）'})).toHaveValue(5);
+        expect(screen.getByRole('status')).toHaveTextContent('70歳時点の残高（試算）：約6,085万円');
 
         fireEvent.change(screen.getByRole('spinbutton', {name: '利回り（年率、%）'}), {
             target: {value: '3'},
