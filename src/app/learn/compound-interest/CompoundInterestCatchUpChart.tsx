@@ -1,6 +1,6 @@
 const targetAmount = 20_000_000;
 const investmentStartAge = 30;
-const savingsStartAge = 40;
+const savingsStartAge = 50;
 const retirementAge = 65;
 const annualRate = 0.05;
 const investmentYears = retirementAge - investmentStartAge;
@@ -47,7 +47,7 @@ export default function CompoundInterestCatchUpChart() {
             <svg
                 viewBox="0 0 720 380"
                 role="img"
-                aria-label="30歳で一括投資して年率5%で運用する場合と、40歳から運用せず積み立てる場合の残高推移"
+                aria-label="30歳で一括投資して年率5%で運用する場合と、50歳から運用せず積み立てる場合の残高推移"
                 className="mt-4 w-full"
             >
                 <text
@@ -150,7 +150,7 @@ export default function CompoundInterestCatchUpChart() {
                 </span>
                 <span className="inline-flex items-center gap-2">
                     <span aria-hidden="true" className="h-1 w-5 rounded bg-emerald-600 dark:bg-emerald-400"/>
-                    <span>40歳から毎月約{monthlySavingsLabel}を運用せず積立</span>
+                    <span>50歳から毎月約{monthlySavingsLabel}を運用せず積立</span>
                 </span>
             </div>
             <figcaption className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300">

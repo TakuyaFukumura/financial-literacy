@@ -29,9 +29,9 @@ describe('CompoundInterestPage', () => {
         expect(screen.getByRole('heading', {name: 'あとから積立だけで追いつくには？'})).toBeInTheDocument();
         expect(screen.getByText(/65歳で約2,000万円になります/)).toBeInTheDocument();
         expect(screen.getByRole('img', {
-            name: '30歳で一括投資して年率5%で運用する場合と、40歳から運用せず積み立てる場合の残高推移',
+            name: '30歳で一括投資して年率5%で運用する場合と、50歳から運用せず積み立てる場合の残高推移',
         })).toBeInTheDocument();
-        expect(screen.getByText('40歳から毎月約6万6,700円を運用せず積立')).toBeInTheDocument();
+        expect(screen.getByText(/50歳から毎月約11万1,100円を運用せず積立/)).toBeInTheDocument();
     });
 
     it('投資元本と利回りの変更に合わせて試算額を更新する', () => {
