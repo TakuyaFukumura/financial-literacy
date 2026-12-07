@@ -25,6 +25,8 @@ describe('HouseholdImprovementPage', () => {
         const fixedCostSubheadings = Array.from(document.querySelectorAll('#fixed-costs h3'))
             .map((heading) => heading.textContent);
         expect(fixedCostSubheadings).toEqual(['住居費', '通信費', '保険料', 'サブスクリプション']);
+        expect(screen.getByText(/国民健康保険などの公的医療保険、生活保護、雇用保険の基本手当/)).toBeInTheDocument();
+        expect(screen.getByText(/公的制度を把握したうえで、どのリスクを民間保険で補う必要があるか/)).toBeInTheDocument();
         expect(screen.getByText(/変動費の節約は、支出のたびに判断する必要があり/)).toBeInTheDocument();
         expect(screen.getByText(/固定費から検討する方法があります/)).toBeInTheDocument();
         expect(screen.getByText(/予算の残りを定期的に確認したり、買い物前に上限を決めたり/)).toBeInTheDocument();

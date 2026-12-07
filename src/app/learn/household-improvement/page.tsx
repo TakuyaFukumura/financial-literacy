@@ -59,7 +59,7 @@ export default function HouseholdImprovementPage() {
                             <div>
                                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">保険料</h3>
                                 <p className="mt-2 leading-7 text-gray-700 dark:text-gray-300">
-                                    保障内容が現在の家族構成や備えたいリスクに合っているか、保障の重複がないか確認します。保険料だけで判断して、必要な保障までなくさないようにしましょう。
+                                    国民健康保険などの公的医療保険、生活保護、雇用保険の基本手当（失業給付）、遺族年金など、公的な保障制度について対象となる条件と給付の範囲を確認します。利用できる公的制度を把握したうえで、どのリスクを民間保険で補う必要があるか改めて考えましょう。制度の対象や給付内容は加入状況、所得、家族構成などで異なるため、最新情報を自治体や公的機関で確認してください。
                                 </p>
                             </div>
                             <div>
