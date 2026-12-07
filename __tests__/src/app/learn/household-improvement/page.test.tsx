@@ -8,7 +8,8 @@ describe('HouseholdImprovementPage', () => {
         expect(screen.getByRole('heading', {name: '家計の収支を改善する方法'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '項目別に予算を決める', level: 2})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '予算と実際の支出を比べる', level: 2})).toBeInTheDocument();
-        expect(screen.getByText(/資産形成に回す金額もあらかじめ予算に含めておく/)).toBeInTheDocument();
+        expect(screen.getByText(/項目別に目標額を決めて理想の収支を作成します/)).toBeInTheDocument();
+        expect(screen.getByText(/資産形成に回す金額もあらかじめ決めて記載/)).toBeInTheDocument();
         expect(screen.getByText(/生活費や急な出費への備えを踏まえて/)).toBeInTheDocument();
         expect(document.getElementById('fixed-costs')).toBeInTheDocument();
         const sectionHeadings = screen.getAllByRole('heading', {level: 2}).map((heading) => heading.textContent);
