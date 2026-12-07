@@ -25,6 +25,8 @@ describe('HouseholdImprovementPage', () => {
         expect(screen.getByText(/変動費の節約は、支出のたびに判断する必要があり/)).toBeInTheDocument();
         expect(screen.getByText(/固定費から検討する方法があります/)).toBeInTheDocument();
         expect(screen.getByText(/予算の残りを定期的に確認したり、買い物前に上限を決めたり/)).toBeInTheDocument();
+        expect(screen.getByText(/3万円÷30日÷3食で1食あたり約333円/)).toBeInTheDocument();
+        expect(screen.getByText(/残り3,000円を価格変動や予定外の出費に備えるバッファー/)).toBeInTheDocument();
         expect(screen.getByText(/毎月または定期的に支払っている契約やサービス/)).toBeInTheDocument();
         expect(screen.queryByText(/家計の現状を把握したら/)).not.toBeInTheDocument();
         expect(screen.queryByText(/住居費、通信費、保険料/)).not.toBeInTheDocument();
