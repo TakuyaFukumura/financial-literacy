@@ -21,6 +21,8 @@ describe('HouseholdImprovementPage', () => {
             '理想と現実を比べる',
             '固定費などの契約と利用状況を見直す',
         ]);
+        expect(screen.getByText(/変動費の節約は、支出のたびに判断する必要があり/)).toBeInTheDocument();
+        expect(screen.getByText(/固定費から検討する方法があります/)).toBeInTheDocument();
         expect(screen.getByText(/毎月または定期的に支払っている契約やサービス/)).toBeInTheDocument();
         expect(screen.queryByText(/家計の現状を把握したら/)).not.toBeInTheDocument();
         expect(screen.queryByText(/住居費、通信費、保険料/)).not.toBeInTheDocument();
