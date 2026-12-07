@@ -11,6 +11,7 @@ describe('HouseholdImprovementPage', () => {
         expect(screen.getByText(/項目別に目標額を決めて理想の収支を作成します/)).toBeInTheDocument();
         expect(screen.getByText(/資産形成に回す金額もあらかじめ決めて記載しておくと、管理しやすくなります/)).toBeInTheDocument();
         expect(screen.queryByText(/日々の支出との区分が明確になり/)).not.toBeInTheDocument();
+        expect(screen.queryByText(/決まった割合をそのまま当てはめる必要はありません/)).not.toBeInTheDocument();
         expect(screen.getByText(/生活費や急な出費への備えを踏まえて/)).toBeInTheDocument();
         expect(document.getElementById('fixed-costs')).toBeInTheDocument();
         const sectionHeadings = screen.getAllByRole('heading', {level: 2}).map((heading) => heading.textContent);
