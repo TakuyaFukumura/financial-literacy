@@ -22,6 +22,9 @@ describe('HouseholdImprovementPage', () => {
             '固定費などの契約と利用状況を見直す',
             '変動費を見直す',
         ]);
+        const fixedCostSubheadings = Array.from(document.querySelectorAll('#fixed-costs h3'))
+            .map((heading) => heading.textContent);
+        expect(fixedCostSubheadings).toEqual(['住居費', '通信費', '保険料', 'サブスクリプション']);
         expect(screen.getByText(/変動費の節約は、支出のたびに判断する必要があり/)).toBeInTheDocument();
         expect(screen.getByText(/固定費から検討する方法があります/)).toBeInTheDocument();
         expect(screen.getByText(/予算の残りを定期的に確認したり、買い物前に上限を決めたり/)).toBeInTheDocument();

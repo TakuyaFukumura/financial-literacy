@@ -40,8 +40,36 @@ export default function HouseholdImprovementPage() {
                     heading: '固定費などの契約と利用状況を見直す',
                     body: [
                         '変動費の節約は、支出のたびに判断する必要があり、判断の負担がかかります。一方、固定費は契約やプランの見直しに手間がかかりますが、無理のない内容に調整できれば、その後は毎回意識しなくても効果が続きやすくなります。そのため、支出を見直す際は固定費から検討する方法があります。',
-                        '予算との差を調整する方法の一つとして、毎月または定期的に支払っている契約やサービスの利用状況と契約内容を確認します。見直す場合は、必要な保障やサービスが失われないか、契約期間や解約料などの条件も確かめましょう。費用を減らすこと自体を目的にせず、現在の暮らしに合っているかを考えます。',
+                        '毎月または定期的に支払っている契約やサービスについて、利用状況や契約内容を確認しましょう。必要な保障やサービスが失われないか、契約期間や解約料などの条件も確かめます。',
                     ],
+                    afterBody: (
+                        <div className="mt-6 space-y-5">
+                            <div>
+                                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">住居費</h3>
+                                <p className="mt-2 leading-7 text-gray-700 dark:text-gray-300">
+                                    家賃や住まいに関する費用が、現在の収入や暮らしに合っているかを考えます。住み替えを検討する場合は、引っ越し費用や通勤・通学、生活の利便性も含めて判断しましょう。
+                                </p>
+                            </div>
+                            <div>
+                                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">通信費</h3>
+                                <p className="mt-2 leading-7 text-gray-700 dark:text-gray-300">
+                                    スマートフォンやインターネットの契約について、データ使用量や利用サービスに対してプランが合っているか確認します。変更時は通信品質や解約条件も確かめましょう。
+                                </p>
+                            </div>
+                            <div>
+                                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">保険料</h3>
+                                <p className="mt-2 leading-7 text-gray-700 dark:text-gray-300">
+                                    保障内容が現在の家族構成や備えたいリスクに合っているか、保障の重複がないか確認します。保険料だけで判断して、必要な保障までなくさないようにしましょう。
+                                </p>
+                            </div>
+                            <div>
+                                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">サブスクリプション</h3>
+                                <p className="mt-2 leading-7 text-gray-700 dark:text-gray-300">
+                                    定期契約しているサービスの利用頻度や似たサービスとの重複を確認します。使っていない契約を整理する際も、更新日や解約条件を確かめましょう。
+                                </p>
+                            </div>
+                        </div>
+                    ),
                 },
                 {
                     id: 'variable-costs',
