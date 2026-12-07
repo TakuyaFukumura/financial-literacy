@@ -6,7 +6,16 @@ describe('HouseholdImprovementPage', () => {
         render(<HouseholdImprovementPage/>);
 
         expect(screen.getByRole('heading', {name: '家計の収支を改善する方法'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '項目別に予算を決める', level: 2})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '予算と実際の支出を比べる', level: 2})).toBeInTheDocument();
         expect(document.getElementById('fixed-costs')).toBeInTheDocument();
+        const sectionHeadings = screen.getAllByRole('heading', {level: 2}).map((heading) => heading.textContent);
+        expect(sectionHeadings.indexOf('項目別に予算を決める')).toBeLessThan(
+            sectionHeadings.indexOf('予算と実際の支出を比べる')
+        );
+        expect(sectionHeadings.indexOf('予算と実際の支出を比べる')).toBeLessThan(
+            sectionHeadings.indexOf('固定費などの契約と利用状況を見直す')
+        );
         expect(screen.getByText(/毎月または定期的に支払っている契約やサービス/)).toBeInTheDocument();
         expect(screen.queryByText(/家計の現状を把握したら/)).not.toBeInTheDocument();
         expect(screen.queryByText(/住居費、通信費、保険料/)).not.toBeInTheDocument();
