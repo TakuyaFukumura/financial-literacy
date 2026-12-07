@@ -12,12 +12,12 @@ export default function HouseholdImprovementPage() {
             category="資産形成の基本"
             title="家計の収支を改善する方法"
             diagram={{
-                title: '目指す家計を決めて実際の支出と比べる',
+                title: '理想と現実を比べる',
                 description: '項目別の予算を立て、必要に応じて支出や契約を見直します。',
                 layout: 'steps',
                 items: [
                     {label: '項目別に予算を決める', detail: '収入や優先したいことに合わせて目標を作る。'},
-                    {label: '実際の支出と比べる', detail: '予算との差を確認して調整する。'},
+                    {label: '理想と現実を比べる', detail: '理想の収支との差を確認して調整する。'},
                     {label: '固定費を見直す', detail: '必要な保障やサービスを保ちながら検討する。'},
                 ],
             }}
@@ -31,8 +31,8 @@ export default function HouseholdImprovementPage() {
                 },
                 {
                     id: 'budget-review',
-                    heading: '予算と実際の支出を比べる',
-                    body: '実際の支出を項目別の予算と比べ、差があればその理由を確認します。予算は暮らしを整えるための目安です。予定外の出費や生活の変化も踏まえ、必要に応じて予算を調整しましょう。',
+                    heading: '理想と現実を比べる',
+                    body: '作成した理想の収支と現実の支出を比べ、差があればその理由を確認します。理想の収支は暮らしを整えるための目安です。予定外の出費や生活の変化も踏まえ、必要に応じて予算を調整しましょう。',
                 },
                 {
                     id: 'fixed-costs',

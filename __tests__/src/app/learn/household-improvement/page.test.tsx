@@ -7,20 +7,20 @@ describe('HouseholdImprovementPage', () => {
 
         expect(screen.getByRole('heading', {name: '家計の収支を改善する方法'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '項目別に予算を決める', level: 2})).toBeInTheDocument();
-        expect(screen.getByRole('heading', {name: '予算と実際の支出を比べる', level: 2})).toBeInTheDocument();
         expect(screen.getByText(/項目別に目標額を決めて理想の収支を作成します/)).toBeInTheDocument();
         expect(screen.getByText(/資産形成に回す金額もあらかじめ決めて記載しておくと、管理しやすくなります/)).toBeInTheDocument();
         expect(screen.queryByText(/日々の支出との区分が明確になり/)).not.toBeInTheDocument();
         expect(screen.queryByText(/決まった割合をそのまま当てはめる必要はありません/)).not.toBeInTheDocument();
         expect(screen.getByText(/生活費や急な出費への備えを踏まえて/)).toBeInTheDocument();
         expect(document.getElementById('fixed-costs')).toBeInTheDocument();
-        const sectionHeadings = screen.getAllByRole('heading', {level: 2}).map((heading) => heading.textContent);
-        expect(sectionHeadings.indexOf('項目別に予算を決める')).toBeLessThan(
-            sectionHeadings.indexOf('予算と実際の支出を比べる')
+        const sectionHeadings = ['category-budget', 'budget-review', 'fixed-costs'].map((id) =>
+            document.getElementById(id)?.querySelector('h2')?.textContent
         );
-        expect(sectionHeadings.indexOf('予算と実際の支出を比べる')).toBeLessThan(
-            sectionHeadings.indexOf('固定費などの契約と利用状況を見直す')
-        );
+        expect(sectionHeadings).toEqual([
+            '項目別に予算を決める',
+            '理想と現実を比べる',
+            '固定費などの契約と利用状況を見直す',
+        ]);
         expect(screen.getByText(/毎月または定期的に支払っている契約やサービス/)).toBeInTheDocument();
         expect(screen.queryByText(/家計の現状を把握したら/)).not.toBeInTheDocument();
         expect(screen.queryByText(/住居費、通信費、保険料/)).not.toBeInTheDocument();
