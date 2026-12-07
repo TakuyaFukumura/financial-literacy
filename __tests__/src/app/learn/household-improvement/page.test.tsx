@@ -13,16 +13,18 @@ describe('HouseholdImprovementPage', () => {
         expect(screen.queryByText(/決まった割合をそのまま当てはめる必要はありません/)).not.toBeInTheDocument();
         expect(screen.getByText(/生活費や急な出費への備えを踏まえて/)).toBeInTheDocument();
         expect(document.getElementById('fixed-costs')).toBeInTheDocument();
-        const sectionHeadings = ['category-budget', 'budget-review', 'fixed-costs'].map((id) =>
+        const sectionHeadings = ['category-budget', 'budget-review', 'fixed-costs', 'variable-costs'].map((id) =>
             document.getElementById(id)?.querySelector('h2')?.textContent
         );
         expect(sectionHeadings).toEqual([
             '項目別に予算を決める',
             '理想と現実を比べる',
             '固定費などの契約と利用状況を見直す',
+            '変動費を見直す',
         ]);
         expect(screen.getByText(/変動費の節約は、支出のたびに判断する必要があり/)).toBeInTheDocument();
         expect(screen.getByText(/固定費から検討する方法があります/)).toBeInTheDocument();
+        expect(screen.getByText(/予算の残りを定期的に確認したり、買い物前に上限を決めたり/)).toBeInTheDocument();
         expect(screen.getByText(/毎月または定期的に支払っている契約やサービス/)).toBeInTheDocument();
         expect(screen.queryByText(/家計の現状を把握したら/)).not.toBeInTheDocument();
         expect(screen.queryByText(/住居費、通信費、保険料/)).not.toBeInTheDocument();
