@@ -86,13 +86,13 @@ export default function HouseholdImprovementPage() {
                     body: '固定費や変動費を調整しても目標の収支を実現するのが難しい場合は、項目ごとの予算や、貯蓄・投資の目標額を見直しましょう。収入や必要な支出に照らし、無理なく続けられる金額に調整します。予算は一度決めたら固定ではなく、生活や収入の変化に応じて見直せます。',
                 },
             ]}
-            relatedTopic={{href: '/asset-building-roadmap#step-5', title: '高金利負債への対応を考える'}}
+            relatedTopic={{href: '/asset-building-roadmap#step-5', title: '資産形成を圧迫する負債を見直す'}}
             roadmapHref="/asset-building-roadmap"
             roadmapProgress={{
                 step: 4,
                 totalSteps: 8,
                 nextHref: '/asset-building-roadmap#step-5',
-                nextTitle: '高金利負債への対応を考える',
+                nextTitle: '資産形成を圧迫する負債を見直す',
             }}
             references={[
                 {
