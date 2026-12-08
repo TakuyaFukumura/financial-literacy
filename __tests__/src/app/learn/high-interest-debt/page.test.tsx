@@ -26,6 +26,13 @@ describe('HighInterestDebtPage', () => {
         expect(screen.getByText(/残高が1年間変わらないとすると、利息は約15万円です/)).toBeInTheDocument();
         expect(screen.getByText(/約500万円を1年間運用する必要があります/)).toBeInTheDocument();
         expect(screen.getByText(/借入れをして投資することを勧めるものではありません/)).toBeInTheDocument();
+        expect(Array.from(document.querySelectorAll('article section[id]')).map((section) => section.id)).toEqual([
+            'debt-impact',
+            'debts',
+            'interest-comparison',
+            'productive-debt',
+            'low-interest-debt',
+        ]);
         expect(screen.getByRole('link', {name: '金融庁「多重債務者対策・貸金業法等について」'})).toHaveAttribute(
             'href',
             'https://www.fsa.go.jp/policy/kashikin/index.html'
