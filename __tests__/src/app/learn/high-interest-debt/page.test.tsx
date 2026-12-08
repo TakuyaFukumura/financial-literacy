@@ -6,6 +6,10 @@ describe('HighInterestDebtPage', () => {
         render(<HighInterestDebtPage/>);
 
         expect(screen.getByRole('heading', {name: '資産形成を圧迫する負債を見直す'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '負債の目的と負担で対応を整理する'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '高金利・返済負担が大きい'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '事業収益につながる'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '低金利・無利子'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '負債が資産形成を圧迫する理由'})).toBeInTheDocument();
         expect(screen.getByText(/元本に充てる分は借入残高を減らしますが、利息や手数料は別の負担です/)).toBeInTheDocument();
         expect(screen.getByText(/貯蓄や投資、急な出費への備えに回せるお金が限られます/)).toBeInTheDocument();
