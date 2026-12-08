@@ -6,6 +6,9 @@ describe('HighInterestDebtPage', () => {
         render(<HighInterestDebtPage/>);
 
         expect(screen.getByRole('heading', {name: '資産形成を圧迫する負債を見直す'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '負債が資産形成を圧迫する理由'})).toBeInTheDocument();
+        expect(screen.getByText(/元本に充てる分は借入残高を減らしますが、利息や手数料は別の負担です/)).toBeInTheDocument();
+        expect(screen.getByText(/貯蓄や投資、急な出費への備えに回せるお金が限られます/)).toBeInTheDocument();
         expect(document.getElementById('debts')).toBeInTheDocument();
         expect(screen.getByText(/負債があるからといって、必ずしも資産形成の妨げになるわけではありません/)).toBeInTheDocument();
         expect(screen.getByText(/残高、金利、手数料、毎月の返済額、返済日を確認します/)).toBeInTheDocument();
