@@ -7,25 +7,22 @@ describe('HighInterestDebtPage', () => {
 
         expect(screen.getByRole('heading', {name: '資産形成を圧迫する負債を見直す'})).toBeInTheDocument();
         expect(document.getElementById('debts')).toBeInTheDocument();
-        expect(screen.getByText(/借入れはすべて資産形成の妨げになるわけではありません/)).toBeInTheDocument();
-        expect(screen.getByText(/利息や手数料、返済額が家計を圧迫していないかを見直し/)).toBeInTheDocument();
-        expect(screen.getByText(/投資を始める前にすべてを完済すべきとも限りません/)).toBeInTheDocument();
+        expect(screen.getByText(/負債があるからといって、必ずしも資産形成の妨げになるわけではありません/)).toBeInTheDocument();
+        expect(screen.getByText(/残高、金利、手数料、毎月の返済額、返済日を確認します/)).toBeInTheDocument();
+        expect(screen.getByText(/借入先や公的な相談窓口に早めに相談してください/)).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '事業収益につながる借入れもある'})).toBeInTheDocument();
         expect(screen.getByText(/事業用ローンで賃貸業を営み/)).toBeInTheDocument();
-        expect(screen.getByText(/空室や家賃下落、修繕費の増加、金利上昇/)).toBeInTheDocument();
-        expect(screen.getByRole('heading', {name: '低金利・無利子の借入れは繰り上げ返済を急がない考え方もある'})).toBeInTheDocument();
+        expect(screen.getByText(/空室や家賃下落、修繕費の増加、金利上昇で収支は変わります/)).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '低金利・無利子なら繰り上げ返済を急がない選択も'})).toBeInTheDocument();
         expect(screen.getByText(/低金利の住宅ローンや無利子の奨学金では/)).toBeInTheDocument();
-        expect(screen.getByText(/住宅ローンが年0.5%なら利息負担は約5,000円/)).toBeInTheDocument();
-        expect(screen.getByText(/税金・手数料を差し引く前の利益は約3万円です/)).toBeInTheDocument();
+        expect(screen.getByText(/年0.5%の住宅ローンの利息は約5,000円/)).toBeInTheDocument();
+        expect(screen.getByText(/税・手数料前の利益は約3万円/)).toBeInTheDocument();
         expect(screen.getByText(/利息を差し引いて約2万5,000円/)).toBeInTheDocument();
-        expect(screen.getByText(/運用益は保証されず、元本割れする可能性もあります/)).toBeInTheDocument();
         expect(screen.getByText(/住宅ローン控除などの制度/)).toBeInTheDocument();
-        expect(screen.getByText(/生活防衛資金を確保し/)).toBeInTheDocument();
-        expect(screen.getByRole('heading', {name: '借入金利と運用利回りを比べる例'})).toBeInTheDocument();
-        expect(screen.getByText(/1年間の利息は約15万円です/)).toBeInTheDocument();
-        expect(screen.getByText(/年3%で運用できた場合の利益は、税金・手数料を差し引く前で約3万円です/)).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '高金利の借入れと運用益を比べる例'})).toBeInTheDocument();
+        expect(screen.getByText(/残高が1年間変わらないとすると、利息は約15万円です/)).toBeInTheDocument();
         expect(screen.getByText(/約500万円を1年間運用する必要があります/)).toBeInTheDocument();
-        expect(screen.getByText(/年3%の運用利回りも保証されません/)).toBeInTheDocument();
+        expect(screen.getByText(/借入れをして投資することを勧めるものではありません/)).toBeInTheDocument();
         expect(screen.getByRole('link', {name: '金融庁「多重債務者対策・貸金業法等について」'})).toHaveAttribute(
             'href',
             'https://www.fsa.go.jp/policy/kashikin/index.html'
