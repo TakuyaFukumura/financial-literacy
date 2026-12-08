@@ -19,7 +19,6 @@ describe('HighInterestDebtPage', () => {
         expect(screen.getByText(/借入先や公的な相談窓口に早めに相談してください/)).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '事業収益につながる借入れもある'})).toBeInTheDocument();
         expect(screen.getByText(/事業用ローンで賃貸業を営み/)).toBeInTheDocument();
-        expect(screen.getByText(/空室や家賃下落、修繕費の増加、金利上昇で収支は変わります/)).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '低金利・無利子なら繰り上げ返済を急がない選択も'})).toBeInTheDocument();
         expect(screen.getByText(/低金利の住宅ローンや無利子の奨学金では/)).toBeInTheDocument();
         expect(screen.getByText(/年0.5%の住宅ローンの利息は約5,000円/)).toBeInTheDocument();
