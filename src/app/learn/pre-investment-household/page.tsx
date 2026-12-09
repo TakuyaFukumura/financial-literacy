@@ -52,7 +52,7 @@ export default function PreInvestmentHouseholdPage() {
                 },
             ]}
             relatedTopic={{href: '/asset-building-roadmap#step-4', title: '家計の収支を改善する'}}
-            roadmapHref="/asset-building-roadmap"
+            roadmapHref="/asset-building-roadmap#step-3"
             roadmapProgress={{
                 step: 3,
                 totalSteps: 10,

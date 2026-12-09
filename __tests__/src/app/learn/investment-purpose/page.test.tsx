@@ -15,7 +15,7 @@ describe('InvestmentPurposePage', () => {
 
         expect(screen.getByRole('link', {name: /資産形成ロードマップへ戻る/})).toHaveAttribute(
             'href',
-            '/asset-building-roadmap'
+            '/asset-building-roadmap#step-1'
         );
         expect(screen.getByRole('link', {name: /次の地点：投資目標を設定する/})).toHaveAttribute(
             'href',

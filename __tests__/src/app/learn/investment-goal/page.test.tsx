@@ -33,7 +33,7 @@ describe('InvestmentGoalPage', () => {
 
         expect(screen.getByRole('link', {name: /資産形成ロードマップへ戻る/})).toHaveAttribute(
             'href',
-            '/asset-building-roadmap'
+            '/asset-building-roadmap#step-2'
         );
         expect(screen.getByRole('link', {name: /次の地点：家計の現状を把握する/})).toHaveAttribute(
             'href',

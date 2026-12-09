@@ -59,7 +59,7 @@ export default function HighInterestDebtPage() {
                 },
             ]}
             relatedTopic={{href: '/asset-building-roadmap#step-6', title: '生活防衛資金の考え方を知る'}}
-            roadmapHref="/asset-building-roadmap"
+            roadmapHref="/asset-building-roadmap#step-5"
             roadmapProgress={{
                 step: 5,
                 totalSteps: 10,

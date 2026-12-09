@@ -41,7 +41,7 @@ export default function NisaPage() {
                 },
             ]}
             contentReviewedOn="2026年11月28日"
-            roadmapHref="/asset-building-roadmap"
+            roadmapHref="/asset-building-roadmap#step-10"
             roadmapProgress={{
                 step: 10,
                 totalSteps: 10,

@@ -56,7 +56,7 @@ export default function LongTermInstallmentDiversifiedPage() {
                 },
             ]}
             contentReviewedOn="2026年12月9日"
-            roadmapHref="/asset-building-roadmap"
+            roadmapHref="/asset-building-roadmap#step-7"
         >
             <nav aria-label="長期・積立・分散の各記事" className="mt-8 grid gap-4 sm:grid-cols-3">
                 {topics.map((topic) => (

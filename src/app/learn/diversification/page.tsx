@@ -45,7 +45,7 @@ export default function DiversificationPage() {
                 },
             ]}
             contentReviewedOn="2026年12月9日"
-            roadmapHref="/asset-building-roadmap"
+            roadmapHref="/asset-building-roadmap#step-9"
             roadmapProgress={{
                 step: 9,
                 totalSteps: 10,

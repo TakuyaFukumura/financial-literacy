@@ -17,7 +17,7 @@ describe('NisaPage', () => {
         );
         expect(screen.getByRole('link', {name: '← 資産形成ロードマップへ戻る'})).toHaveAttribute(
             'href',
-            '/asset-building-roadmap'
+            '/asset-building-roadmap#step-10'
         );
         expect(screen.getByText('資産形成ロードマップ 10 / 10')).toBeInTheDocument();
         expect(screen.getByText(/主ルートはここまでです。証券口座の開設や投資開始は任意です。/)).toBeInTheDocument();

@@ -10,7 +10,7 @@ describe('DollarCostAveragingPage', () => {
         expect(screen.getByText(/利益が出ることを保証する方法でもありません/)).toBeInTheDocument();
         expect(screen.getByRole('link', {name: '← 資産形成ロードマップへ戻る'})).toHaveAttribute(
             'href',
-            '/asset-building-roadmap'
+            '/asset-building-roadmap#step-8'
         );
         expect(screen.getByRole('link', {name: '関連記事：インデックス投資'})).toHaveAttribute(
             'href',

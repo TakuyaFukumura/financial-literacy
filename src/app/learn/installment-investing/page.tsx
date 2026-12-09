@@ -57,7 +57,7 @@ export default function InstallmentInvestingPage() {
                 },
             ]}
             contentReviewedOn="2026年12月9日"
-            roadmapHref="/asset-building-roadmap"
+            roadmapHref="/asset-building-roadmap#step-8"
             roadmapProgress={{
                 step: 8,
                 totalSteps: 10,

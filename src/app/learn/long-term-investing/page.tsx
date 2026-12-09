@@ -45,7 +45,7 @@ export default function LongTermInvestingPage() {
                 },
             ]}
             contentReviewedOn="2026年12月9日"
-            roadmapHref="/asset-building-roadmap"
+            roadmapHref="/asset-building-roadmap#step-7"
             roadmapProgress={{
                 step: 7,
                 totalSteps: 10,

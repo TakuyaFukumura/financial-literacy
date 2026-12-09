@@ -68,7 +68,7 @@ describe('EmergencyFundPage', () => {
         );
         expect(screen.getByRole('link', {name: /資産形成ロードマップへ戻る/})).toHaveAttribute(
             'href',
-            '/asset-building-roadmap'
+            '/asset-building-roadmap#step-6'
         );
         expect(screen.queryByRole('link', {name: /その他一覧へ戻る/})).not.toBeInTheDocument();
         expect(screen.getByText('資産形成ロードマップ 6 / 10')).toBeInTheDocument();

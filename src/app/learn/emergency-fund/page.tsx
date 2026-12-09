@@ -87,7 +87,7 @@ export default function EmergencyFundPage() {
                     href: 'https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html',
                 },
             ]}
-            roadmapHref="/asset-building-roadmap"
+            roadmapHref="/asset-building-roadmap#step-6"
             roadmapProgress={{
                 step: 6,
                 totalSteps: 10,
