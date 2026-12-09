@@ -6,6 +6,7 @@ describe('InstallmentInvestingPage', () => {
         render(<InstallmentInvestingPage/>);
 
         expect(screen.getByRole('heading', {name: '積立投資', level: 1})).toBeInTheDocument();
+        expect(screen.getByText(/証券会社によって選べる頻度は異なりますが、毎月や毎日などの積立設定が可能な場合があります/)).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: 'ドル・コスト平均法は積立方法の一つ'})).toBeInTheDocument();
         expect(screen.getByText(/定期的に一定額ずつ購入する方法です/)).toBeInTheDocument();
         expect(screen.queryByText(/どちらも利益を保証するものではありません/)).not.toBeInTheDocument();
