@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import Link from 'next/link';
 import LearningTopicPage from '../LearningTopicPage';
 
 export const metadata: Metadata = {
@@ -35,6 +36,20 @@ export default function DiversificationPage() {
                 {
                     heading: '投資先の中身を確認する',
                     body: '複数の金融商品を持つだけで十分に分散されるとは限りません。商品が投資する資産や地域、組み入れ銘柄を確認し、同じ投資先への重複や偏りがないかを把握しましょう。',
+                    afterBody: (
+                        <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
+                            幅広い銘柄を含む指数に連動する商品なら、複数の銘柄にまとめて投資できる場合があります。
+                            インデックス投資の仕組みや注意点は、
+                            {' '}
+                            <Link
+                                href="/learn/index-investing"
+                                className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
+                            >
+                                インデックス投資の記事
+                            </Link>
+                            で詳しく解説しています。
+                        </p>
+                    ),
                 },
             ]}
             relatedTopic={{href: '/learn/index-investing', title: 'インデックス投資'}}
