@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import Link from 'next/link';
 import LearningTopicPage from '../LearningTopicPage';
 
 export const metadata: Metadata = {
@@ -27,6 +28,21 @@ export default function LongTermInvestingPage() {
                 {
                     heading: '使う時期から運用期間を考える',
                     body: '投資を始める前に、資金を使う目的と時期を整理します。近いうちに使う予定のあるお金は、値下がりしたときに回復を待てないことがあるため、生活費や近い将来の支出とは分けて考えましょう。',
+                },
+                {
+                    heading: '利益を再投資すると複利の効果が期待できる',
+                    body: '運用で得た利益を再投資すると、その利益も次の運用対象となり、長い期間で複利の影響が大きくなる場合があります。ただし、運用益が得られることや複利で資産が増えることが保証されるわけではありません。',
+                    afterBody: (
+                        <p className="leading-7 text-gray-700 dark:text-gray-300">
+                            <Link
+                                href="/learn/compound-interest"
+                                className="font-semibold text-emerald-700 underline underline-offset-2
+                                hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
+                            >
+                                複利の仕組みと試算を詳しく読む
+                            </Link>
+                        </p>
+                    ),
                 },
                 {
                     heading: '長期でも値下がりや元本割れは起こりうる',
