@@ -31,7 +31,7 @@ export default function LongTermInvestingPage() {
                 },
                 {
                     heading: '利益を再投資すると複利の効果が期待できる',
-                    body: '運用で得た利益を再投資すると、その利益も次の運用対象となり、長い期間で複利の影響が大きくなる場合があります。ただし、運用益が得られることや複利で資産が増えることが保証されるわけではありません。',
+                    body: '運用で得た利益を再投資すると、その利益も次の運用対象となり、長い期間で複利の影響が大きくなる場合があります。',
                     afterBody: (
                         <p className="leading-7 text-gray-700 dark:text-gray-300">
                             <Link
