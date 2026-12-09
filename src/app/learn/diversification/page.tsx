@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import Link from 'next/link';
 import LearningTopicPage from '../LearningTopicPage';
 import GpifPortfolioChart from './GpifPortfolioChart';
+import StockDiversificationExample from './StockDiversificationExample';
 
 export const metadata: Metadata = {
     title: '分散投資の基本 | お金の学び場',
@@ -47,6 +48,11 @@ export default function DiversificationPage() {
                             </a>
                         </aside>
                     ),
+                },
+                {
+                    heading: '銘柄を分けた場合の例',
+                    body: '同じ金額を投資しても、1社に集中させるか複数社に分けるかで、1社の株式価値がなくなったときの影響は異なります。',
+                    afterBody: <StockDiversificationExample/>,
                 },
                 {
                     heading: '分散しても損失は起こりうる',
