@@ -75,7 +75,7 @@ const roadmapStops: readonly RoadmapStop[] = [
         area: '家計の土台を整える',
         startsArea: false,
         title: '資産形成を圧迫する負債を見直す',
-        description: '利息や返済額が家計を圧迫していないかを確認し、負担を減らす方法や相談先を考えます。',
+        description: '負債の残高・金利・返済条件を確認し、家計への負担や対応方法を考えます。',
         side: 'left',
         href: '/learn/high-interest-debt',
         linkLabel: '負債の見直し方を読む',
