@@ -2,7 +2,7 @@ import {render, screen} from '@testing-library/react';
 import IndexInvestingPage from '../../../../../src/app/learn/index-investing/page';
 
 describe('IndexInvestingPage', () => {
-    it('インデックス投資の仕組みや分散効果、リスクを説明する', () => {
+    it('インデックス投資の仕組みや商品選び、リスクを説明する', () => {
         render(<IndexInvestingPage/>);
 
         expect(screen.getByRole('heading', {name: 'インデックス投資'})).toBeInTheDocument();
@@ -16,7 +16,13 @@ describe('IndexInvestingPage', () => {
             'href',
             'https://investor.vanguard.com/investment-products/etfs/profile/vt'
         );
-        expect(screen.getByRole('heading', {name: '市場全体の値下がりは避けられない'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '指数の構成を確認する'})).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: '分散投資の記事'})).toHaveAttribute(
+            'href',
+            '/learn/diversification'
+        );
+        expect(screen.getByRole('heading', {name: '元本割れすることもある'})).toBeInTheDocument();
+        expect(screen.getByText(/過去の実績は将来の利益を保証しません/)).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '指数と費用を確認する'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '信託報酬の低コスト例（年率・税込）'})).toBeInTheDocument();
         expect(screen.getByText(/投資信託：全世界株式インデックス型で年0.05775%以内/)).toBeInTheDocument();

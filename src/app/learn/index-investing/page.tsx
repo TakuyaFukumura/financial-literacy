@@ -1,9 +1,10 @@
 import type {Metadata} from 'next';
+import Link from 'next/link';
 import LearningTopicPage from '../LearningTopicPage';
 
 export const metadata: Metadata = {
     title: 'インデックス投資の基本 | お金の学び場',
-    description: 'インデックス投資の仕組みや分散効果、リスクと商品選びの確認点を学びます。',
+    description: '指数に連動する投資信託やETFの仕組み、費用、商品選びの確認点を学びます。',
 };
 
 export default function IndexInvestingPage() {
@@ -13,7 +14,7 @@ export default function IndexInvestingPage() {
             title="インデックス投資"
             diagram={{
                 title: '指数に連動することを目指す仕組み',
-                description: '指数に含まれる資産へ分散できる場合がありますが、市場全体の値下がりは避けられません。',
+                description: '指数に連動する商品を通じて、その指数が表す市場への投資を目指します。',
                 layout: 'flow',
                 items: [
                     {label: '指数', detail: '市場や資産の値動きを表す基準。'},
@@ -22,7 +23,7 @@ export default function IndexInvestingPage() {
                 ],
             }}
             tags={['初心者', '投資信託', '投資手法', '分散', 'リスク']}
-            introduction="インデックス投資とは、日経平均株価など特定の指数に連動する運用成果を目指す投資方法です。投資信託やETFを通じて、指数を構成する複数の資産に投資する方法があります。"
+            introduction="インデックス投資とは、日経平均株価など特定の指数に連動する運用成果を目指す投資方法です。投資信託やETFなどで利用できます。"
             sections={[
                 {
                     heading: '指数に連動することを目指す',
@@ -33,16 +34,29 @@ export default function IndexInvestingPage() {
                     body: '選んだ指数が表す市場の平均的な値動きに沿った運用成果を目指せる点が、メリットです。',
                 },
                 {
-                    heading: '分散投資につながることがある',
-                    body: '幅広い銘柄や地域を含む指数に連動する商品なら、一つの商品を通じて多くの資産に投資できる場合があります。ただし、指数の種類によっては特定の国や業種、銘柄への比重が大きく、十分に分散されているとは限りません。',
+                    heading: '指数の構成を確認する',
+                    body: '指数によって投資対象や、各国・業種・銘柄の比重が異なります。どの範囲に投資するかは、指数の構成を確認しましょう。',
+                    afterBody: (
+                        <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
+                            分散の考え方や、分散しても残るリスクについては、
+                            {' '}
+                            <Link
+                                href="/learn/diversification"
+                                className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
+                            >
+                                分散投資の記事
+                            </Link>
+                            で解説しています。
+                        </p>
+                    ),
                 },
                 {
-                    heading: '市場全体の値下がりは避けられない',
-                    body: '指数に連動する投資でも、相場全体が下がれば資産価値が下がり、元本割れすることがあります。過去の実績は将来の利益を保証しません。外貨建て資産を含む場合は為替変動も影響します。',
+                    heading: '元本割れすることもある',
+                    body: 'インデックスファンドも価格が下がり、元本割れすることがあります。過去の実績は将来の利益を保証しません。',
                 },
                 {
                     heading: '全世界株式インデックスファンドを確認する',
-                    body: '全世界株式インデックスファンドは、全世界の株式を対象とする指数への連動を目指す投資信託です。商品によって連動を目指す指数や対象範囲、国・地域・銘柄の構成、費用が異なります。世界中の株式に分散しても、株価や為替の変動で資産価値が下がる可能性があり、元本は保証されません。目論見書や運用報告書で、連動対象の指数、投資対象、信託報酬などを確認しましょう。',
+                    body: '全世界株式インデックスファンドは、全世界の株式を対象とする指数への連動を目指す投資信託です。商品によって連動を目指す指数や対象範囲、国・地域・銘柄の構成が異なります。目論見書や運用報告書で、連動対象の指数や投資対象を確認しましょう。',
                     afterBody: (
                         <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
                             具体例として、全世界株式ETFのVTは2026年12月9日に確認した時点で約1万銘柄を保有しています。
