@@ -7,6 +7,7 @@ describe('DiversificationPage', () => {
 
         expect(screen.getByRole('heading', {name: '分散投資'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '分散しても損失は起こりうる'})).toBeInTheDocument();
+        expect(screen.queryByText(/特定の国・業種・銘柄に偏ることもあります/)).not.toBeInTheDocument();
         expect(screen.getByText(/金や暗号資産なども投資対象になります/)).toBeInTheDocument();
         expect(screen.getByText(/種類を増やすだけで分散効果が高まるとは限りません/)).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '例：GPIFの資産配分'})).toBeInTheDocument();
