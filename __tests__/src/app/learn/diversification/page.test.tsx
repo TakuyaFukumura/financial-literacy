@@ -7,6 +7,13 @@ describe('DiversificationPage', () => {
 
         expect(screen.getByRole('heading', {name: '分散投資'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '分散しても損失は起こりうる'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '例：GPIFの資産配分'})).toBeInTheDocument();
+        expect(screen.getByText(/国内債券・外国債券・国内株式・外国株式をそれぞれ25%/)).toBeInTheDocument();
+        expect(screen.getByText(/個人向けの推奨割合ではありません/)).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: 'GPIF「基本ポートフォリオの考え方」'})).toHaveAttribute(
+            'href',
+            'https://www.gpif.go.jp/gpif/portfolio.html'
+        );
         expect(screen.queryByText(/損失をなくす方法ではありません/)).not.toBeInTheDocument();
         expect(screen.getByText(/分散は元本や利益を保証しません/)).toBeInTheDocument();
         expect(screen.getByText(/幅広い銘柄を含む指数に連動する商品なら/)).toBeInTheDocument();

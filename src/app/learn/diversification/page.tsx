@@ -28,6 +28,20 @@ export default function DiversificationPage() {
                 {
                     heading: '資産・地域・銘柄を分ける',
                     body: '株式や債券などの資産、投資する国や地域、企業や業種など、複数の観点で投資先を分ける方法があります。投資先の値動きが異なる場合、一部の値下がりが資産全体に与える影響を和らげられることがあります。',
+                    afterBody: (
+                        <aside className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-900 dark:bg-emerald-950/30">
+                            <h3 className="font-bold text-gray-900 dark:text-white">例：GPIFの資産配分</h3>
+                            <p className="mt-2 leading-7 text-gray-700 dark:text-gray-300">
+                                GPIFは年金積立金を運用する機関です。2025年度からの基本ポートフォリオでは、国内債券・外国債券・国内株式・外国株式をそれぞれ25%としています。これは年金運用の目的やリスクを踏まえた配分で、個人向けの推奨割合ではありません。個人の資産配分は、目的や使う時期などに応じて考えましょう。
+                            </p>
+                            <a
+                                href="https://www.gpif.go.jp/gpif/portfolio.html"
+                                className="mt-3 inline-block font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
+                            >
+                                GPIF「基本ポートフォリオの考え方」
+                            </a>
+                        </aside>
+                    ),
                 },
                 {
                     heading: '分散しても損失は起こりうる',
