@@ -43,6 +43,21 @@ export default function IndexInvestingPage() {
                 {
                     heading: '全世界株式インデックスファンドを確認する',
                     body: '全世界株式インデックスファンドは、全世界の株式を対象とする指数への連動を目指す投資信託です。商品によって連動を目指す指数や対象範囲、国・地域・銘柄の構成、費用が異なります。世界中の株式に分散しても、株価や為替の変動で資産価値が下がる可能性があり、元本は保証されません。目論見書や運用報告書で、連動対象の指数、投資対象、信託報酬などを確認しましょう。',
+                    afterBody: (
+                        <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
+                            具体例として、全世界株式ETFのVTは約1万銘柄を保有しています。
+                            保有銘柄数は変動し、銘柄数だけで分散の度合いが決まるわけではありません。
+                            詳細は
+                            {' '}
+                            <a
+                                href="https://investor.vanguard.com/investment-products/etfs/profile/vt"
+                                className="font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
+                            >
+                                VanguardのVT公式情報
+                            </a>
+                            で確認できます。
+                        </p>
+                    ),
                 },
                 {
                     heading: '指数と費用を確認する',
