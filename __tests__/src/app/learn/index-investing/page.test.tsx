@@ -10,7 +10,7 @@ describe('IndexInvestingPage', () => {
         expect(screen.getByRole('heading', {name: '全世界株式インデックスファンドを確認する'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '市場全体の値下がりは避けられない'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '指数と費用を確認する'})).toBeInTheDocument();
-        expect(screen.getByText('資産形成ロードマップ 7 / 8')).toBeInTheDocument();
+        expect(screen.getByText('資産形成ロードマップ 9 / 10')).toBeInTheDocument();
         expect(screen.getByRole('link', {name: /次の地点：NISAの仕組みを知る/})).toHaveAttribute(
             'href',
             '/learn/nisa'

@@ -55,7 +55,7 @@ export default function PreInvestmentHouseholdPage() {
             roadmapHref="/asset-building-roadmap"
             roadmapProgress={{
                 step: 3,
-                totalSteps: 8,
+                totalSteps: 10,
                 nextHref: '/asset-building-roadmap#step-4',
                 nextTitle: '家計の収支を改善する',
             }}

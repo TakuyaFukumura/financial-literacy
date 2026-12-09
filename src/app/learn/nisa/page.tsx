@@ -43,8 +43,8 @@ export default function NisaPage() {
             contentReviewedOn="2026年11月28日"
             roadmapHref="/asset-building-roadmap"
             roadmapProgress={{
-                step: 8,
-                totalSteps: 8,
+                step: 10,
+                totalSteps: 10,
                 completionMessage: '主ルートはここまでです。証券口座の開設や投資開始は任意です。',
             }}
         >

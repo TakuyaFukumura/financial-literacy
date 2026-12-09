@@ -44,7 +44,7 @@ describe('HighInterestDebtPage', () => {
             'href',
             'https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/hotline/'
         );
-        expect(screen.getByText('資産形成ロードマップ 5 / 8')).toBeInTheDocument();
+        expect(screen.getByText('資産形成ロードマップ 5 / 10')).toBeInTheDocument();
         expect(screen.getByRole('link', {name: /次の地点：生活防衛資金の考え方を知る/})).toHaveAttribute(
             'href',
             '/asset-building-roadmap#step-6'

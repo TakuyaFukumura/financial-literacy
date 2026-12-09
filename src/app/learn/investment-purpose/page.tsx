@@ -51,7 +51,7 @@ export default function InvestmentPurposePage() {
             relatedTopic={{href: '/asset-building-roadmap#step-2', title: '投資目標を設定する'}}
             roadmapProgress={{
                 step: 1,
-                totalSteps: 8,
+                totalSteps: 10,
                 nextHref: '/asset-building-roadmap#step-2',
                 nextTitle: '投資目標を設定する',
             }}

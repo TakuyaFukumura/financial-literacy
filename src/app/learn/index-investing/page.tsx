@@ -56,8 +56,8 @@ export default function IndexInvestingPage() {
             contentReviewedOn="2026年11月28日"
             roadmapHref="/asset-building-roadmap"
             roadmapProgress={{
-                step: 7,
-                totalSteps: 8,
+                step: 9,
+                totalSteps: 10,
                 nextHref: '/learn/nisa',
                 nextTitle: 'NISAの仕組みを知る',
             }}

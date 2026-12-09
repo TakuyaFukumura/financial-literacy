@@ -90,7 +90,7 @@ export default function HouseholdImprovementPage() {
             roadmapHref="/asset-building-roadmap"
             roadmapProgress={{
                 step: 4,
-                totalSteps: 8,
+                totalSteps: 10,
                 nextHref: '/asset-building-roadmap#step-5',
                 nextTitle: '資産形成を圧迫する負債を見直す',
             }}

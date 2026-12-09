@@ -62,7 +62,7 @@ export default function HighInterestDebtPage() {
             roadmapHref="/asset-building-roadmap"
             roadmapProgress={{
                 step: 5,
-                totalSteps: 8,
+                totalSteps: 10,
                 nextHref: '/asset-building-roadmap#step-6',
                 nextTitle: '生活防衛資金の考え方を知る',
             }}
