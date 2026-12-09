@@ -10,6 +10,10 @@ describe('DiversificationPage', () => {
         expect(screen.getByRole('heading', {name: '例：GPIFの資産配分'})).toBeInTheDocument();
         expect(screen.getByText(/国内債券・外国債券・国内株式・外国株式をそれぞれ25%/)).toBeInTheDocument();
         expect(screen.getByText(/個人向けの推奨割合ではありません/)).toBeInTheDocument();
+        expect(screen.getByRole('img', {
+            name: 'GPIFの基本ポートフォリオ。国内債券、外国債券、国内株式、外国株式がそれぞれ25パーセント',
+        })).toBeInTheDocument();
+        expect(screen.getByRole('list', {name: '基本ポートフォリオの内訳'}).children).toHaveLength(4);
         expect(screen.getByRole('link', {name: 'GPIF「基本ポートフォリオの考え方」'})).toHaveAttribute(
             'href',
             'https://www.gpif.go.jp/gpif/portfolio.html'

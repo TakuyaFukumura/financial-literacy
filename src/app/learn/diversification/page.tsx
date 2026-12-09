@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import LearningTopicPage from '../LearningTopicPage';
+import GpifPortfolioChart from './GpifPortfolioChart';
 
 export const metadata: Metadata = {
     title: '分散投資の基本 | お金の学び場',
@@ -34,6 +35,7 @@ export default function DiversificationPage() {
                             <p className="mt-2 leading-7 text-gray-700 dark:text-gray-300">
                                 GPIFは年金積立金を運用する機関です。2025年度からの基本ポートフォリオでは、国内債券・外国債券・国内株式・外国株式をそれぞれ25%としています。これは年金運用の目的やリスクを踏まえた配分で、個人向けの推奨割合ではありません。個人の資産配分は、目的や使う時期などに応じて考えましょう。
                             </p>
+                            <GpifPortfolioChart/>
                             <a
                                 href="https://www.gpif.go.jp/gpif/portfolio.html"
                                 className="mt-3 inline-block font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300"
