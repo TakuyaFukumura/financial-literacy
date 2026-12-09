@@ -235,7 +235,7 @@ export default function AssetBuildingRoadmapPage() {
                         投資目的と目標を整理し、家計の準備、投資の基礎、NISAの順に10の地点で学びます。
                     </p>
                     <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 leading-7 text-gray-700 dark:border-amber-900 dark:bg-amber-950/40 dark:text-gray-200">
-                        このロードマップは金融知識の学習を目的としています。投資を始めることや特定の商品を買うことを勧めるものではありません。生活防衛資金を貯め終えることも、投資を始める条件ではありません。
+                        このロードマップは金融知識の学習を目的としています。投資を始めることや特定の商品を買うことを勧めるものではありません。
                     </p>
                 </header>
 
