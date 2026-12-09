@@ -28,7 +28,10 @@ export default function DiversificationPage() {
             sections={[
                 {
                     heading: '資産・地域・銘柄を分ける',
-                    body: '株式や債券などの資産、投資する国や地域、企業や業種など、複数の観点で投資先を分ける方法があります。投資先の値動きが異なる場合、一部の値下がりが資産全体に与える影響を和らげられることがあります。',
+                    body: [
+                        '株式や債券などの資産、投資する国や地域、企業や業種など、複数の観点で投資先を分ける方法があります。投資先の値動きが異なる場合、一部の値下がりが資産全体に与える影響を和らげられることがあります。',
+                        '株式や債券のほか、金や暗号資産なども投資対象になります。ただし、価格変動の大きさや値動きの特徴はそれぞれ異なり、種類を増やすだけで分散効果が高まるとは限りません。',
+                    ],
                     afterBody: (
                         <aside className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-900 dark:bg-emerald-950/30">
                             <h3 className="font-bold text-gray-900 dark:text-white">例：GPIFの資産配分</h3>
