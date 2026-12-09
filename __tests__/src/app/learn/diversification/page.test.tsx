@@ -19,7 +19,7 @@ describe('DiversificationPage', () => {
             'https://www.gpif.go.jp/gpif/portfolio.html'
         );
         expect(screen.queryByText(/損失をなくす方法ではありません/)).not.toBeInTheDocument();
-        expect(screen.getByText(/分散は元本や利益を保証しません/)).toBeInTheDocument();
+        expect(screen.queryByText(/分散は元本や利益を保証しません/)).not.toBeInTheDocument();
         expect(screen.getByText(/幅広い銘柄を含む指数に連動する商品なら/)).toBeInTheDocument();
         expect(screen.getByRole('link', {name: 'インデックス投資の記事'})).toHaveAttribute(
             'href',
