@@ -38,7 +38,8 @@ describe('IndexInvestingPage', () => {
         expect(screen.getByText('『ウォール街のランダム・ウォーカー』')).toBeInTheDocument();
         expect(screen.queryByRole('link', {name: '『インデックス投資は勝者のゲーム』'})).not.toBeInTheDocument();
         expect(screen.queryByRole('link', {name: '『ウォール街のランダム・ウォーカー』'})).not.toBeInTheDocument();
-        expect(screen.getByText('資産形成ロードマップ 9 / 10')).toBeInTheDocument();
+        expect(screen.getByText('資産形成ロードマップ：地点9の続き')).toBeInTheDocument();
+        expect(screen.queryByText('資産形成ロードマップ 9 / 10')).not.toBeInTheDocument();
         expect(screen.getByRole('link', {name: /次の地点：NISAの仕組みを知る/})).toHaveAttribute(
             'href',
             '/learn/nisa'

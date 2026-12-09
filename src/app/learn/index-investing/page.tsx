@@ -145,6 +145,7 @@ export default function IndexInvestingPage() {
             roadmapProgress={{
                 step: 9,
                 totalSteps: 10,
+                progressLabel: '資産形成ロードマップ：地点9の続き',
                 nextHref: '/learn/nisa',
                 nextTitle: 'NISAの仕組みを知る',
             }}
