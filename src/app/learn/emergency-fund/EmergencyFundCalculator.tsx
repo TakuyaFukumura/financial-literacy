@@ -34,7 +34,7 @@ export default function EmergencyFundCalculator() {
                 生活防衛資金を計算してみる
             </h2>
             <p className="mt-2 text-sm leading-6 text-gray-700 dark:text-gray-300">
-                月々の生活費と備えたい月数を入力すると、目標額の目安を計算できます。
+                月々の必須支出と備えたい月数から、給付などを差し引く前の目安を計算できます。
             </p>
 
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
