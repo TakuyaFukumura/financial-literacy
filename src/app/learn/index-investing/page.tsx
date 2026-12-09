@@ -111,6 +111,32 @@ export default function IndexInvestingPage() {
                         </aside>
                     ),
                 },
+                {
+                    heading: 'もっと学びたい人へ',
+                    body: 'インデックス投資や株式市場について深く知りたい人向けの参考書です。',
+                    afterBody: (
+                        <ul className="mt-4 space-y-4 leading-7 text-gray-700 dark:text-gray-300">
+                            <li>
+                                <a
+                                    href="https://www.kinokuniya.co.jp/f/dsg-01-9784775972328"
+                                    className="font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
+                                >
+                                    『インデックス投資は勝者のゲーム』
+                                </a>
+                                {' '}著者：ジョン・C・ボーグル。低コストのインデックス投資を重視する考え方を深く知りたい人に。
+                            </li>
+                            <li>
+                                <a
+                                    href="https://www.kinokuniya.co.jp/f/dsg-01-9784296115877"
+                                    className="font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
+                                >
+                                    『ウォール街のランダム・ウォーカー』
+                                </a>
+                                {' '}著者：バートン・マルキール。株式市場の仕組みや、インデックス運用を含む投資方法を広く学びたい人に。
+                            </li>
+                        </ul>
+                    ),
+                },
             ]}
             relatedTopic={{href: '/learn/nisa', title: 'NISA'}}
             relatedTopicLabel="関連記事"
