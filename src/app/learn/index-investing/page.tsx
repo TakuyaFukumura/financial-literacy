@@ -58,19 +58,33 @@ export default function IndexInvestingPage() {
                     heading: '全世界株式インデックスファンドを確認する',
                     body: '全世界株式インデックスファンドは、全世界の株式を対象とする指数への連動を目指す投資信託です。商品によって連動を目指す指数や対象範囲、国・地域・銘柄の構成が異なります。目論見書や運用報告書で、連動対象の指数や投資対象を確認しましょう。',
                     afterBody: (
-                        <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
-                            具体例として、全世界株式ETFのVTは2026年12月9日に確認した時点で約1万銘柄を保有しています。
-                            保有銘柄数は変動し、銘柄数だけで分散の度合いが決まるわけではありません。
-                            詳細は
-                            {' '}
-                            <a
-                                href="https://investor.vanguard.com/investment-products/etfs/profile/vt"
-                                className="font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
-                            >
-                                VanguardのVT公式情報
-                            </a>
-                            で確認できます。
-                        </p>
+                        <>
+                            <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
+                                一部の金融機関では、投資信託を100円から購入できる場合があります。最低購入額や対象商品は金融機関や注文方法によって異なります。
+                                少額でも元本割れする可能性があります。購入条件の例は
+                                {' '}
+                                <a
+                                    href="https://support.matsui.co.jp/faq/show/11353?site_domain=faq"
+                                    className="font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
+                                >
+                                    松井証券の公式FAQ
+                                </a>
+                                で確認できます。
+                            </p>
+                            <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
+                                具体例として、全世界株式ETFのVTは2026年12月9日に確認した時点で約1万銘柄を保有しています。
+                                保有銘柄数は変動し、銘柄数だけで分散の度合いが決まるわけではありません。
+                                詳細は
+                                {' '}
+                                <a
+                                    href="https://investor.vanguard.com/investment-products/etfs/profile/vt"
+                                    className="font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
+                                >
+                                    VanguardのVT公式情報
+                                </a>
+                                で確認できます。
+                            </p>
+                        </>
                     ),
                 },
                 {
@@ -140,7 +154,7 @@ export default function IndexInvestingPage() {
                     href: 'https://www.fsa.go.jp/policy/nisa2/book/index.html',
                 },
             ]}
-            contentReviewedOn="2026年12月9日"
+            contentReviewedOn="2026年12月10日"
             roadmapHref="/asset-building-roadmap#step-9"
             roadmapProgress={{
                 step: 9,

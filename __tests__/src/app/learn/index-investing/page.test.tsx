@@ -13,6 +13,15 @@ describe('IndexInvestingPage', () => {
         expect(screen.getByRole('heading', {name: '全世界株式インデックスファンドを確認する'})).toBeInTheDocument();
         expect(screen.getByText(/全世界株式ETFのVTは2026年12月9日に確認した時点で約1万銘柄を保有しています/)).toBeInTheDocument();
         expect(screen.getByText(/銘柄数だけで分散の度合いが決まるわけではありません/)).toBeInTheDocument();
+        expect(screen.getByText(/一部の金融機関では、投資信託を100円から購入できる場合があります/))
+            .toBeInTheDocument();
+        expect(screen.getByText(/最低購入額や対象商品は金融機関や注文方法によって異なります/))
+            .toBeInTheDocument();
+        expect(screen.getByText(/少額でも元本割れする可能性があります/)).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: '松井証券の公式FAQ'})).toHaveAttribute(
+            'href',
+            'https://support.matsui.co.jp/faq/show/11353?site_domain=faq'
+        );
         expect(screen.getByRole('link', {name: 'VanguardのVT公式情報'})).toHaveAttribute(
             'href',
             'https://investor.vanguard.com/investment-products/etfs/profile/vt'
