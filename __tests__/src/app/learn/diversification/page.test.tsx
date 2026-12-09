@@ -7,6 +7,7 @@ describe('DiversificationPage', () => {
 
         expect(screen.getByRole('heading', {name: '分散投資'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '分散しても損失は起こりうる'})).toBeInTheDocument();
+        expect(screen.queryByText(/損失をなくす方法ではありません/)).not.toBeInTheDocument();
         expect(screen.getByText(/分散は元本や利益を保証しません/)).toBeInTheDocument();
         expect(screen.getByText(/幅広い銘柄を含む指数に連動する商品なら/)).toBeInTheDocument();
         expect(screen.getByRole('link', {name: 'インデックス投資の記事'})).toHaveAttribute(
