@@ -10,6 +10,7 @@ describe('InstallmentInvestingPage', () => {
         expect(screen.getByText(/定期的に一定額ずつ購入する方法です/)).toBeInTheDocument();
         expect(screen.queryByText(/どちらも利益を保証するものではありません/)).not.toBeInTheDocument();
         expect(screen.queryByText(/平均購入価格が必ず下がるわけではなく/)).not.toBeInTheDocument();
+        expect(screen.getByText(/一度に高値で買ってしまうリスクを抑えやすいのがメリットです/)).toBeInTheDocument();
         expect(screen.getByRole('link', {name: 'ドル・コスト平均法の詳しい仕組みと注意点を読む'})).toHaveAttribute(
             'href',
             '/learn/dollar-cost-averaging'

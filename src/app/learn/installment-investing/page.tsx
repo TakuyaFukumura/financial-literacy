@@ -31,7 +31,7 @@ export default function InstallmentInvestingPage() {
                 },
                 {
                     heading: 'ドル・コスト平均法は積立方法の一つ',
-                    body: '価格が変動する商品を、定期的に一定額ずつ購入する方法です。価格が低いときは多く、高いときは少なく購入します。',
+                    body: '価格が変動する商品を、定期的に一定額ずつ購入する方法です。価格が低いときは多く、高いときは少なく購入します。買う時期を分けることで、一度に高値で買ってしまうリスクを抑えやすいのがメリットです。',
                     afterBody: (
                         <p className="leading-7 text-gray-700 dark:text-gray-300">
                             <Link
