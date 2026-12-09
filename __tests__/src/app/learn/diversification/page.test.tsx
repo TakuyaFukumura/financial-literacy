@@ -24,17 +24,17 @@ describe('DiversificationPage', () => {
         );
         expect(screen.getByRole('heading', {name: '銘柄を分けた場合の例'})).toBeInTheDocument();
         const concentratedInvestment = screen.getByRole('img', {
-            name: '投資先1社の価値が0になり、100単位すべてを失った状態',
+            name: '投資先1社の価値が0になり、10単位すべてを失った状態',
         });
         const diversifiedInvestment = screen.getByRole('img', {
-            name: '100社のうち1社の価値が0になり、99単位が残った状態',
+            name: '10社のうち1社の価値が0になり、9単位が残った状態',
         });
-        expect(concentratedInvestment.querySelectorAll('[aria-hidden="true"]')).toHaveLength(100);
-        expect(diversifiedInvestment.querySelectorAll('[aria-hidden="true"]')).toHaveLength(100);
-        expect(screen.getByText(/100単位の損失（全額）/)).toBeInTheDocument();
-        expect(screen.getByText(/1単位の損失（約1%）/)).toBeInTheDocument();
-        expect(screen.getByText(/倒産した1社以外の株式価値は変わらないと仮定しています/)).toBeInTheDocument();
-        expect(screen.getByText(/市場全体や複数社の下落では、損失は約1%に限られません/)).toBeInTheDocument();
+        expect(concentratedInvestment.querySelectorAll('[aria-hidden="true"]')).toHaveLength(10);
+        expect(diversifiedInvestment.querySelectorAll('[aria-hidden="true"]')).toHaveLength(10);
+        expect(screen.getByText(/10単位の損失（全額）/)).toBeInTheDocument();
+        expect(screen.getByText(/1単位の損失（10%）/)).toBeInTheDocument();
+        expect(screen.getByText(/投資額を10単位とし、10社に均等配分/)).toBeInTheDocument();
+        expect(screen.getByText(/市場全体や複数社の下落では、損失は10%に限られません/)).toBeInTheDocument();
         expect(screen.queryByText(/損失をなくす方法ではありません/)).not.toBeInTheDocument();
         expect(screen.queryByText(/分散は元本や利益を保証しません/)).not.toBeInTheDocument();
         expect(screen.getByText(/幅広い銘柄を含む指数に連動する商品なら/)).toBeInTheDocument();
