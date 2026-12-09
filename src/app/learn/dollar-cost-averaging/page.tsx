@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import LearningTopicPage from '../LearningTopicPage';
+import DollarCostAveragingChart from './DollarCostAveragingChart';
 
 export const metadata: Metadata = {
     title: 'ドル・コスト平均法の基本 | お金の学び場',
@@ -31,6 +32,7 @@ export default function DollarCostAveragingPage() {
                 {
                     heading: '価格変動の影響をならす方法',
                     body: '購入時期を分けることで、一度にまとめて購入した場合と比べ、購入価格が一時点の相場に左右されにくくなります。ただし、平均購入価格が必ず下がるわけではなく、利益が出ることを保証する方法でもありません。',
+                    afterBody: <DollarCostAveragingChart/>,
                 },
                 {
                     heading: '相場が下がれば損失が出ることもある',
