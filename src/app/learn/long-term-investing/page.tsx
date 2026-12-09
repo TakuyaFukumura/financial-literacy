@@ -47,6 +47,44 @@ export default function LongTermInvestingPage() {
                 {
                     heading: '長期でも値下がりや元本割れは起こりうる',
                     body: '市場環境によっては、運用中に資産価値が大きく下がったり、長い期間を経ても元本を下回ったりする可能性があります。長期保有は利益や損失回避を保証するものではありません。',
+                    afterBody: (
+                        <div className="mt-5">
+                            <div className="overflow-x-auto">
+                                <table className="w-full border-collapse text-left text-sm">
+                                    <caption className="mb-3 text-left font-semibold text-gray-900 dark:text-white">
+                                        S&amp;P 500の主な過去の下落（終値ベース）
+                                    </caption>
+                                    <thead>
+                                        <tr className="border-b border-gray-300 dark:border-gray-600">
+                                            <th scope="col" className="px-3 py-2 font-semibold">市場の局面</th>
+                                            <th scope="col" className="px-3 py-2 font-semibold">高値から安値まで</th>
+                                            <th scope="col" className="px-3 py-2 text-right font-semibold">下落率</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr className="border-b border-gray-200 dark:border-gray-700">
+                                            <th scope="row" className="px-3 py-2 font-medium">ITバブル崩壊</th>
+                                            <td className="px-3 py-2">2000年3月24日〜2002年10月9日</td>
+                                            <td className="px-3 py-2 text-right">-49.1%</td>
+                                        </tr>
+                                        <tr className="border-b border-gray-200 dark:border-gray-700">
+                                            <th scope="row" className="px-3 py-2 font-medium">世界金融危機</th>
+                                            <td className="px-3 py-2">2007年10月9日〜2009年3月9日</td>
+                                            <td className="px-3 py-2 text-right">-56.8%</td>
+                                        </tr>
+                                        <tr className="border-b border-gray-200 dark:border-gray-700">
+                                            <th scope="row" className="px-3 py-2 font-medium">コロナ禍の急落</th>
+                                            <td className="px-3 py-2">2020年2月19日〜3月23日</td>
+                                            <td className="px-3 py-2 text-right">-33.9%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300">
+                                米国株の代表的な指数の一例です。下落率は配当を含まない米ドル建て指数の終値で計算した高値から安値までの値で、円建ての投資信託の値動きとは異なります。過去の下落幅が将来の下落を予測するものではありません。
+                            </p>
+                        </div>
+                    ),
                 },
                 {
                     heading: '無理なく続けられる計画を立てる',
@@ -58,6 +96,10 @@ export default function LongTermInvestingPage() {
                 {
                     label: '金融庁「NISA早わかりガイドブック」',
                     href: 'https://www.fsa.go.jp/policy/nisa2/book/index.html',
+                },
+                {
+                    label: 'History of Market「S&P 500 Historical Drawdowns」',
+                    href: 'https://historyofmarket.com/sp500/drawdown/',
                 },
             ]}
             contentReviewedOn="2026年12月9日"
