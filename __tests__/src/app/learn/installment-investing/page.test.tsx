@@ -8,6 +8,7 @@ describe('InstallmentInvestingPage', () => {
         expect(screen.getByRole('heading', {name: '積立投資', level: 1})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: 'ドル・コスト平均法は積立方法の一つ'})).toBeInTheDocument();
         expect(screen.getByText(/定期的に一定額ずつ購入する方法です/)).toBeInTheDocument();
+        expect(screen.queryByText(/どちらも利益を保証するものではありません/)).not.toBeInTheDocument();
         expect(screen.getByRole('link', {name: 'ドル・コスト平均法の詳しい仕組みと注意点を読む'})).toHaveAttribute(
             'href',
             '/learn/dollar-cost-averaging'
