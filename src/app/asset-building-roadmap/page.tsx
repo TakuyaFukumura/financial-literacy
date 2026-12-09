@@ -105,14 +105,10 @@ const roadmapStops: readonly RoadmapStop[] = [
         area: '投資の基礎を知る',
         startsArea: false,
         title: '積立で購入時期を分ける',
-        description: '定期的に購入する方法を学び、その一つであるドル・コスト平均法も確認します。',
+        description: '定期的に購入する方法を学びます。',
         side: 'right',
         href: '/learn/installment-investing',
         linkLabel: '積立投資について読む',
-        optionalLink: {
-            href: '/learn/dollar-cost-averaging',
-            label: '詳しく読む：ドル・コスト平均法',
-        },
     },
     {
         step: 9,

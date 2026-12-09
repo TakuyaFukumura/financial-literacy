@@ -62,6 +62,12 @@ const topics = [
         description: '配当金や利子など、資産を保有して得る収益とリスクを学びます。',
     },
     {
+        href: '/learn/dollar-cost-averaging',
+        category: '投資の基礎',
+        title: 'ドル・コスト平均法',
+        description: '一定額を定期的に投資する方法の仕組みと注意点を学びます。',
+    },
+    {
         href: '/learn/ideco',
         category: '老後資金を準備する',
         title: 'iDeCo',
