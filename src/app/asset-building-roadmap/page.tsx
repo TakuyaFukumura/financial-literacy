@@ -119,10 +119,6 @@ const roadmapStops: readonly RoadmapStop[] = [
         side: 'left',
         href: '/learn/diversification',
         linkLabel: '分散投資について読む',
-        followupLink: {
-            href: '/learn/index-investing',
-            label: '続けて読む：インデックス投資',
-        },
     },
     {
         step: 10,

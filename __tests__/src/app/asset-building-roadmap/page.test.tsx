@@ -44,13 +44,13 @@ describe('AssetBuildingRoadmapPage', () => {
             ['長期投資について読む', '/learn/long-term-investing'],
             ['積立投資について読む', '/learn/installment-investing'],
             ['分散投資について読む', '/learn/diversification'],
-            ['続けて読む：インデックス投資', '/learn/index-investing'],
             ['NISAの基本を読む', '/learn/nisa'],
         ] as const;
         for (const [name, href] of links) {
             expect(within(roadmap).getByRole('link', {name})).toHaveAttribute('href', href);
         }
         expect(within(roadmap).queryByRole('link', {name: /ドル・コスト平均法/})).not.toBeInTheDocument();
+        expect(within(roadmap).queryByRole('link', {name: /インデックス投資/})).not.toBeInTheDocument();
 
         const purposeCheckbox = within(roadmap).getByRole('checkbox', {
             name: '投資を考えるきっかけや目的を整理した',

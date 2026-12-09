@@ -16,6 +16,10 @@ describe('LearningTopicsPage', () => {
             'href',
             '/learn/dollar-cost-averaging'
         );
+        expect(within(topics).getByRole('link', {name: /インデックス投資/})).toHaveAttribute(
+            'href',
+            '/learn/index-investing'
+        );
         const topicHrefs = within(topics).getAllByRole('link').map((link) => link.getAttribute('href'));
         expect(topicHrefs).not.toContain('/learn/pre-investment-household');
         expect(topicHrefs).not.toContain('/learn/household-improvement');
@@ -27,8 +31,7 @@ describe('LearningTopicsPage', () => {
         expect(topicHrefs).not.toContain('/learn/long-term-investing');
         expect(topicHrefs).not.toContain('/learn/installment-investing');
         expect(topicHrefs).not.toContain('/learn/diversification');
-        expect(topicHrefs).not.toContain('/learn/index-investing');
         expect(topicHrefs).not.toContain('/learn/nisa');
-        expect(topicHrefs).toHaveLength(13);
+        expect(topicHrefs).toHaveLength(14);
     });
 });
