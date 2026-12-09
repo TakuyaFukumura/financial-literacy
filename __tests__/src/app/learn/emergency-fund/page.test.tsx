@@ -74,7 +74,7 @@ describe('EmergencyFundPage', () => {
         expect(screen.getByText('資産形成ロードマップ 6 / 10')).toBeInTheDocument();
         expect(screen.getByRole('link', {name: /次の地点：長期で運用する/})).toHaveAttribute(
             'href',
-            '/learn/long-term-installment-diversified#long-term'
+            '/learn/long-term-investing'
         );
     });
 

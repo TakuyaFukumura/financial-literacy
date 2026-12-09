@@ -72,7 +72,7 @@ export default function EmergencyFundPage() {
                     body: '目標額を一度に用意できなくても、毎月の収支から無理のない金額を決め、別口座への自動振替などで少しずつ積み立てられます。まずは家計を把握して、急な出費に対応できる手元資金を作り、収入や家族構成などに合わせて段階的に増やしていきましょう。生活防衛資金を確保することで、急な出費のたびに借入や投資資産の売却に頼るリスクを抑えやすくなります。',
                 },
             ]}
-            relatedTopic={{href: '/learn/long-term-installment-diversified#long-term', title: '長期投資'}}
+            relatedTopic={{href: '/learn/long-term-investing', title: '長期投資'}}
             references={[
                 {
                     label: '日本FP協会「主なライフイベントにかかる費用の目安」',
@@ -91,7 +91,7 @@ export default function EmergencyFundPage() {
             roadmapProgress={{
                 step: 6,
                 totalSteps: 10,
-                nextHref: '/learn/long-term-installment-diversified#long-term',
+                nextHref: '/learn/long-term-investing',
                 nextTitle: '長期で運用する',
             }}
         />

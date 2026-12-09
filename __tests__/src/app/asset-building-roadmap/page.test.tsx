@@ -41,10 +41,10 @@ describe('AssetBuildingRoadmapPage', () => {
             ['収支改善の方法を読む', '/learn/household-improvement'],
             ['負債の見直し方を読む', '/learn/high-interest-debt'],
             ['生活防衛資金について学ぶ', '/learn/emergency-fund'],
-            ['長期投資について読む', '/learn/long-term-installment-diversified#long-term'],
-            ['積立投資について読む', '/learn/long-term-installment-diversified#installment'],
+            ['長期投資について読む', '/learn/long-term-investing'],
+            ['積立投資について読む', '/learn/installment-investing'],
             ['詳しく読む：ドル・コスト平均法', '/learn/dollar-cost-averaging'],
-            ['分散投資について読む', '/learn/long-term-installment-diversified#diversified'],
+            ['分散投資について読む', '/learn/diversification'],
             ['続けて読む：インデックス投資', '/learn/index-investing'],
             ['NISAの基本を読む', '/learn/nisa'],
         ] as const;

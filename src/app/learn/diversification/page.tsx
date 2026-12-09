@@ -1,0 +1,57 @@
+import type {Metadata} from 'next';
+import LearningTopicPage from '../LearningTopicPage';
+
+export const metadata: Metadata = {
+    title: '分散投資の基本 | お金の学び場',
+    description: '資産・地域・銘柄などを分ける分散投資の考え方と限界を学びます。',
+};
+
+export default function DiversificationPage() {
+    return (
+        <LearningTopicPage
+            category="資産形成の基本"
+            title="分散投資"
+            diagram={{
+                title: '投資先を分ける視点',
+                description: '投資先を分散しても、市場全体の下落による損失は避けられません。',
+                layout: 'comparison',
+                items: [
+                    {label: '資産', detail: '株式や債券など、異なる資産に分ける。'},
+                    {label: '地域・通貨', detail: '複数の国や地域に分ける。'},
+                    {label: '銘柄・業種', detail: '特定の会社や業種への集中を避ける。'},
+                ],
+            }}
+            tags={['初心者', '資産形成', '投資手法', '分散', 'リスク']}
+            introduction="分散投資は、投資先を複数に分け、一つの資産や銘柄の値動きが資産全体に与える影響を抑えやすくする考え方です。損失をなくす方法ではありません。"
+            sections={[
+                {
+                    heading: '資産・地域・銘柄を分ける',
+                    body: '株式や債券などの資産、投資する国や地域、企業や業種など、複数の観点で投資先を分ける方法があります。投資先の値動きが異なる場合、一部の値下がりが資産全体に与える影響を和らげられることがあります。',
+                },
+                {
+                    heading: '分散しても損失は起こりうる',
+                    body: '市場全体が下落した場合などは、分散していても資産価値が下がる可能性があります。投資対象の選び方によっては、特定の国・業種・銘柄に偏ることもあります。分散は元本や利益を保証しません。',
+                },
+                {
+                    heading: '投資先の中身を確認する',
+                    body: '複数の金融商品を持つだけで十分に分散されるとは限りません。商品が投資する資産や地域、組み入れ銘柄を確認し、同じ投資先への重複や偏りがないかを把握しましょう。',
+                },
+            ]}
+            relatedTopic={{href: '/learn/index-investing', title: 'インデックス投資'}}
+            references={[
+                {
+                    label: '金融庁「NISA早わかりガイドブック」',
+                    href: 'https://www.fsa.go.jp/policy/nisa2/book/index.html',
+                },
+            ]}
+            contentReviewedOn="2026年12月9日"
+            roadmapHref="/asset-building-roadmap"
+            roadmapProgress={{
+                step: 9,
+                totalSteps: 10,
+                nextHref: '/learn/index-investing',
+                nextTitle: 'インデックス投資を学ぶ',
+            }}
+        />
+    );
+}

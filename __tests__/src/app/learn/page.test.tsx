@@ -20,6 +20,9 @@ describe('LearningTopicsPage', () => {
         expect(topicHrefs).not.toContain('/learn/investment-goal');
         expect(topicHrefs).not.toContain('/learn/emergency-fund');
         expect(topicHrefs).not.toContain('/learn/long-term-installment-diversified');
+        expect(topicHrefs).not.toContain('/learn/long-term-investing');
+        expect(topicHrefs).not.toContain('/learn/installment-investing');
+        expect(topicHrefs).not.toContain('/learn/diversification');
         expect(topicHrefs).not.toContain('/learn/index-investing');
         expect(topicHrefs).not.toContain('/learn/dollar-cost-averaging');
         expect(topicHrefs).not.toContain('/learn/nisa');

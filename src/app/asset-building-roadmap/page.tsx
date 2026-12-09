@@ -97,7 +97,7 @@ const roadmapStops: readonly RoadmapStop[] = [
         title: '長期で運用する',
         description: '短期の値動きに左右されず、使う時期を考えて長い期間で運用する視点を学びます。',
         side: 'left',
-        href: '/learn/long-term-installment-diversified#long-term',
+        href: '/learn/long-term-investing',
         linkLabel: '長期投資について読む',
     },
     {
@@ -107,7 +107,7 @@ const roadmapStops: readonly RoadmapStop[] = [
         title: '積立で購入時期を分ける',
         description: '定期的に購入する方法を学び、その一つであるドル・コスト平均法も確認します。',
         side: 'right',
-        href: '/learn/long-term-installment-diversified#installment',
+        href: '/learn/installment-investing',
         linkLabel: '積立投資について読む',
         optionalLink: {
             href: '/learn/dollar-cost-averaging',
@@ -121,7 +121,7 @@ const roadmapStops: readonly RoadmapStop[] = [
         title: '投資先を分散する',
         description: '資産や地域など投資先を分け、特定の値下がりの影響を抑える考え方を学びます。',
         side: 'left',
-        href: '/learn/long-term-installment-diversified#diversified',
+        href: '/learn/diversification',
         linkLabel: '分散投資について読む',
         followupLink: {
             href: '/learn/index-investing',
