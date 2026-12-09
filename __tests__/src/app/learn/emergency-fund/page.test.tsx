@@ -68,13 +68,30 @@ describe('EmergencyFundPage', () => {
         );
         expect(screen.getByRole('link', {name: /資産形成ロードマップへ戻る/})).toHaveAttribute(
             'href',
-            '/asset-building-roadmap'
+            '/asset-building-roadmap#step-6'
         );
         expect(screen.queryByRole('link', {name: /その他一覧へ戻る/})).not.toBeInTheDocument();
-        expect(screen.getByText('資産形成ロードマップ 6 / 8')).toBeInTheDocument();
-        expect(screen.getByRole('link', {name: /次の地点：投資の基礎：長期・積立・分散/})).toHaveAttribute(
+        expect(screen.getByText('資産形成ロードマップ 6 / 10')).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: /次の地点：長期で運用する/})).toHaveAttribute(
             'href',
-            '/learn/long-term-installment-diversified'
+            '/learn/long-term-investing'
+        );
+    });
+
+    it('必要額の判断材料として失業給付と退職後の支出を案内する', () => {
+        render(<EmergencyFundPage/>);
+
+        expect(screen.getByRole('heading', {name: '給付や退職後の支出も確認する'})).toBeInTheDocument();
+        expect(screen.getByText(/受給できる前提で必要額を大きく減らさず/)).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '入るお金と時期を確認する'})).toBeInTheDocument();
+        expect(screen.getByText(/給付などを差し引く前の目安を計算できます/)).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: 'ハローワークインターネットサービス「基本手当について」'})).toHaveAttribute(
+            'href',
+            'https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html'
+        );
+        expect(screen.getByRole('link', {name: '日本年金機構「会社を退職したときの国民年金の手続き」'})).toHaveAttribute(
+            'href',
+            'https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html'
         );
     });
 });

@@ -31,7 +31,7 @@ describe('PreInvestmentHouseholdPage', () => {
             'https://link.springer.com/article/10.1023/A:1008196717017'
         );
         expect(screen.queryByText(/投資を始める前にすべての負債を完済すべきとは限りません/)).not.toBeInTheDocument();
-        expect(screen.getByText('資産形成ロードマップ 3 / 8')).toBeInTheDocument();
+        expect(screen.getByText('資産形成ロードマップ 3 / 10')).toBeInTheDocument();
         expect(screen.getByRole('link', {name: /次の地点：家計の収支を改善する/})).toHaveAttribute(
             'href',
             '/asset-building-roadmap#step-4'

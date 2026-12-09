@@ -87,10 +87,10 @@ export default function HouseholdImprovementPage() {
                 },
             ]}
             relatedTopic={{href: '/asset-building-roadmap#step-5', title: '資産形成を圧迫する負債を見直す'}}
-            roadmapHref="/asset-building-roadmap"
+            roadmapHref="/asset-building-roadmap#step-4"
             roadmapProgress={{
                 step: 4,
-                totalSteps: 8,
+                totalSteps: 10,
                 nextHref: '/asset-building-roadmap#step-5',
                 nextTitle: '資産形成を圧迫する負債を見直す',
             }}

@@ -1,23 +1,23 @@
-import {render, screen} from '@testing-library/react';
+import {render, screen, within} from '@testing-library/react';
 import LongTermInstallmentDiversifiedPage from '../../../../../src/app/learn/long-term-installment-diversified/page';
 
 describe('LongTermInstallmentDiversifiedPage', () => {
-    it('長期・積立・分散の考え方と投資リスクを説明する', () => {
+    it('長期・積立・分散の個別記事を案内する', () => {
         render(<LongTermInstallmentDiversifiedPage/>);
 
         expect(screen.getByRole('heading', {name: '長期・積立・分散投資'})).toBeInTheDocument();
-        expect(screen.getByRole('heading', {name: '長期：時間をかけて運用する'})).toBeInTheDocument();
-        expect(screen.getByRole('heading', {name: '積立：定期的に購入する'})).toBeInTheDocument();
-        expect(screen.getByRole('heading', {name: '分散：投資先を分ける'})).toBeInTheDocument();
-        expect(screen.getByText(/損失を防いだり利益を保証したりするものではありません/)).toBeInTheDocument();
-        expect(screen.getByRole('link', {name: '任意の補足：ドル・コスト平均法'})).toHaveAttribute(
+        const topics = screen.getByRole('navigation', {name: '長期・積立・分散の各記事'});
+        expect(within(topics).getByRole('link', {name: /長期投資/})).toHaveAttribute(
             'href',
-            '/learn/dollar-cost-averaging'
+            '/learn/long-term-investing'
         );
-        expect(screen.getByText('資産形成ロードマップ 7 / 8')).toBeInTheDocument();
-        expect(screen.getByRole('link', {name: /次の地点：インデックス投資を学ぶ/})).toHaveAttribute(
+        expect(within(topics).getByRole('link', {name: /積立投資/})).toHaveAttribute(
             'href',
-            '/learn/index-investing'
+            '/learn/installment-investing'
+        );
+        expect(within(topics).getByRole('link', {name: /分散投資/})).toHaveAttribute(
+            'href',
+            '/learn/diversification'
         );
     });
 });

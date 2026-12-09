@@ -13,7 +13,7 @@ export default function InvestmentGoalPage() {
         <LearningTopicPage
             category="資産形成の基本"
             title="投資目標の考え方"
-            backHref="/asset-building-roadmap"
+            backHref="/asset-building-roadmap#step-2"
             backLabel="資産形成ロードマップへ戻る"
             diagram={{
                 title: '投資目標を考える3つの手順',
@@ -64,7 +64,7 @@ export default function InvestmentGoalPage() {
             relatedTopic={{href: '/asset-building-roadmap#step-3', title: '家計の現状を把握する'}}
             roadmapProgress={{
                 step: 2,
-                totalSteps: 8,
+                totalSteps: 10,
                 nextHref: '/asset-building-roadmap#step-3',
                 nextTitle: '家計の現状を把握する',
             }}

@@ -94,22 +94,34 @@ const roadmapStops: readonly RoadmapStop[] = [
         step: 7,
         area: '投資の基礎を知る',
         startsArea: true,
-        title: '投資の基礎を知る',
-        description: 'まず長期・積立・分散を学び、続けてインデックス投資を確認します。',
+        title: '長期で運用する',
+        description: '短期の値動きに左右されず、使う時期を考えて長い期間で運用する視点を学びます。',
         side: 'left',
-        href: '/learn/long-term-installment-diversified',
-        linkLabel: '先に読む：長期・積立・分散',
-        followupLink: {
-            href: '/learn/index-investing',
-            label: '続けて読む：インデックス投資',
-        },
-        optionalLink: {
-            href: '/learn/dollar-cost-averaging',
-            label: '任意の補足：ドル・コスト平均法',
-        },
+        href: '/learn/long-term-investing',
+        linkLabel: '長期投資について読む',
     },
     {
         step: 8,
+        area: '投資の基礎を知る',
+        startsArea: false,
+        title: '積立で購入時期を分ける',
+        description: '定期的に購入する方法を学びます。',
+        side: 'right',
+        href: '/learn/installment-investing',
+        linkLabel: '積立投資について読む',
+    },
+    {
+        step: 9,
+        area: '投資の基礎を知る',
+        startsArea: false,
+        title: '投資先を分散する',
+        description: '資産や地域など投資先を分け、特定の値下がりの影響を抑える考え方を学びます。',
+        side: 'left',
+        href: '/learn/diversification',
+        linkLabel: '分散投資について読む',
+    },
+    {
+        step: 10,
         area: '制度を知る',
         startsArea: true,
         title: 'NISAの仕組みを知る',
@@ -220,7 +232,7 @@ export default function AssetBuildingRoadmapPage() {
                         資産形成ロードマップ
                     </h1>
                     <p className="mt-5 text-lg leading-8 text-gray-600 dark:text-gray-300">
-                        投資目的と目標を整理し、家計の準備、投資の基礎、NISAの順に8つの地点で学びます。
+                        投資目的と目標を整理し、家計の準備、投資の基礎、NISAの順に10の地点で学びます。
                     </p>
                     <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 leading-7 text-gray-700 dark:border-amber-900 dark:bg-amber-950/40 dark:text-gray-200">
                         このロードマップは金融知識の学習を目的としています。投資を始めることや特定の商品を買うことを勧めるものではありません。生活防衛資金を貯め終えることも、投資を始める条件ではありません。
@@ -298,7 +310,7 @@ export default function AssetBuildingRoadmapPage() {
                             />
                         </svg>
 
-                        <ol aria-label="8つの学習地点" className="relative space-y-6 pl-14 md:space-y-0 md:pl-0">
+                        <ol aria-label="10の学習地点" className="relative space-y-6 pl-14 md:space-y-0 md:pl-0">
                             {roadmapStops.map((stop) => (
                                 <li
                                     key={stop.step}

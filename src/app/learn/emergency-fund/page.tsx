@@ -33,8 +33,34 @@ export default function EmergencyFundPage() {
                     ),
                 },
                 {
+                    heading: '給付や退職後の支出も確認する',
+                    body: '失業などで収入が減る場合は、生活費だけでなく「収入が途切れる期間」と「その間に入るお金」も確認します。雇用保険の基本手当（失業給付）は、受給要件や金額、日数が離職理由・年齢・雇用保険の加入期間などで異なり、手続き後すぐに受け取れるとは限りません。受給できる前提で必要額を大きく減らさず、ハローワークで自分の条件を確認しましょう。退職後は健康保険や年金の切り替えに伴う負担、住民税などが続く場合もあるため、加入先や自治体にも確認して見積もります。',
+                    afterBody: (
+                        <ol aria-label="必要額を見積もる前に確認すること" className="my-6 space-y-3">
+                            <li className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
+                                <h3 className="font-bold text-gray-900 dark:text-white">毎月の必須支出を出す</h3>
+                                <p className="mt-2 text-sm leading-6 text-gray-700 dark:text-gray-300">
+                                    住居費・食費に加え、保険料や税金など続く支出も確認する。
+                                </p>
+                            </li>
+                            <li className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
+                                <h3 className="font-bold text-gray-900 dark:text-white">入るお金と時期を確認する</h3>
+                                <p className="mt-2 text-sm leading-6 text-gray-700 dark:text-gray-300">
+                                    失業給付などは受給要件・金額・開始時期を窓口で確認する。
+                                </p>
+                            </li>
+                            <li className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
+                                <h3 className="font-bold text-gray-900 dark:text-white">収入が安定するまでを見積もる</h3>
+                                <p className="mt-2 text-sm leading-6 text-gray-700 dark:text-gray-300">
+                                    給付で賄えない期間や、予想外の支出に備える余裕も考える。
+                                </p>
+                            </li>
+                        </ol>
+                    ),
+                },
+                {
                     heading: '自分の目標額を計算する',
-                    body: 'まず、住居費、食費、光熱費、通信費など、収入が減ったときにも必要になる月々の支出を見積もります。その金額に、備えたい月数を掛けると目標額の目安が出ます。例として、最低限の生活費が月18万円で6か月分を備えるなら、18万円×6か月＝108万円です。家計や働き方が変わったときは、目標額も見直しましょう。',
+                    body: 'まず、住居費、食費、光熱費、通信費など、収入が減ったときにも必要になる月々の支出を見積もります。その金額に、備えたい月数を掛けると支出ベースの目標額の目安が出ます。例として、最低限の生活費が月18万円で6か月分を備えるなら、18万円×6か月＝108万円です。給付や他の収入を差し引く場合は、受給条件や金額、受け取り時期を確認してからにしましょう。家計や働き方が変わったときは、目標額も見直します。',
                     afterBody: <EmergencyFundCalculator/>,
                 },
                 {
@@ -46,19 +72,27 @@ export default function EmergencyFundPage() {
                     body: '目標額を一度に用意できなくても、毎月の収支から無理のない金額を決め、別口座への自動振替などで少しずつ積み立てられます。まずは家計を把握して、急な出費に対応できる手元資金を作り、収入や家族構成などに合わせて段階的に増やしていきましょう。生活防衛資金を確保することで、急な出費のたびに借入や投資資産の売却に頼るリスクを抑えやすくなります。',
                 },
             ]}
-            relatedTopic={{href: '/learn/long-term-installment-diversified', title: '長期・積立・分散投資'}}
+            relatedTopic={{href: '/learn/long-term-investing', title: '長期投資'}}
             references={[
                 {
                     label: '日本FP協会「主なライフイベントにかかる費用の目安」',
                     href: 'https://www.jafp.or.jp/know/lifeplan/indication/',
                 },
+                {
+                    label: 'ハローワークインターネットサービス「基本手当について」',
+                    href: 'https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html',
+                },
+                {
+                    label: '日本年金機構「会社を退職したときの国民年金の手続き」',
+                    href: 'https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html',
+                },
             ]}
-            roadmapHref="/asset-building-roadmap"
+            roadmapHref="/asset-building-roadmap#step-6"
             roadmapProgress={{
                 step: 6,
-                totalSteps: 8,
-                nextHref: '/learn/long-term-installment-diversified',
-                nextTitle: '投資の基礎：長期・積立・分散',
+                totalSteps: 10,
+                nextHref: '/learn/long-term-investing',
+                nextTitle: '長期で運用する',
             }}
         />
     );

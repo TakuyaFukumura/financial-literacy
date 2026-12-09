@@ -7,8 +7,9 @@ describe('Home', () => {
 
         expect(screen.getByRole('heading', {name: '資産形成ロードマップ'})).toBeInTheDocument();
 
-        const roadmap = screen.getByRole('list', {name: '8つの学習地点'});
+        const roadmap = screen.getByRole('list', {name: '10の学習地点'});
         expect(within(roadmap).getByRole('heading', {name: '投資目的を確認する'})).toBeInTheDocument();
+        expect(within(roadmap).getByRole('heading', {name: '積立で購入時期を分ける'})).toBeInTheDocument();
         expect(within(roadmap).getByRole('heading', {name: 'NISAの仕組みを知る'})).toBeInTheDocument();
 
         const purposeCheckbox = within(roadmap).getByRole('checkbox', {
