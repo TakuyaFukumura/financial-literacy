@@ -24,11 +24,11 @@ describe('HighInterestDebtPage', () => {
         expect(screen.getByText(/年0.5%の住宅ローンの利息は約5,000円/)).toBeInTheDocument();
         expect(screen.getByText(/税・手数料前の利益は約3万円/)).toBeInTheDocument();
         expect(screen.getByText(/利息を差し引いて約2万5,000円/)).toBeInTheDocument();
-        expect(screen.getByText(/住宅ローン控除などの制度/)).toBeInTheDocument();
+        expect(screen.queryByText(/住宅ローン控除などの制度/)).not.toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '高金利の借入れと運用益を比べる例'})).toBeInTheDocument();
         expect(screen.getByText(/残高が1年間変わらないとすると、利息は約15万円です/)).toBeInTheDocument();
         expect(screen.getByText(/約500万円を1年間運用する必要があります/)).toBeInTheDocument();
-        expect(screen.getByText(/借入れをして投資することを勧めるものではありません/)).toBeInTheDocument();
+        expect(screen.queryByText(/借入れをして投資することを勧めるものではありません/)).not.toBeInTheDocument();
         expect(Array.from(document.querySelectorAll('article section[id]')).map((section) => section.id)).toEqual([
             'debt-impact',
             'debts',
