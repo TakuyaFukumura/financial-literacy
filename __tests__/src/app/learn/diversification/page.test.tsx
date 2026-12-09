@@ -29,8 +29,16 @@ describe('DiversificationPage', () => {
         const diversifiedInvestment = screen.getByRole('img', {
             name: '10社のうち1社の価値が0になり、9単位が残った状態',
         });
-        expect(concentratedInvestment.querySelectorAll('[aria-hidden="true"]')).toHaveLength(10);
-        expect(diversifiedInvestment.querySelectorAll('[aria-hidden="true"]')).toHaveLength(10);
+        const concentratedUnits = concentratedInvestment.querySelectorAll('[aria-hidden="true"]');
+        const diversifiedUnits = diversifiedInvestment.querySelectorAll('[aria-hidden="true"]');
+        expect(concentratedUnits).toHaveLength(10);
+        expect(diversifiedUnits).toHaveLength(10);
+        expect(concentratedUnits[0]).toHaveClass('bg-amber-500');
+        expect(concentratedUnits[0]).toHaveTextContent('×');
+        expect(diversifiedUnits[0]).toHaveClass('bg-amber-500');
+        expect(diversifiedUnits[0]).toHaveTextContent('×');
+        expect(diversifiedUnits[1]).toHaveClass('bg-blue-700');
+        expect(diversifiedUnits[1]).toBeEmptyDOMElement();
         expect(screen.getByText(/10単位の損失（全額）/)).toBeInTheDocument();
         expect(screen.getByText(/1単位の損失（10%）/)).toBeInTheDocument();
         expect(screen.getByText(/投資額を10単位とし、10社に均等配分/)).toBeInTheDocument();

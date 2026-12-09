@@ -16,11 +16,13 @@ export default function StockDiversificationExample() {
                             <span
                                 key={unit}
                                 aria-hidden="true"
-                                className="aspect-square rounded-sm bg-rose-600 dark:bg-rose-400"
-                            />
+                                className="flex aspect-square items-center justify-center rounded-sm bg-amber-500 text-white dark:bg-amber-400 dark:text-gray-950"
+                            >
+                                ×
+                            </span>
                         ))}
                     </div>
-                    <p className="mt-3 font-semibold text-rose-700 dark:text-rose-300">
+                    <p className="mt-3 font-semibold text-amber-800 dark:text-amber-300">
                         1社が倒産し株式価値が0になると、10単位の損失（全額）
                     </p>
                 </div>
@@ -36,15 +38,17 @@ export default function StockDiversificationExample() {
                             <span
                                 key={unit}
                                 aria-hidden="true"
-                                className={`aspect-square rounded-sm ${
+                                className={`flex aspect-square items-center justify-center rounded-sm text-white dark:text-gray-950 ${
                                     unit === 0
-                                        ? 'bg-rose-600 dark:bg-rose-400'
-                                        : 'bg-emerald-600 dark:bg-emerald-400'
+                                        ? 'bg-amber-500 dark:bg-amber-400'
+                                        : 'bg-blue-700 dark:bg-blue-400'
                                 }`}
-                            />
+                            >
+                                {unit === 0 ? '×' : ''}
+                            </span>
                         ))}
                     </div>
-                    <p className="mt-3 font-semibold text-emerald-700 dark:text-emerald-300">
+                    <p className="mt-3 font-semibold text-blue-800 dark:text-blue-300">
                         1社が倒産し株式価値が0になると、1単位の損失（10%）
                     </p>
                 </div>
