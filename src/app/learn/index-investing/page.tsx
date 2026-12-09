@@ -43,6 +43,40 @@ export default function IndexInvestingPage() {
                 {
                     heading: '指数と費用を確認する',
                     body: '商品を比較するときは、連動を目指す指数、投資対象やその構成、信託報酬などの費用、指数との連動状況を確認しましょう。投資目的やリスク許容度に合うかを考え、手数料や税金も含めた全体の成果を見ることが大切です。',
+                    afterBody: (
+                        <aside className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-900 dark:bg-emerald-950/30">
+                            <h3 className="font-bold text-gray-900 dark:text-white">
+                                信託報酬の低コスト例（年率・税込）
+                            </h3>
+                            <ul className="mt-3 space-y-2 leading-7 text-gray-700 dark:text-gray-300">
+                                <li>
+                                    投資信託：全世界株式インデックス型で年0.05775%以内の例があります
+                                    （
+                                    <a
+                                        href="https://www.am.mufg.jp/pdf/seimokuromi/253425/253425_20260725.pdf"
+                                        className="font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
+                                    >
+                                        eMAXIS Slim 全世界株式（オール・カントリー）の目論見書
+                                    </a>
+                                    ）。
+                                </li>
+                                <li>
+                                    ETF：TOPIX連動型で年0.0495%以内の例があります
+                                    （
+                                    <a
+                                        href="https://www.blackrock.com/jp/individual/ja/ishares/tse-series"
+                                        className="font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
+                                    >
+                                        iシェアーズ・コア TOPIX ETF
+                                    </a>
+                                    ）。
+                                </li>
+                            </ul>
+                            <p className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300">
+                                低コスト商品の信託報酬は年0.05%前後から見られますが、指数や投資対象が異なるため、単純には比較できません。ここに挙げた料率は各種類の絶対的な最安値ではなく、変更されることもあります。投資信託のその他費用や、ETFの売買手数料・売買価格と基準価額の差も確認しましょう。
+                            </p>
+                        </aside>
+                    ),
                 },
             ]}
             relatedTopic={{href: '/learn/nisa', title: 'NISA'}}
@@ -53,7 +87,7 @@ export default function IndexInvestingPage() {
                     href: 'https://www.fsa.go.jp/policy/nisa2/book/index.html',
                 },
             ]}
-            contentReviewedOn="2026年11月28日"
+            contentReviewedOn="2026年12月9日"
             roadmapHref="/asset-building-roadmap#step-9"
             roadmapProgress={{
                 step: 9,

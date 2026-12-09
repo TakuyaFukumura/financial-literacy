@@ -10,6 +10,14 @@ describe('IndexInvestingPage', () => {
         expect(screen.getByRole('heading', {name: '全世界株式インデックスファンドを確認する'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '市場全体の値下がりは避けられない'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '指数と費用を確認する'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '信託報酬の低コスト例（年率・税込）'})).toBeInTheDocument();
+        expect(screen.getByText(/投資信託：全世界株式インデックス型で年0.05775%以内/)).toBeInTheDocument();
+        expect(screen.getByText(/ETF：TOPIX連動型で年0.0495%以内/)).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: 'eMAXIS Slim 全世界株式（オール・カントリー）の目論見書'}))
+            .toHaveAttribute('href', 'https://www.am.mufg.jp/pdf/seimokuromi/253425/253425_20260725.pdf');
+        expect(screen.getByRole('link', {name: 'iシェアーズ・コア TOPIX ETF'}))
+            .toHaveAttribute('href', 'https://www.blackrock.com/jp/individual/ja/ishares/tse-series');
+        expect(screen.getByText(/各種類の絶対的な最安値ではなく/)).toBeInTheDocument();
         expect(screen.getByText('資産形成ロードマップ 9 / 10')).toBeInTheDocument();
         expect(screen.getByRole('link', {name: /次の地点：NISAの仕組みを知る/})).toHaveAttribute(
             'href',
