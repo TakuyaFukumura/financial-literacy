@@ -28,6 +28,16 @@ export default function LongTermInvestingPage() {
                 {
                     heading: '使う時期から運用期間を考える',
                     body: '投資を始める前に、資金を使う目的と時期を整理します。近いうちに使う予定のあるお金は、値下がりしたときに回復を待てないことがあるため、生活費や近い将来の支出とは分けて考えましょう。',
+                    afterBody: (
+                        <aside className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-900 dark:bg-emerald-950/30">
+                            <h3 className="font-bold text-gray-900 dark:text-white">
+                                例：30歳で老後資金を考える
+                            </h3>
+                            <p className="mt-2 text-sm leading-6 text-gray-700 dark:text-gray-300">
+                                仮に65歳ごろから使い始めるなら、最初に使うまで約35年あります。ただし、老後資金をその日に一括で使うわけではありません。使う時期の近い分と先の分を分け、年金などの収入見込みも考慮して、いつ必要になる資金かを整理します。
+                            </p>
+                        </aside>
+                    ),
                 },
                 {
                     heading: '利益を再投資すると複利の効果が期待できる',
