@@ -8,9 +8,9 @@ describe('IndexInvestingPage', () => {
         expect(screen.getByRole('heading', {name: 'インデックス投資'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '指数に連動することを目指す'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '市場の平均的な値動きに沿った成果を目指せる'})).toBeInTheDocument();
-        expect(screen.getByText(/選んだ指数が表す市場の平均的な値動きに沿った運用成果を目指せる/)).toBeInTheDocument();
+        expect(screen.getByText(/選んだ指数が表す市場の平均的な値動きに沿った運用成果を目指せる点が、メリットです/)).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '全世界株式インデックスファンドを確認する'})).toBeInTheDocument();
-        expect(screen.getByText(/全世界株式ETFのVTは約1万銘柄を保有しています/)).toBeInTheDocument();
+        expect(screen.getByText(/全世界株式ETFのVTは2026年12月9日に確認した時点で約1万銘柄を保有しています/)).toBeInTheDocument();
         expect(screen.getByText(/銘柄数だけで分散の度合いが決まるわけではありません/)).toBeInTheDocument();
         expect(screen.getByRole('link', {name: 'VanguardのVT公式情報'})).toHaveAttribute(
             'href',
