@@ -34,14 +34,10 @@ describe('IndexInvestingPage', () => {
             .toHaveAttribute('href', 'https://www.blackrock.com/jp/individual/ja/ishares/tse-series');
         expect(screen.getByText(/各種類の絶対的な最安値ではなく/)).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: 'もっと学びたい人へ'})).toBeInTheDocument();
-        expect(screen.getByRole('link', {name: '『インデックス投資は勝者のゲーム』'})).toHaveAttribute(
-            'href',
-            'https://www.kinokuniya.co.jp/f/dsg-01-9784775972328'
-        );
-        expect(screen.getByRole('link', {name: '『ウォール街のランダム・ウォーカー』'})).toHaveAttribute(
-            'href',
-            'https://www.kinokuniya.co.jp/f/dsg-01-9784296115877'
-        );
+        expect(screen.getByText('『インデックス投資は勝者のゲーム』')).toBeInTheDocument();
+        expect(screen.getByText('『ウォール街のランダム・ウォーカー』')).toBeInTheDocument();
+        expect(screen.queryByRole('link', {name: '『インデックス投資は勝者のゲーム』'})).not.toBeInTheDocument();
+        expect(screen.queryByRole('link', {name: '『ウォール街のランダム・ウォーカー』'})).not.toBeInTheDocument();
         expect(screen.getByText('資産形成ロードマップ 9 / 10')).toBeInTheDocument();
         expect(screen.getByRole('link', {name: /次の地点：NISAの仕組みを知る/})).toHaveAttribute(
             'href',
