@@ -35,7 +35,7 @@ describe('IdecoUsagePlanPage', () => {
             name: /60歳（受取前）2,416\.5万円、60歳（受取後）916\.5万円/,
         })).toBeInTheDocument();
         expect(screen.getByText(/年金受取額は年67\.4万円です/)).toBeInTheDocument();
-        expect(screen.getByRole('group', {name: '投資元本と総受取額'})).toHaveTextContent(
+        expect(screen.getByRole('region', {name: '投資元本と総受取額'})).toHaveTextContent(
             '投資元本合計（掛金の累計）：1,548万円総受取額（一時金＋20年間の年金、税・手数料控除前）：2,848.8万円'
         );
         expect(screen.getByRole('link', {name: /iDeCoの記事に戻る/})).toHaveAttribute('href', '/learn/ideco');

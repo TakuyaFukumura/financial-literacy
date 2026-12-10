@@ -9,10 +9,10 @@ import {
 
 const viewBox = {width: 720, height: 345};
 const plot = {left: 88, right: 680, top: 50, bottom: 285};
-const ticks = [0, 5_000_000, 10_000_000, 15_000_000, 20_000_000, 25_000_000];
-const maxAmount = ticks[ticks.length - 1];
+const maxAmount = 25_000_000;
+const ticks = [0, 5_000_000, 10_000_000, 15_000_000, 20_000_000, maxAmount];
 const contributionYearsToShow = [0, 5, 10, 15, 20, 25, 30];
-const retirementYearsToShow = [5, 10, 15, 20];
+const retirementYearsToShow = new Set([5, 10, 15, 20]);
 const manYenFormatter = new Intl.NumberFormat('ja-JP', {maximumFractionDigits: 1});
 const integerYenFormatter = new Intl.NumberFormat('ja-JP', {maximumFractionDigits: 0});
 
@@ -102,7 +102,7 @@ export default function IdecoPensionDrawdownChart() {
         balance: Math.round(contributionBalances[years * 12]),
     }));
     const retirementMilestones = result.balances
-        .filter(({yearsAfterRetirement}) => retirementYearsToShow.includes(yearsAfterRetirement))
+        .filter(({yearsAfterRetirement}) => retirementYearsToShow.has(yearsAfterRetirement))
         .map(({yearsAfterRetirement, balance}) => ({
             label: `${60 + yearsAfterRetirement}歳`,
             balance,
@@ -239,24 +239,30 @@ export default function IdecoPensionDrawdownChart() {
                     </g>
                 )}
             </svg>
-            <div
-                role="group"
-                aria-label="投資元本と総受取額"
-                className="mt-4 grid gap-3 rounded-xl bg-gray-50 p-4 text-sm dark:bg-gray-700/50 sm:grid-cols-2"
-            >
-                <p className="text-gray-700 dark:text-gray-300">
-                    投資元本合計（掛金の累計）：
-                    <strong className="ml-1 text-gray-900 dark:text-white">
-                        {formatManYen(result.totalContributions)}
-                    </strong>
-                </p>
-                <p className="text-gray-700 dark:text-gray-300">
-                    総受取額（一時金＋20年間の年金、税・手数料控除前）：
-                    <strong className="ml-1 text-gray-900 dark:text-white">
-                        {formatManYen(result.lumpSum + result.annualPensionPayment * result.payoutYears)}
-                    </strong>
-                </p>
-            </div>
+            <section aria-label="投資元本と総受取額">
+                <dl className="mt-4 grid gap-3 rounded-xl bg-gray-50 p-4 text-sm dark:bg-gray-700/50 sm:grid-cols-2">
+                    <div>
+                        <dt className="inline text-gray-700 dark:text-gray-300">
+                            投資元本合計（掛金の累計）：
+                        </dt>
+                        <dd className="ml-1 inline text-gray-700 dark:text-gray-300">
+                            <strong className="text-gray-900 dark:text-white">
+                                {formatManYen(result.totalContributions)}
+                            </strong>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt className="inline text-gray-700 dark:text-gray-300">
+                            総受取額（一時金＋20年間の年金、税・手数料控除前）：
+                        </dt>
+                        <dd className="ml-1 inline text-gray-700 dark:text-gray-300">
+                            <strong className="text-gray-900 dark:text-white">
+                                {formatManYen(result.lumpSum + result.annualPensionPayment * result.payoutYears)}
+                            </strong>
+                        </dd>
+                    </div>
+                </dl>
+            </section>
             <figcaption className="mt-4 text-sm leading-6 text-gray-600 dark:text-gray-300">
                 30歳から60歳までは月5,000円を10年間、その後は月62,000円を20年間拠出します。
                 60歳の折れ下がりは退職所得控除額相当を一時金で受け取った分を示します。

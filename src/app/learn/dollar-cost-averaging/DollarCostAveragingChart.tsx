@@ -33,11 +33,11 @@ export default function DollarCostAveragingChart() {
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-700 dark:text-gray-300">
                 <span className="inline-flex items-center gap-2">
                     <span aria-hidden="true" className="h-0.5 w-5 bg-sky-600 dark:bg-sky-400"/>
-                    価格の動き
+                    <span>価格の動き</span>
                 </span>
                 <span className="inline-flex items-center gap-2">
                     <span aria-hidden="true" className="h-3 w-3 rounded-full bg-emerald-600 dark:bg-emerald-400"/>
-                    購入タイミング
+                    <span>購入タイミング</span>
                 </span>
             </div>
             <svg
