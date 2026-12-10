@@ -3,10 +3,12 @@ import AssetBuildingRoadmapPage from '../../../../src/app/asset-building-roadmap
 
 describe('AssetBuildingRoadmapPage', () => {
     it('10の学習地点を順番に表示し、投資の基礎を分けて案内する', () => {
-        render(<AssetBuildingRoadmapPage/>);
+        const {container} = render(<AssetBuildingRoadmapPage/>);
 
         expect(screen.getByRole('heading', {name: '資産形成ロードマップ'})).toBeInTheDocument();
         expect(screen.getByText(/特定の商品を買うことを勧めるものではありません/)).toBeInTheDocument();
+        expect(screen.getByRole('main')).toHaveClass('from-gray-50');
+        expect(container.querySelectorAll('svg path.text-gray-100')).toHaveLength(2);
 
         const roadmap = screen.getByRole('list', {name: '10の学習地点'});
         const stopTitles = [

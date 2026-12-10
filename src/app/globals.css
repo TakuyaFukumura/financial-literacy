@@ -2,9 +2,23 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root:not(.dark) {
+    --color-white: #fcfcfb;
+    --color-gray-50: #f5f6f3;
+    --color-gray-100: #eceee9;
+    --color-gray-200: #dcdfd9;
+    --color-gray-300: #c4c8c0;
+    --color-gray-400: #989d94;
+    --color-gray-500: #73796f;
+    --color-gray-600: #5e645b;
+    --color-gray-700: #484e45;
+    --color-gray-800: #343a32;
+    --color-gray-900: #242a23;
+}
+
 body {
-    background: #ffffff;
-    color: #171717;
+    background: #fcfcfb;
+    color: #242a23;
     font-family: Arial, Helvetica, sans-serif;
 }
 
