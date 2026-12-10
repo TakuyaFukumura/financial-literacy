@@ -222,7 +222,7 @@ function RoadmapStopCard({stop}: { readonly stop: RoadmapStop }) {
 export default function AssetBuildingRoadmapPage() {
     return (
         <main
-            className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-amber-50 to-white px-4 py-12 dark:from-gray-900 dark:to-gray-950 sm:px-6 sm:py-16">
+            className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-gray-50 to-white px-4 py-12 dark:from-gray-900 dark:to-gray-950 sm:px-6 sm:py-16">
             <div className="mx-auto max-w-5xl">
                 <header className="max-w-3xl">
                     <p className="text-sm font-semibold tracking-wide text-emerald-700 dark:text-emerald-400">
@@ -266,7 +266,7 @@ export default function AssetBuildingRoadmapPage() {
                                 stroke="currentColor"
                                 strokeWidth="6"
                                 strokeLinecap="round"
-                                className="text-amber-100 dark:text-gray-800"
+                                className="text-gray-100 dark:text-gray-800"
                             />
                             <path
                                 d="M50 0 C50 55 18 55 50 100 S82 145 50 200 S18 255 50 300 S82 345 50 400 S18 455 50 500 S82 545 50 600 S18 655 50 700 S82 745 50 800 S18 855 50 900 S50 955 50 1000"
@@ -298,7 +298,7 @@ export default function AssetBuildingRoadmapPage() {
                                 stroke="currentColor"
                                 strokeWidth="25"
                                 strokeLinecap="round"
-                                className="text-amber-100 dark:text-gray-800"
+                                className="text-gray-100 dark:text-gray-800"
                             />
                             <path
                                 d="M50 0 C50 55 22 55 50 100 S78 145 50 200 S22 255 50 300 S78 345 50 400 S22 455 50 500 S78 545 50 600 S22 655 50 700 S78 745 50 800 S22 855 50 900 S50 955 50 1000"

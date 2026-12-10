@@ -150,7 +150,7 @@ function TopicList({items}: { readonly items: typeof topics }) {
 export default function RisksAndPitfallsPage() {
     return (
         <main
-            className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-amber-50 to-white px-4 py-12 dark:from-gray-900 dark:to-gray-950 sm:px-6 sm:py-20">
+            className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-gray-50 to-white px-4 py-12 dark:from-gray-900 dark:to-gray-950 sm:px-6 sm:py-20">
             <div className="mx-auto max-w-5xl">
                 <nav aria-label="ページナビゲーション">
                     <Link

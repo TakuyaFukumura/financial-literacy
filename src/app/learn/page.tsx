@@ -90,7 +90,7 @@ const topics = [
 export default function LearningTopicsPage() {
     return (
         <main
-            className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-amber-50 to-white px-4 py-16 dark:from-gray-900 dark:to-gray-950 sm:px-6 sm:py-24">
+            className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-gray-50 to-white px-4 py-16 dark:from-gray-900 dark:to-gray-950 sm:px-6 sm:py-24">
             <div className="mx-auto max-w-5xl">
                 <header className="mb-12 max-w-3xl">
                     <p className="text-sm font-semibold tracking-widest text-emerald-700 dark:text-emerald-400">
