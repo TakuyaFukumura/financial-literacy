@@ -18,8 +18,8 @@ const periods = [5, 10, 15, 20, 25, 30].map((years) => {
         ).balanceAtEnd,
     };
 });
-const ticks = [0, 5_000_000, 10_000_000, 15_000_000, 20_000_000, 25_000_000];
-const maxAmount = ticks[ticks.length - 1];
+const maxAmount = 25_000_000;
+const ticks = [0, 5_000_000, 10_000_000, 15_000_000, 20_000_000, maxAmount];
 const barWidth = 40;
 const barGap = 6;
 const yenInManYenFormatter = new Intl.NumberFormat('ja-JP', {maximumFractionDigits: 1});

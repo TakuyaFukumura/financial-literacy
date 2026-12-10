@@ -17,7 +17,7 @@ function calculateMonthlyInvestment(
     const monthlyRate = (1 + annualReturn / 100) ** (1 / 12) - 1;
     const growthFactor = (1 + monthlyRate) ** months;
     const futurePreparedAmount = preparedAmount * growthFactor;
-    const monthlyContributionFactor = monthlyRate === 0
+    const monthlyContributionFactor = Math.abs(monthlyRate) < Number.EPSILON
         ? months
         : (growthFactor - 1) / monthlyRate;
     const remainingAmount = Math.max(targetAmount - futurePreparedAmount, 0);

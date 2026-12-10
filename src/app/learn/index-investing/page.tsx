@@ -69,7 +69,7 @@ export default function IndexInvestingPage() {
                                 >
                                     松井証券の公式FAQ
                                 </a>
-                                で確認できます。
+                                {'で確認できます。'}
                             </p>
                             <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
                                 具体例として、全世界株式ETFのVTは2026年12月9日に確認した時点で約1万銘柄を保有しています。
@@ -82,7 +82,7 @@ export default function IndexInvestingPage() {
                                 >
                                     VanguardのVT公式情報
                                 </a>
-                                で確認できます。
+                                {'で確認できます。'}
                             </p>
                         </>
                     ),
@@ -98,25 +98,25 @@ export default function IndexInvestingPage() {
                             <ul className="mt-3 space-y-2 leading-7 text-gray-700 dark:text-gray-300">
                                 <li>
                                     投資信託：全世界株式インデックス型で年0.05775%以内の例があります
-                                    （
+                                    {'（'}
                                     <a
                                         href="https://www.am.mufg.jp/pdf/seimokuromi/253425/253425_20260725.pdf"
                                         className="font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
                                     >
                                         eMAXIS Slim 全世界株式（オール・カントリー）の目論見書
                                     </a>
-                                    ）。
+                                    {'）。'}
                                 </li>
                                 <li>
                                     ETF：TOPIX連動型で年0.0495%以内の例があります
-                                    （
+                                    {'（'}
                                     <a
                                         href="https://www.blackrock.com/jp/individual/ja/ishares/tse-series"
                                         className="font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
                                     >
                                         iシェアーズ・コア TOPIX ETF
                                     </a>
-                                    ）。
+                                    {'）。'}
                                 </li>
                             </ul>
                             <p className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300">
