@@ -5,6 +5,12 @@
 フォーマットは [Keep a Changelog](https://keepachangelog.com/ja/1.0.0/) に基づいており、
 このプロジェクトは [Semantic Versioning](https://semver.org/lang/ja/) に従っています。
 
+## [0.21.1] - 2026-12-10
+
+### Fixed
+
+- SonarQubeで検出された浮動小数点比較、アクセシビリティ、JSXの曖昧な間隔などの問題を修正しました。
+
 ## [0.21.0] - 2026-12-10
 
 ### Added
